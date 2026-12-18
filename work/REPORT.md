@@ -123,6 +123,13 @@ python verify.py verify --submission D:/space/codex/data/round2/merge/candidate.
 ### 附加实验（未改变最佳）
 
 - 按 PLAN 首批 20 题，用慢冷引擎跑 `search_round.py submissions/submitted-124313/candidate.csv data/round2/search-001 --donor data/engines/v221/submission.csv --seed 121900 --threads 12 --seconds 60 --ids <20题>`：20 题均回放通过，0 胜 18 负（2 题等长），增量节省 0，合并仍 124,313。产物 `data/round2/search-001/`。
+- 并行补充实验（01:21–01:58，基于 124,314 基线，均 0 胜、未产生可提交候选）：
+  - `data/next-001`：PLAN 下一轮首批，20 题 × 150s × 4 线程（seed 121900，previous=engines/7，donor=v221）→ 20 jobs，15 replayed，0W/13L（2 等长，5 未调度：0111/0183/0218/0051/0069），merged=124314 saved=0。
+  - 外部公开程序扫描：`data/watch` 下 ishankarnick `submission.csv`、raunakdey07 `frontier_programs.csv` / `elf_solver_programs.csv`、lucifer19 `xray_anchor_v*` / `xray_public_patch_v*` 逐题回放对 124,314 均 0 胜。
+  - `data/next-002`：对“外部提示已知更短”的 24 题（0993/0257/0508/0117/0400/0194/0826/0324/0111/0204/0494/0580/0090/0049/0576/0407/0876/0875/0442/0349/0448/0725/0594/0840）定向慢冷 300s × 24 线程（seed 122000）→ 24 jobs，21 replayed，0W/18L（3 等长，3 未调度），merged=124314 saved=0。
+  - `data/next-003`：同队列 offset 20 续跑，20 题 × 150s × 20 线程 → 20 jobs，15 replayed，0W/15L，merged=124314 saved=0。
+  - raunakdey07 `elf_lns.cpp`（Zig c++ 编译到 `data/local_lns/elf_lns.exe`）：24 题 × 30s；12 题 × 60s（PAIR=60/KMAX=5/LBEAM=60/DEEPK=3）；12 题 × 300s × 2 随机顺序（PAIR=60）全部打平，0 条更短。产物 `data/local_lns/`。
+  - 结论：这几路在 124,314 基线上均无严格更短候选，未提交；当前最佳为 R2 的 124,313（60072379），不受影响。
 
 ### 回滚记录
 

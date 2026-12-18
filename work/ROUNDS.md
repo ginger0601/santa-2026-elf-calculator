@@ -52,6 +52,20 @@
   - 回 124,315 原件 → `submissions/60068218/60068218.raw`（ref 60068218，SHA-256 `d5137b88...`）
 - 附加实验（未改变最佳，不计入提交）：按 PLAN 首批 20 题（0299/0733/0726/0903/0148/0287/0965/0944/0194/0826/0090/0576/0111/0993/0257/0508/0117/0154/0672/0773）跑慢冷引擎，12 线程、每题 60 秒、seed 121900、donor v221；输出 `data/round2/search-001`，20 题均回放通过，0 胜 18 负（2 题等长），合并节省 0。
 
+## R2 并行补充实验（01:21–01:58，零收益，未提交）
+
+> 基于 124,314 基线（R2 提交前后并行执行），均未产生严格更短候选，不改变当前最佳 124,313。
+
+| 批次 | 题/预算 | 结果 | 产物 |
+|---|---|---|---|
+| next-001 | 20 题 × 150s × 4 线程，seed 121900，previous=engines/7，donor=v221 | 15 replayed，0W/13L（2 等长，5 未调度：0111/0183/0218/0051/0069），merged=124314 saved=0 | `data/next-001/` |
+| 外部程序扫描 | watch 下 ishankarnick、raunakdey07、lucifer19 xray_anchor/xray_public_patch 全部 | 对 124,314 逐题回放 0 胜 | `data/watch/` |
+| next-002 | 24 道外部提示“已知更短”题 × 300s × 24 线程，seed 122000 | 21 replayed，0W/18L（3 等长，3 未调度），merged=124314 saved=0 | `data/next-002/` |
+| next-003 | 同队列 offset 20，20 题 × 150s × 20 线程 | 15 replayed，0W/15L，merged=124314 saved=0 | `data/next-003/` |
+| LNS（raunakdey07 elf_lns.cpp，Zig 编译） | 24 题×30s；12 题×60s（PAIR=60,KMAX=5,LBEAM=60,DEEPK=3）；12 题×300s×2 随机序（PAIR=60） | 全部打平，0 条更短 | `data/local_lns/` |
+
+结论：以上零收益；当前最佳仍为 R2 的 **124,313**（ref 60072379，COMPLETE）；回滚点不变（R1 124,314 → `submissions/submitted-124314/candidate.csv`）。
+
 ## 执行人归属
 
 - **WorkBuddy（本机）**：60069973（R0，原样 sample 基线锚点）、60071555（R1，124,314 候选）、60072379（R2，124,313 候选，本次提交）。
