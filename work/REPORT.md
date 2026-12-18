@@ -3,7 +3,7 @@
 - 更新时间：2026-12-19（北京时间）
 - 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **当前最佳：124,314**（Kaggle 回执 60071555，COMPLETE）
+- **当前最佳：124,313**（Kaggle 回执 60072379，COMPLETE）
 
 ## 一、报名与数据
 
@@ -26,6 +26,7 @@
 | 2026-12-18 15:16 | 60068218 | `submission.csv`；Notebook Santa 2026 Public Program Portfolio fc6e38 \| Version 1 | Kaggle Notebook | 124,315 | 账号历史提交（Kaggle Notebook 提交，非本机 WorkBuddy CLI） |
 | 2026-12-18 16:09 | 60069973 | `baseline_sample_submission.csv`（原样 sample） | WorkBuddy 本机 CLI | 1,490,379 | WorkBuddy（本机，R0 基线锚点） |
 | 2026-12-18 16:59 | 60071555 | `candidate.csv`（124,314，仅 scored_0111 变短） | WorkBuddy 本机 CLI | 124,314 | WorkBuddy（本机，R1） |
+| 2026-12-18 17:24 | 60072379 | `candidate.csv`（124,313，仅 scored_0105 变短） | WorkBuddy 本机 CLI | 124,313 | WorkBuddy（本机，R2，当前最佳） |
 
 说明：
 
@@ -77,7 +78,58 @@ python frontier.py submissions/60068218/60068218.raw --patch data/run2/signal.cs
 - 回到上一最佳（124,315）：`submissions/60068218/60068218.raw`（SHA-256 `d5137b88...`），提交 ref 60068218。
 - 回到基线锚点（1,490,379）：`submissions/60069973/60069973.raw` / `work/baseline_sample_submission.csv`（逐字节一致，SHA-256 `5b9d3ba58b58c6b3c158ba2e7cc98ae66994a0f21168c95e65297214e274ab5d`），提交 ref 60069973。
 
-## 五、当前最佳与下一步
+## 五、R2 复核与提交：124,313
 
-- 当前最佳：**124,314**（60071555，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314。
-- 下一步按 PLAN.md：从 124,314 继续，首个验收目标 124,313 或更低；先做联合重建与高压题调度，第二批仍零收益则切换约束求解。提交纪律不变：只在本地总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。
+### 起点与来源
+
+- 起点：R1 当前最佳 124,314（ref 60071555，`submissions/submitted-124314/candidate.csv`，SHA-256 `48d85a50f9f0c152343ec7d15a2b36d3433870ac30be11700ff9d3e743b6292c`）。
+- 拉取 2026-12-18 17:xx UTC 更新后的公开 124,314 前沿输出并逐题回放扫描：
+  - `goodpjw2008/santa-2026-deep-rebuild-annealing-lb-124-314`（`submission.csv` / `submission_live_merge.csv`）
+  - `sefacicek46/santa-2026-hyperwalk-pollard-rho-lb-124-314`（`submission.csv`）
+  - `dennis6886/santa-2026-public-program-portfolio` 最新版（`submission.csv`）
+  - 三者对 `scored_0105` 给出同一份 138 条程序，均较本机 R1 的 139 条短 1 条；其余 999 题不短于本机（含 `scored_0111` 仍为 190，本机保留 189）。另外扫描了 lucifer19 x-ray v12–v26、boruikang 124315、navneetprabhat 等输出，无新增胜题。
+
+### 输入与哈希
+
+| 用途 | 本机路径 | SHA-256 |
+|---|---|---|
+| R1 基线 | `submissions/cv124314/candidate.csv` | `48d85a50f9f0c152343ec7d15a2b36d3433870ac30be11700ff9d3e743b6292c` |
+| 单题补丁 | `data/round2/patch_0105.csv` | `dea070a2046529c2a6212e2b1f78fbe71fef8a17a16f9ccc8642f8215479b41e` |
+| 新候选 | `data/round2/merge/candidate.csv` | `0a6b4d10b6d568620e328da561299f63cfe373d9a724a697c25cc16d254132f4` |
+
+### 复核命令与逐题差异
+
+```
+python frontier.py submissions/cv124314/candidate.csv --patch data/round2/patch_0105.csv --out data/round2/merge
+→ base submissions/cv124314/candidate.csv n=1000 cv=124314 sha256=48d85a50...
+  data/round2/patch_0105.csv n=1 length=138 vs_base=1W/0L incremental_saved=1 sha256=dea070a2...
+  merged=124313 saved=1 changed=1
+  verified data/round2/merge/candidate.csv n=1000 cv=124313 sha256=0a6b4d10...
+
+cd D:/WorkBuddy/Claw/santa-2026
+python verify.py verify --submission D:/space/codex/data/round2/merge/candidate.csv --puzzles data/puzzles.csv
+→ valid=true, rows=1000, total_instructions=124313, n_failures=0, missing/extra/dup 均为空
+```
+
+- 逐题差异：仅 `scored_0105`：139 → 138（省 1 条；bound 30；gap 108；peak_live 45；source `data/round2/patch_0105.csv`）；其余 999 题等长。明细 `data/round2/merge/audit.csv`。
+
+### 提交与回执
+
+- 备份：`submissions/submitted-124313/candidate.csv`（SHA-256 `0a6b4d10b6d568620e328da561299f63cfe373d9a724a697c25cc16d254132f4`）。
+- 命令：`kaggle competitions submit -c santa-2026 -f submissions/submitted-124313/candidate.csv -m "R2: 124313 = 60071555 base 124314 + scored_0105 139->138 merged from public 124314 frontier ..."`。
+- 回执 ref：**60072379**；提交时间 2026-12-18 17:24:17 UTC（北京 2026-12-19 01:24）；提交后当日剩 96 次额度。
+- 回执结果：**COMPLETE，分数 124,313**。当前最佳更新为 124,313。
+
+### 附加实验（未改变最佳）
+
+- 按 PLAN 首批 20 题，用慢冷引擎跑 `search_round.py submissions/submitted-124313/candidate.csv data/round2/search-001 --donor data/engines/v221/submission.csv --seed 121900 --threads 12 --seconds 60 --ids <20题>`：20 题均回放通过，0 胜 18 负（2 题等长），增量节省 0，合并仍 124,313。产物 `data/round2/search-001/`。
+
+### 回滚记录
+
+- 回 R1 最佳 124,314：`submissions/submitted-124314/candidate.csv`（ref 60071555，SHA-256 `48d85a50...`）。
+- 回 124,315 原件：`submissions/60068218/60068218.raw`（ref 60068218，SHA-256 `d5137b88...`）。
+
+## 六、当前最佳与下一步
+
+- 当前最佳：**124,313**（60072379，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313。
+- 下一步：Codex 额度恢复后基于 124,313 复盘更新 PLAN.md；下一验收目标 124,312 或更低。提交纪律不变：只在本地总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。
