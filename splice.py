@@ -64,7 +64,7 @@ def improvements(base, choices, donor):
             yield group
 
 
-def schedule(puzzle, base, donor, group):
+def schedule(puzzle, base, donor, group, *, preferred=()):
     # Retain the base derivation of shared interior nodes. Reject cycles.
     graph = {**donor, **base}
     for v in group:
@@ -89,6 +89,17 @@ def schedule(puzzle, base, donor, group):
 
     if not all(visit(v) for v in sorted(puzzle["goal"])):
         return None
+    if preferred:
+        # Keep only the useful nodes, but restore the original register-friendly
+        # order. Insert any new dependencies immediately before their first use.
+        needed = set(order)
+        done = set(puzzle["start"])
+        order.clear()
+        for v in preferred:
+            if v in needed:
+                visit(v)
+        for v in sorted(puzzle["goal"]):
+            visit(v)
     users = Counter(x for v in order for x in graph[v][1:])
     slots = {v: i for i, v in enumerate(puzzle["start"]) if users[v]}
     free = set(range(48)) - set(slots.values())
