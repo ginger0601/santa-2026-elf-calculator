@@ -3,7 +3,7 @@
 - 更新时间：2026-12-19（北京时间）
 - 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **当前最佳：124,313**（Kaggle 回执 60072379，COMPLETE）
+- **当前最佳：124,311**（Kaggle 回执 60074413，COMPLETE）
 
 ## 一、报名与数据
 
@@ -26,7 +26,8 @@
 | 2026-12-18 15:16 | 60068218 | `submission.csv`；Notebook Santa 2026 Public Program Portfolio fc6e38 \| Version 1 | Kaggle Notebook | 124,315 | 账号历史提交（Kaggle Notebook 提交，非本机 WorkBuddy CLI） |
 | 2026-12-18 16:09 | 60069973 | `baseline_sample_submission.csv`（原样 sample） | WorkBuddy 本机 CLI | 1,490,379 | WorkBuddy（本机，R0 基线锚点） |
 | 2026-12-18 16:59 | 60071555 | `candidate.csv`（124,314，仅 scored_0111 变短） | WorkBuddy 本机 CLI | 124,314 | WorkBuddy（本机，R1） |
-| 2026-12-18 17:24 | 60072379 | `candidate.csv`（124,313，仅 scored_0105 变短） | WorkBuddy 本机 CLI | 124,313 | WorkBuddy（本机，R2，当前最佳） |
+| 2026-12-18 17:24 | 60072379 | `candidate.csv`（124,313，仅 scored_0105 变短） | WorkBuddy 本机 CLI | 124,313 | WorkBuddy（本机，R2） |
+| 2026-12-18 18:22 | 60074413 | `candidate.csv`（124,311，scored_0576、scored_0760 各短 1 条） | WorkBuddy 本机 CLI | 124,311 | WorkBuddy（本机，R3，当前最佳） |
 
 说明：
 
@@ -136,7 +137,51 @@ python verify.py verify --submission D:/space/codex/data/round2/merge/candidate.
 - 回 R1 最佳 124,314：`submissions/submitted-124314/candidate.csv`（ref 60071555，SHA-256 `48d85a50...`）。
 - 回 124,315 原件：`submissions/60068218/60068218.raw`（ref 60068218，SHA-256 `d5137b88...`）。
 
+## 七、R3 复核与提交：124,311
+
+### 起点与来源
+
+- 起点：R2 当前最佳 124,313（ref 60072379，`submissions/submitted-124313/candidate.csv`，SHA-256 `0a6b4d10...`）。
+- 拉取 2026-12-18 17:42–18:19 UTC 更新后的公开 124,312 前沿输出并逐题回放扫描：
+  - kernels：`boruikang/santa-2026-live-intel-frontier-lb-124-312`、`dennis6886/santa-2026-public-program-portfolio`、`ghazarosbarseghyan91/santa-2026-error-chunk-merge`、`goodpjw2008/santa-2026-deep-rebuild-annealing-lb-124-312`、`omralinovtllama/santa-2026-20-dead-ends-measured-lb-124-312`、`sefacicek46/santa-2026-hyperwalk-pollard-rho-lb-124-312`、`viktorbarbarich/search-animated-in-3blue1brown-style-124-312`。
+  - datasets：`ishankarnick/santa-2026-frontier-programs`、`ozertuu/santa-2026-sota-portfolio-programs`、`sefacicek46/santa-2026-hyperwalk-programs-127988`、`viktorbarbarich/santa-2026-best-programs-explained`、`viktorbarbarich/santa-2026-value-graph-lns-programs`、`goodpjw2008/santa-2026-dag-lns-programs`、`ghazarosbarseghyan91/santa-2026-kg-state`。
+  - 这些输出相对本机基线在 3 道题上有差异：2 道更短（`scored_0576` 152→151、`scored_0760` 97→96），1 道更长（本机 R2 的 `scored_0105` 138 保留）。逐题取短后合并。
+
+### 输入与哈希
+
+| 用途 | 本机路径 | SHA-256 |
+|---|---|---|
+| R2 基线 | `submissions/submitted-124313/candidate.csv` | `0a6b4d10b6d568620e328da561299f63cfe373d9a724a697c25cc16d254132f4` |
+| 新候选 | `data/scan-124312-001/candidate.csv` | `eb866754a7de5d7a6d6a4946721f3bd961d95632656a7c2b6407e61d361b5348` |
+
+### 复核命令与逐题差异
+
+```
+python frontier.py submissions/submitted-124313/candidate.csv <7份公开submission.csv> --out data/scan-124312-001
+→ base submissions/submitted-124313/candidate.csv n=1000 cv=124313 sha256=0a6b4d10...
+  各公开候选 length=124312 vs_base=2W/1L
+  merged=124311 saved=2 changed=2
+  verified data/scan-124312-001/candidate.csv n=1000 cv=124311 sha256=eb866754...
+
+cd D:/WorkBuddy/Claw/santa-2026
+python verify.py verify --submission D:/space/codex/data/scan-124312-001/candidate.csv --puzzles data/puzzles.csv
+→ valid=true, rows=1000, total_instructions=124311, n_failures=0, missing/extra/dup 均为空
+```
+
+- 逐题差异：`scored_0576` 152 → 151（省 1 条；bound 28；gap 123；peak_live 45）；`scored_0760` 97 → 96（省 1 条；bound 29；gap 67；peak_live 30）；其余 998 题等长。明细 `data/scan-124312-001/audit.csv`。
+
+### 提交与回执
+
+- 备份：`submissions/submitted-124311/candidate.csv`（SHA-256 `eb866754a7de5d7a6d6a4946721f3bd961d95632656a7c2b6407e61d361b5348`）。
+- 回执 ref：**60074413**；提交时间 2026-12-18 18:22:29 UTC（北京 2026-12-19 02:22）；提交后当日剩 95 次额度。
+- 回执结果：**COMPLETE，分数 124,311**。当前最佳更新为 124,311。
+
+### 回滚记录
+
+- 回 R2 最佳 124,313：`submissions/submitted-124313/candidate.csv`（ref 60072379，SHA-256 `0a6b4d10...`）。
+- 回 R1 124,314：`submissions/submitted-124314/candidate.csv`（ref 60071555，SHA-256 `48d85a50...`）。
+
 ## 六、当前最佳与下一步
 
-- 当前最佳：**124,313**（60072379，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313。
-- 下一步：Codex 额度恢复后基于 124,313 复盘更新 PLAN.md；下一验收目标 124,312 或更低。提交纪律不变：只在本地总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。
+- 当前最佳：**124,311**（60074413，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311。
+- 下一步：Codex 额度恢复后基于 124,311 复盘更新 PLAN.md；下一验收目标 124,310 或更低。提交纪律不变：只在本地总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。
