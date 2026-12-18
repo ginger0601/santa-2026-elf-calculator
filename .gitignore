@@ -1,0 +1,13 @@
+# 凭据绝不入库
+kaggle.json
+*.kaggle/
+credentials*
+*secret*
+*.pem
+*.key
+.env
+# 数据与提交备份本地留存，不入库（体积大且含比赛数据）
+data/
+submissions/
+*.csv
+__pycache__/
