@@ -3,7 +3,7 @@
 - 更新时间：2026-12-19（北京时间）
 - 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **当前最佳：124,199**（Kaggle 回执 60116938 / 60116925，COMPLETE；同候选 SHA-256）
+- **本地验证最佳：124,197**（R21，本地 `frontier.py` + `verify.py` 双校验通过；按宝砸 2026-12-19 22:07 口径暂不提交 Kaggle）；**Kaggle 已确认最佳：124,199**（回执 60116938 / 60116925，COMPLETE；同候选 SHA-256）
 
 ## 一、报名与数据
 
@@ -868,3 +868,19 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 公开前沿：`data/pull_wb2220/`（14:00–14:23 UTC，14 kernel + 11 dataset）+ `data/pull_wb2238/`（14:31–14:35 UTC，1 kernel + 2 dataset），公开整份 124,203；对 124,199 逐题回放 `TOTAL wins 0 gain 0`（全部 CSV shorter=0）。program-pool 数据集下载多次 404，未扫描。
 - 本地实验：`rewrite.py` 全量 0 saved（new_values 22,856,117，simultaneous_tests 170，feasible 0）；并行会话 `data/camp-gc-gap1-03`（86 gap=1 题 × gc 300s × 24 线程，seed 950001）0 胜；本会话 `data/camp-tri-gap1-wb01`（86 gap=1 题 × triwalk 120s × 2 配置，seed 222001，28 并行）：86 runs、0 errors、0 invalid、0 shorter。
 - 结论：零收益轮，未提交、未改最佳；最佳保持 124,199，下一目标 124,198。
+
+## 十八、R21 本地验证 124,197（2026-12-19 23:19–23:59，未提交 Kaggle）
+
+- 口径：按宝砸 2026-12-19 22:07 指示「本地跑、不提交 Kaggle」，本轮只做本地优化与双校验，不消耗提交额度；成绩以本地 `frontier.py` + `verify.py` 双回放为证据。
+- 起点：本地/Kaggle 已确认最佳 124,199（ref 60116925 / 60116938 COMPLETE，`submissions/submitted-124199/candidate.csv`，SHA-256 `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134`）。
+- 同步与派活：origin/main 快进到 `782071f`（含 Bibi 新方案 `PLAN-BIBI.md` 与并行会话零收益记录 `13885ff`），工作区仅未跟踪 `cross_chain.py`（未改）；issue #1 新派活评论 7869512856（Bibi 23:16：前沿扫描加密、本地求解并行、结构实验试点、有改进就合并保持下降）。
+- 公开前沿加密扫描（0 胜）：`data/pull_wb1520d`（ishankarnick/santa-2026-frontier-programs 15:07 更新）、`data/pull_wb1526`（leoprovorov/cut-regrow-value-set-search 15:21 更新）、`data/pull_wb1534d`（ishankarnick 15:25 + leoprovorov ice-and-fire 15:21）、`data/pull_wb1557k`（omralinovtllama 15:53、akibshaikh07 15:39、quantilimitedcrystal 15:47）、`data/pull_wb1557d`（ishankarnick 15:42）——全部 1000 行整份对 124,199 `shorter=0`，公开整份仍 124,203。另复查 `pull_wb1504`/`1504d`/`1459`/`1440`/`1440d`/`1432`/`1432d` 亦 0 胜。
+- 本地慢冷批次（有收益）：`data/camp-gc-gap-wb2319`（56 道 hint gap>0 题 × gc 360s × 2 rep（base/mix eqlength 变体）× 20 线程，seed 231901，base 124,199）：112 jobs、95 R + 17 V、0 非法、2 胜 0 负，`scored_0576` 151→150、`scored_0875` 152→151（各 −1，均从原解缩短），耗时 2195.2s。patch `data/camp-gc-gap-wb2319/patch.csv` SHA-256 `07b0b2536f555b7a0884e952e06363ebf96b28dbdcf62a6686c102bacd9450a3`。
+- 结构实验：`cross_chain.py` 跨分支共享节点拆除重接（PLAN 下一轮方案 1，CP-SAT）——试点 12 道 PLAN 指定题（`data/cc-wb2319-*`，--seconds 6，parents 2，extra 30）480 窗口：465 INFEASIBLE + 15 UNKNOWN，0 胜；扩大到 gap>0 + 最长 30 题共 83 题（`data/cc-wb2319b-*`，--seconds 8，parents 2，extra 60）6,192 窗口（82 题完成、1 题仍在跑）：5,235 INFEASIBLE + 957 UNKNOWN，0 胜，字段 `best<before` 计 0。
+- 复核（双校验）：
+  - `python frontier.py submissions/submitted-124199/candidate.csv --patch data/camp-gc-gap-wb2319/patch.csv --out data/verify-wb2319` → patch 2W/0L incremental_saved=2，`merged=124197 saved=2 changed=2`，`verified data/verify-wb2319/candidate.csv n=1000 cv=124197 sha256=8f2d78857596f5efeda35966731cc1c4457d30757a5797195d0478c7b19dd49b`。
+  - `cd D:/WorkBuddy/Claw/santa-2026 && python verify.py verify --submission D:/space/codex/data/camp-gc-gap-wb2319/merge/candidate.csv --puzzles data/puzzles.csv` → `valid=true, rows=1000, total_instructions=124197, n_failures=0, missing/extra/dup 均为空, min_instr=2, max_instr=265`。
+  - 三份候选（merge、verify 输出、备份）SHA-256 一致：`8f2d78857596f5efeda35966731cc1c4457d30757a5797195d0478c7b19dd49b`。
+- 备份：`submissions/local-verified-124197/candidate.csv`（SHA-256 同上）；未提交 Kaggle（无回执 ref）。
+- 回滚点：回 Kaggle 已确认最佳 124,199 → `submissions/submitted-124199/candidate.csv`（ref 60116925/60116938，SHA-256 `aa22c787...`）。
+- 当前状态：本地验证最佳 **124,197**（未提交）；Kaggle 已确认最佳 124,199；下一目标 124,196。后续按 `PLAN-BIBI.md` P0 推进隐藏基数检测与结构性降法。

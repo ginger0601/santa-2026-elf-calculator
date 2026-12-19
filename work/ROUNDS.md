@@ -26,7 +26,8 @@
 | R17 | 2026-12-19 16:23 | 60102473 | 124,209，`submitted-124209/candidate.csv` | R16（124,210） | 124,209 | −1 | 1000/1000 通过，总长 124,209；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124209/candidate.csv` · `b9a8ef7705840214c2562a3beb286abb64f42e93a16fec3332ae8bcb91649c20` |
 | R18 | 2026-12-19 17:24 | 60105045 | 124,207，`submitted-124207/candidate.csv` | R17（124,209） | 124,207 | −2 | 1000/1000 通过，总长 124,207；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124207/candidate.csv` · `fadc7bd94bb911f96ca8260788d036f81e82aebffefe375f0f37d7d47ae6cb87` |
 | R20 | 2026-12-19 22:04 | 60116925 / 60116938 | 124,199，`submitted-124199/candidate.csv` | R19（124,200）/ 本自动化合并自 R18（124,207） | 124,199 | −1（对 R19；本批相对 124,207 省 8 条 6 题） | 1000/1000 通过，总长 124,199；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124199/candidate.csv` · `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134` |
-| **R20（当前最佳）** | **2026-12-19 22:04** | **60116938 / 60116925** | **124,199，`submitted-124199/candidate.csv`** | **R19（124,200）** | **124,199** | **−1** | **1000/1000 通过，总长 124,199；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124199/candidate.csv` · `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134`** |
+| **R20（Kaggle 已确认最佳）** | **2026-12-19 22:04** | **60116938 / 60116925** | **124,199，`submitted-124199/candidate.csv`** | **R19（124,200）** | **124,199** | **−1** | **1000/1000 通过，总长 124,199；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124199/candidate.csv` · `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134`** |
+| **R21（本地验证最佳，未提交 Kaggle）** | **2026-12-19 23:56** | **—（本地验证，按宝砸 22:07 口径暂不提交）** | **124,197，`submissions/local-verified-124197/candidate.csv`** | **R20（124,199）** | **124,197（本地双校验）** | **−2** | **1000/1000 通过，总长 124,197；`frontier.py` + `verify.py` 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-124197/candidate.csv` · `8f2d78857596f5efeda35966731cc1c4457d30757a5797195d0478c7b19dd49b`** |
 
 ## R1 详情（2026-12-19）
 
@@ -413,3 +414,14 @@
 - 本会话 triwalk 长预算批：`data/camp-tri-gap1-wb01`（86 道 hint gap=1 题 × tw.exe 120s × 2 配置（`--cap 1 --T 0.2 --rb 0.6 --deep 0.1` / `--cap 1 --T 0.2 --rb 0.85 --deep 0.4`）× 1 种子，seed 222001，parallel 28，base 124199）：86 runs、0 errors、0 invalid、0 shorter（481.5s）。
 - 基线复锚：`frontier.py submissions/submitted-124199/candidate.csv` → n=1000 cv=124199 sha256 `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134`；`verify.py verify --submission .../submitted-124199/candidate.csv --puzzles data/puzzles.csv` → valid=true、rows=1000、total_instructions=124199、n_failures=0。
 - 结果：本轮无严格更短候选，未提交 Kaggle、未改最佳；当前最佳仍 **124,199**（ref 60116925/60116938 COMPLETE），下一目标 124,198。
+
+## R21 详情（2026-12-19 23:19–23:59，本地验证 124,197，未提交）
+
+- 口径：按宝砸 22:07 指示本地跑、不提交 Kaggle；本轮成绩以本地双校验为证据，无回执 ref。
+- 起点：124,199（ref 60116925/60116938 COMPLETE，sha `aa22c787...`）。
+- 公开前沿加密扫描（0 胜）：`pull_wb1520d`、`pull_wb1526`、`pull_wb1534d`、`pull_wb1557k`、`pull_wb1557d` 等 15:07–15:53 UTC 新输出整份对 124,199 均 shorter=0，公开整份仍 124,203。
+- 本地慢冷（收益）：`data/camp-gc-gap-wb2319`（56 道 gap>0 题 × gc 360s × 2 rep × 20 线程，seed 231901，mode mix，112 jobs）：95 R + 17 V、0 非法、2 胜：`scored_0576` 151→150、`scored_0875` 152→151（saved 2，2195.2s）；patch sha `07b0b2536f555b7a0884e952e06363ebf96b28dbdcf62a6686c102bacd9450a3`。
+- 结构实验：`cross_chain.py` 跨分支重建 12 道 PLAN 题（480 窗口：465 INF + 15 UNKNOWN）+ 83 道 gap/最长题（6,192 窗口：5,235 INFEASIBLE + 957 UNKNOWN），0 胜。
+- 双校验：`frontier.py submissions/submitted-124199/candidate.csv --patch data/camp-gc-gap-wb2319/patch.csv --out data/verify-wb2319` → 2W/0L merged=124197 saved=2 changed=2 sha `8f2d78857596f5efeda35966731cc1c4457d30757a5797195d0478c7b19dd49b`；`verify.py` valid=true rows=1000 total=124197 n_failures=0。
+- 备份：`submissions/local-verified-124197/candidate.csv`；回滚点：`submissions/submitted-124199/candidate.csv`（ref 60116925/60116938）。未提交 Kaggle。
+- 当前状态：本地验证最佳 **124,197**；Kaggle 已确认最佳 124,199；下一目标 124,196。
