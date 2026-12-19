@@ -3,7 +3,7 @@
 - 更新时间：2026-12-19（北京时间）
 - 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **当前最佳：124,303**（Kaggle 回执 60087264，COMPLETE）
+- **当前最佳：124,302**（Kaggle 回执 60089521，COMPLETE）
 
 ## 一、报名与数据
 
@@ -32,7 +32,8 @@
 | 2026-12-18 20:23 | 60077917 | `candidate.csv`（124,306，scored_0045 短 1 条、scored_0055 短 2 条） | WorkBuddy 本机 CLI | 124,306 | WorkBuddy（本机，R5） |
 | 2026-12-18 20:29 | 60078145 | `candidate.csv`（124,305，scored_0591 短 1 条） | WorkBuddy 本机 CLI | 124,305 | WorkBuddy（本机，R6） |
 | 2026-12-19 00:37 | 60085669 | `candidate.csv`（124,304，scored_0491 短 1 条） | WorkBuddy 本机 CLI | 124,304 | WorkBuddy（本机，R7） |
-| 2026-12-19 01:27 | 60087264 | `candidate.csv`（124,303，scored_0744 短 1 条） | WorkBuddy 本机 CLI | 124,303 | WorkBuddy（本机，R8，当前最佳） |
+| 2026-12-19 01:27 | 60087264 | `candidate.csv`（124,303，scored_0744 短 1 条） | WorkBuddy 本机 CLI | 124,303 | WorkBuddy（本机，R8） |
+| 2026-12-19 02:32 | 60089521 | `candidate.csv`（124,302，scored_0861 短 1 条） | WorkBuddy 本机 CLI | 124,302 | WorkBuddy（本机，R9，当前最佳） |
 
 说明：
 
@@ -413,7 +414,54 @@ python verify.py verify --submission D:/space/codex/data/scan-0125-verify/candid
 - 回 R7 最佳 124,304：`submissions/submitted-124304/candidate.csv`（ref 60085669，SHA-256 `6eda93d2...`）。
 - 回 R6 124,305：`submissions/submitted-124305/candidate.csv`（ref 60078145，SHA-256 `2a2adedd...`）。
 
+## 十三、R9 复核与提交：124,302
+
+### 起点与来源
+
+- 起点：R8 当前最佳 124,303（ref 60087264，`submissions/submitted-124303/candidate.csv`，SHA-256 `5f8b2ff5...`）。
+- 同步：`git fetch origin` 快进到 Bibi 一审 `7016231`（新增 `reviews/review-02-r1-r8-to-124303.md`）；issue #1 仍 open（standing:true），无新增外部派活评论，继续按 PLAN 推进。
+- 新最佳来源：拉取 2026-12-19 01:22–02:22 UTC 更新的公开前沿输出（`data/pull_0225/`）并逐题回放扫描：20 份 kernel 输出（ozertuu open-frontier-124-306、sefacicek46 beam-dict / hyperwalk-pollard-rho-124-306、goodpjw2008 gap-guided-gpu-rebuild-124-306、ghazarosbarseghyan91 verified-merge、viktorbarbarich 两篇、leoprovorov engine-race、boruikang live-intel-124-307、banany338、jinusun register-wall-atlas-124-307、dennis6886 portfolio、proamari、sharad9369 七个 v151/v173 fork）与 10 份 dataset 程序表（goodpjw2008 dag-lns-programs、ishankarnick frontier-programs、ozertuu sota-portfolio-programs、sefacicek46 hyperwalk-programs-127988、viktorbarbarich best-programs / value-graph-lns、leoprovorov ice-and-fire-programs、boruikang leaderboard-and-baseline-intel、ghazarosbarseghyan91 kg-state、georgymamarin two-program-lineages）。其中多份为 124,306 或 124,307 的公开组合，逐题合并后仅 `scored_0861` 147→146 更短（省 1 条；bound 30；gap 116；peak_live 45），来自 `goodpjw2008/santa-2026-dag-lns-programs` 的 `our_programs.csv`；其余公开输出对 124,303 均无胜题。
+
+### 输入与哈希
+
+| 用途 | 本机路径 | SHA-256 |
+|---|---|---|
+| R8 基线 | `submissions/submitted-124303/candidate.csv` | `5f8b2ff507f2f85bd9146b5c60cba90afbdf3f53090c0941c8ee393f935c83d1` |
+| 新候选 | `data/scan-0225-k/candidate.csv` | `31cc14f7afa22e61ffc62e46a8c94faf3688a375b1291dc80fc791d9bd627e19` |
+
+### 复核命令与逐题差异
+
+```
+python frontier.py submissions/submitted-124303/candidate.csv $(cat data/pull_0225/valid_csvs_lf.txt) --out data/scan-0225-k
+→ ... goodpjw2008 dag-lns-programs/our_programs.csv n=1000 length=124306 vs_base=1W/4L incremental_saved=1
+→ merged=124302 saved=1 changed=1
+  verified data/scan-0225-k/candidate.csv n=1000 cv=124302 sha256=31cc14f7...
+
+python frontier.py submissions/submitted-124303/candidate.csv data/scan-0225-k/candidate.csv --out data/scan-0225-verify
+→ candidate.csv n=1000 length=124302 vs_base=1W/0L incremental_saved=1
+→ merged=124302 saved=1 changed=1
+  verified data/scan-0225-verify/candidate.csv n=1000 cv=124302 sha256=31cc14f7...
+
+cd D:/WorkBuddy/Claw/santa-2026
+python verify.py verify --submission D:/space/codex/data/scan-0225-k/candidate.csv --puzzles data/puzzles.csv
+→ valid=true, rows=1000, total_instructions=124302, n_failures=0, missing/extra/dup 均为空
+```
+
+- 逐题差异：`scored_0861` 147 → 146（省 1 条；bound 30；gap 116；peak_live 45）；其余 999 题等长。明细 `data/scan-0225-k/audit.csv`。
+
+### 提交与回执
+
+- 备份：`submissions/submitted-124302/candidate.csv`（SHA-256 `31cc14f7afa22e61ffc62e46a8c94faf3688a375b1291dc80fc791d9bd627e19`）。
+- 命令：`kaggle competitions submit -c santa-2026 -f submissions/submitted-124302/candidate.csv -m "R9: 124302 = 60087264 base 124303 + scored_0861 147->146 from goodpjw2008 dag-lns-programs our_programs.csv (pull 02:22 UTC); local replay 1000/1000 pass, sha256 31cc14f7..."`。
+- 回执 ref：**60089521**；提交时间 2026-12-19 02:32:03 UTC（北京 2026-12-19 10:32）；提交后当日剩 97 次额度。
+- 回执结果：**COMPLETE，分数 124,302**。当前最佳更新为 124,302。
+
+### 回滚记录
+
+- 回 R8 最佳 124,303：`submissions/submitted-124303/candidate.csv`（ref 60087264，SHA-256 `5f8b2ff5...`）。
+- 回 R7 124,304：`submissions/submitted-124304/candidate.csv`（ref 60085669，SHA-256 `6eda93d2...`）。
+
 ## 六、当前最佳与下一步
 
-- 当前最佳：**124,303**（60087264，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303。
+- 当前最佳：**124,302**（60089521，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302。
 - 下一步：按 Codex 更新的 PLAN.md「下一轮」执行跨分支重建、高压题重排与随机探索（已提供 `joint_search.py`）；继续消化剩余未尝试的外部提示题，并同步扫描新公开前沿。提交纪律不变：只在总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。
