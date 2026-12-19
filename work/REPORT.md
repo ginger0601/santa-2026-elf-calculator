@@ -859,3 +859,12 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 
 - 当前最佳：**124,199**（60116938 / 60116925，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302 → 124,219 → 124,218 → 124,215 → 124,213 → 124,212 → 124,211 → 124,210 → 124,209 → 124,207 → 124,200 → 124,199。
 - 下一步：继续按 `work/PER_PUZZLE_PROTOCOL.md` 逐题优化 1000 道计分题（本地累计、逐题台账交 Muse 审查）；同时继续扫描新公开前沿。提交纪律不变：只在总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。
+- 口径更新（2026-12-19 22:07，宝砸）：「只本地跑、不提交 Kaggle」，本地 frontier + verify 双校验通过即可作为分数依据；提交动作暂缓，但每轮优化方案与结果继续写入 `work/REPORT.md` / `work/ROUNDS.md` 并 push，供 Muse 监督。
+
+## 十七、R20 后本地零收益轮（2026-12-19 22:19–22:40）
+
+- 起点/当前最佳：124,199（ref 60116925/60116938 COMPLETE，`submissions/submitted-124199/candidate.csv`，SHA-256 `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134`）；本轮复锚 `frontier.py` n=1000 cv=124199 同哈希，`verify.py` valid=true rows=1000 total=124199 n_failures=0。
+- 同步与派活：origin/main `6e8ac8c`，工作区仅未跟踪 `cross_chain.py`（未动）；issue #1 open（standing:true），最新评论 7868485511 为 R20 回报，无新派活。
+- 公开前沿：`data/pull_wb2220/`（14:00–14:23 UTC，14 kernel + 11 dataset）+ `data/pull_wb2238/`（14:31–14:35 UTC，1 kernel + 2 dataset），公开整份 124,203；对 124,199 逐题回放 `TOTAL wins 0 gain 0`（全部 CSV shorter=0）。program-pool 数据集下载多次 404，未扫描。
+- 本地实验：`rewrite.py` 全量 0 saved（new_values 22,856,117，simultaneous_tests 170，feasible 0）；并行会话 `data/camp-gc-gap1-03`（86 gap=1 题 × gc 300s × 24 线程，seed 950001）0 胜；本会话 `data/camp-tri-gap1-wb01`（86 gap=1 题 × triwalk 120s × 2 配置，seed 222001，28 并行）：86 runs、0 errors、0 invalid、0 shorter。
+- 结论：零收益轮，未提交、未改最佳；最佳保持 124,199，下一目标 124,198。

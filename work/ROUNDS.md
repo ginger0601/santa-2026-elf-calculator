@@ -402,3 +402,14 @@
 - 复核：`frontier.py --patch data/scan-1349/patch.csv --out data/round-1349` → 6W/0L merged=124199 saved=8 changed=6 sha `aa22c787...`；二次 frontier 同哈希；verify.py valid=true rows=1000 total=124199 0 failures。
 - 提交：本自动化 ref **60116925**（14:04:36 UTC）、并行会话 ref **60116938**（14:04:49 UTC），均 COMPLETE **124,199**（同候选同哈希，不重复计益；当日剩 85 次）；备份 `submissions/submitted-124199/candidate.csv`。
 - 回滚点：回 R19 124,200 → `submissions/submitted-124200/candidate.csv`（ref 60116440）；回 R18 124,207 → `submissions/submitted-124207/candidate.csv`（ref 60105045）。
+
+## 本地零收益轮（2026-12-19 22:19–22:40，R20 后）
+
+- 口径：宝砸 22:07 明确「只本地跑、不提交 Kaggle」（本地 frontier + verify 双校验即可看分，省提交额度）；本轮起提交暂缓，但每轮优化方案与结果照常写入 `work/REPORT.md` / `work/ROUNDS.md` 并 push，供 Muse 逐题监督。
+- 同步与派活：origin/main `6e8ac8c`（无新提交）；工作区仅未跟踪 `cross_chain.py`（未动）；issue #1 open（standing:true），最新评论 7868485511 为本自动化 R20 回报，无新外部派活。
+- 公开前沿：`data/pull_wb2220/`（14:00–14:23 UTC 更新的 14 kernel + 11 dataset，公开整份 124,203：fhjzwh、jinusun、cosmorin、ghazaros verified-merge、farshidamira、proamari、boruikang、sefacicek46×2、ozertuu、dennis6886、goodpjw2008、banany338、leoprovorov 等）+ `data/pull_wb2238/`（14:31–14:35 UTC：leoprovorov engine-race kernel、ishankarnick frontier-programs、leoprovorov ice-and-fire）。逐题回放基线 124,199（`submissions/submitted-124199/candidate.csv`）：全部 CSV `shorter=0`，`TOTAL wins 0 gain 0`；公开整份 124,203 在每题均不短于本机 124,199。`ghazarosbarseghyan91/santa-2026-program-pool`（14:23 更新）多次下载失败（Kaggle 404 resource not found），未扫描。
+- 本地确定性改写：`rewrite.py submissions/submitted-124199/candidate.csv data/wb2220-rewrite` → steps 124199、helpers 97301、new_values 22,856,117、useful_pairs 673,527、simultaneous_tests 170、feasible 0、saved 0。
+- 并行会话 gc 批：`data/camp-gc-gap1-03`（86 道 hint gap=1 题 × gc 300s × 24 线程，seed 950001，base 124199，mode mix）：86 jobs，63 R + 23 V、0 非法、0 胜（1303.3s）。
+- 本会话 triwalk 长预算批：`data/camp-tri-gap1-wb01`（86 道 hint gap=1 题 × tw.exe 120s × 2 配置（`--cap 1 --T 0.2 --rb 0.6 --deep 0.1` / `--cap 1 --T 0.2 --rb 0.85 --deep 0.4`）× 1 种子，seed 222001，parallel 28，base 124199）：86 runs、0 errors、0 invalid、0 shorter（481.5s）。
+- 基线复锚：`frontier.py submissions/submitted-124199/candidate.csv` → n=1000 cv=124199 sha256 `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134`；`verify.py verify --submission .../submitted-124199/candidate.csv --puzzles data/puzzles.csv` → valid=true、rows=1000、total_instructions=124199、n_failures=0。
+- 结果：本轮无严格更短候选，未提交 Kaggle、未改最佳；当前最佳仍 **124,199**（ref 60116925/60116938 COMPLETE），下一目标 124,198。
