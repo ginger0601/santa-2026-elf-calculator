@@ -843,7 +843,7 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
   - 回执：SubmissionStatus.COMPLETE，publicScore **124,200**。
 - 备份：`submissions/submitted-124200/candidate.csv`（SHA-256 `1e227036d2eca079d3a818b3f4b021439aa1faabbf78d566c0c1e16388e30681`）。
 - 回滚点：回上一最佳 124,207 → `submissions/submitted-124207/candidate.csv`（ref 60105045，SHA-256 `fadc7bd9...`）。
-- 并行本地批（本机另一会话）：`data/camp-gc-gap1-02`（86 道 hint gap=1 题 × gc 240s × 28 线程，seed 910001，base 124207）62 R + 24 V、0 非法、0 胜；本机本会话另起 `data/camp-gc-gap2-02`（32 道 hint gap≥2 题 × gc 300s × 28 线程，seed 920001，base 124207，mode mix）运行中。
+- 并行本地批（本机另一会话）：`data/camp-gc-gap1-02`（86 道 hint gap=1 题 × gc 240s × 28 线程，seed 910001，base 124207）62 R + 24 V、0 非法、0 胜；本机本会话另起 `data/camp-gc-gap2-02`（32 道 hint gap≥2 题 × gc 300s × 28 线程，seed 920001，base 124207，mode mix）：15 R + 17 V、0 非法、0 胜（633.3s），saved=0。
 
 ## 十六、当前最佳与下一步
 

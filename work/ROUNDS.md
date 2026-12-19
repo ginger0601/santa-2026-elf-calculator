@@ -392,3 +392,4 @@
 - 复核：`frontier.py --patch` 5W/0L merged=124200 saved=7 changed=5（sha256 `1e227036d2eca079d3a818b3f4b021439aa1faabbf78d566c0c1e16388e30681`）；`verify.py` valid=true rows=1000 total=124200 0 failures。
 - 提交：ref **60116440** COMPLETE **124,200**（13:56:05 UTC，北京 21:56；当日剩 86 次）；备份 `submissions/submitted-124200/candidate.csv`。
 - 回滚点：回 R18 124,207 → `submissions/submitted-124207/candidate.csv`（ref 60105045）。
+- 附加本地批：`data/camp-gc-gap2-02` 32 道 hint gap≥2 题 × gc 300s × 28 线程（seed 920001，base 124207，mode mix）15 R + 17 V、0 非法、0 胜（633.3s）。
