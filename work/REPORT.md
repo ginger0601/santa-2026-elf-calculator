@@ -884,3 +884,4 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 备份：`submissions/local-verified-124197/candidate.csv`（SHA-256 同上）；未提交 Kaggle（无回执 ref）。
 - 回滚点：回 Kaggle 已确认最佳 124,199 → `submissions/submitted-124199/candidate.csv`（ref 60116925/60116938，SHA-256 `aa22c787...`）。
 - 当前状态：本地验证最佳 **124,197**（未提交）；Kaggle 已确认最佳 124,199；下一目标 124,196。后续按 `PLAN-BIBI.md` P0 推进隐藏基数检测与结构性降法。
+- 本会话附加零收益实验：公开前沿 `data/pull_wb2325/2335/2342/2353/2358` 与 14:23 版 program-pool（23,721 条程序）对 124,199 均 0 胜；公开等长异构变体池 `data/wb_pubvariants.jsonl`（106 题、414 条）；变体起点 triwalk `data/camp-tri-var-gap2-wb01`（39 题 ×150s ×2 配置，seed 232501，39 runs 0 缩短）与 `data/camp-tri-var-gap1-wb01`（67 题 ×110s，seed 232601，67 runs 0 缩短）；同候选备份 `submissions/local-124197/candidate.csv`（sha `8f2d7885...`）。
