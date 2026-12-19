@@ -18,7 +18,8 @@
 | R9 | 2026-12-19 10:32 | 60089521 | 124,302，`submitted-124302/candidate.csv` | R8（124,303） | 124,302 | −1 | 1000/1000 通过，总长 124,302；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124302/candidate.csv` · `31cc14f7afa22e61ffc62e46a8c94faf3688a375b1291dc80fc791d9bd627e19` |
 | R10 | 2026-12-19 11:24 | 60091273 | 124,219，`submitted-124219/candidate.csv` | R9（124,302） | 124,219 | −83 | 1000/1000 通过，总长 124,219；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124219/candidate.csv` · `f11a2a013831f0ca8975cbfda916218b9f13090a560f8369f862adf0279d49a4` |
 | R11 | 2026-12-19 12:35 | 60093450 | 124,218，`submitted-124218/candidate.csv` | R10（124,219） | 124,218 | −1 | 1000/1000 通过，总长 124,218；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124218/candidate.csv` · `1e73cefd6946a64f160a3a18d41b5877abf3d121aaf88a47903d2bb60d20d1e8` |
-| **R12（当前最佳）** | **2026-12-19 13:28** | **60095492** | **124,215，`submitted-124215/candidate.csv`** | **R11（124,218）** | **124,215** | **−3** | **1000/1000 通过，总长 124,215；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124215/candidate.csv` · `72fee48b2af496fb302431146efc659b11ba5af076065eaffda62e8b610da87f`** |
+| R12 | 2026-12-19 13:28 | 60095492 | 124,215，`submitted-124215/candidate.csv` | R11（124,218） | 124,215 | −3 | 1000/1000 通过，总长 124,215；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124215/candidate.csv` · `72fee48b2af496fb302431146efc659b11ba5af076065eaffda62e8b610da87f` |
+| **R13（当前最佳）** | **2026-12-19 14:34** | **60098185** | **124,213，`submitted-124213/candidate.csv`** | **R12（124,215）** | **124,213** | **−2** | **1000/1000 通过，总长 124,213；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124213/candidate.csv` · `5c8eee6f5344345141803c52685cb03e154350505072c57fbc9d5c73b04c03ee`** |
 
 ## R1 详情（2026-12-19）
 
@@ -288,3 +289,25 @@
 - 回滚点：
   - 回上一最佳 124,218 → `submissions/submitted-124218/candidate.csv`（ref 60093450，SHA-256 `1e73cefd...`）
   - 回 R10 124,219 → `submissions/submitted-124219/candidate.csv`（ref 60091273，SHA-256 `f11a2a01...`）
+
+## R13 详情（2026-12-19）
+
+- 起点：当前最佳 124,215（ref 60095492，`submissions/submitted-124215/candidate.csv`，SHA-256 `72fee48b...`）。
+- 同步与派活：`git fetch origin` 后 origin/main 仍为 `cdd0fcd`，工作区干净；issue #1 仍 open（standing:true），11 条评论均为既有回报，无新增外部派活，继续按 PLAN 推进。
+- 公开前沿扫描：拉取 2026-12-19 05:20–06:26 UTC 更新的公开输出（`data/pull_0619/`：20 份 kernel 输出 + 9 份 dataset，约 35 份 `id,program` CSV）。多份公开整份候选（goodpjw2008 gap-guided-gpu-rebuild、ishankarnick frontier-programs、ozertuu open-frontier、sefacicek46 beam-dict/hyperwalk、dennis6886 portfolio、boruikang live-intel、cosmorin world-1-public-exact 等，多为 124,216）对基线 2W/0L：`scored_0049` 141→140、`scored_0206` 142→141（各短 1 条），其余 998 题等长。
+- 输入核对：
+  - R12 基线 `submissions/submitted-124215/candidate.csv` → `72fee48b2af496fb302431146efc659b11ba5af076065eaffda62e8b610da87f`
+  - 补丁 `data/scan-0619/patch.csv` → `0c8882b42d44c1a43c14bb3f2ae5624a6f42b3c919db60c4ee45a912121540a4`
+  - 新候选 `data/scan-0619/merge/candidate.csv` → `5c8eee6f5344345141803c52685cb03e154350505072c57fbc9d5c73b04c03ee`
+- 复核命令：
+  - `python frontier.py submissions/submitted-124215/candidate.csv --patch data/scan-0619/patch.csv --out data/scan-0619/merge` → `patch n=2 length=281 2W/0L`，`merged=124213 saved=2 changed=2`，`verified ... cv=124213 sha256=5c8eee6f...`
+  - `python frontier.py submissions/submitted-124215/candidate.csv data/scan-0619/merge/candidate.csv --out data/scan-0619/verify` → `2W/0L incremental_saved=2`，`merged=124213 saved=2 changed=2`，同 SHA-256
+  - `cd D:/WorkBuddy/Claw/santa-2026 && python verify.py verify --submission D:/space/codex/data/scan-0619/merge/candidate.csv --puzzles data/puzzles.csv` → `valid=true`，`rows=1000`，`total_instructions=124213`，`n_failures=0`，无缺/重/多 ID。
+- 逐题差异：`scored_0049` 141→140、`scored_0206` 142→141（各省 1 条，共 2 条）；其余 998 题等长。明细 `data/scan-0619/merge/audit.csv`。
+- 提交：`kaggle competitions submit -c santa-2026 -f submissions/submitted-124213/candidate.csv -m "R13: 124213 = 60095492 base 124215 + 2 puzzles shorter (scored_0049 141->140, scored_0206 142->141, -2) from public 124216 frontier goodpjw2008 dag-lns-programs / ishankarnick frontier-programs (pull 05:20-06:26 UTC); replay 1000/1000 pass, sha256 5c8eee6f..."`。
+  - 回执 ref **60098185**，提交时间 2026-12-19 06:34:23 UTC（北京 2026-12-19 14:34）；提交后当日剩 93 次额度。
+  - 回执：SubmissionStatus.COMPLETE，publicScore **124,213**。
+- 备份：`submissions/submitted-124213/candidate.csv`（SHA-256 `5c8eee6f5344345141803c52685cb03e154350505072c57fbc9d5c73b04c03ee`）。
+- 回滚点：
+  - 回上一最佳 124,215 → `submissions/submitted-124215/candidate.csv`（ref 60095492，SHA-256 `72fee48b...`）
+  - 回 R11 124,218 → `submissions/submitted-124218/candidate.csv`（ref 60093450，SHA-256 `1e73cefd...`）
