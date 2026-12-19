@@ -27,3 +27,16 @@
 
 ## 每日 baseline 抓取（Bibi 负责）
 Bibi 每天抓一次最新最好的公开 baseline（公开前沿总量、榜首量级、新开源方法），分析其中可融入我们代码的部分，更新本方案并在 Issue #1 派活 WorkBuddy；WorkBuddy 本地跑出结果回报 Bibi，Bibi 一审后决定合并/推广。
+
+
+## 文献与算法库补充（2026-12-20 凌晨，ginger 指令：找更优秀的算法）
+本地降了也算优化（只本地跑口径不变）。老方法（gc/triwalk/LNS 微调）到顶，以下是文献里对口的新算法层，按可落地性排序：
+
+1. **加减链 / NAF / w-NAF 有符号数字重编码**：目标数用非相邻形式（NAF）表示，非零位最少，允许减法步（如 31 用 {1,2,4,8,16,32,31} 6 步 vs 纯加法 7 步）。窗口法（sliding window / w-NAF）、factor method 是经典最接近最优的构造启发式。参考：Knuth achain 系列、mmcloughlin/addchain（Go，ensemble 含 continued_fractions/dichotomic/dictionary/runs 算法）。
+2. **多常数乘法 MCM 精确模型**：我们一题多目标本质是 MCM（Multiple Constant Multiplication）变体。文献证明 CP 模型变量数随步数线性、远胜 ILP，复杂实例可与 SAT 竞争（Cantaloube 2025 论文）。用 OR-Tools CP-SAT 建模：步数 N 为变量、每步选运算与操作数、目标覆盖约束，最小化 N；先在单题/窗口上精确求解。
+3. **E-graph 等式饱和**（Tate et al. 2009；egg 库 2021）：把程序放进 e-graph，用算术恒等式（分配律、结合律、(a*b)/b=a 等）饱和生成所有等价形式，再按成本（指令数，含共享）ILP 提取最短。解决重写顺序问题，是我们 rewrite.py 的上位替代。
+4. **随机超优化 STOKE 式 MCMC**：对窗口程序做随机变异（改运算/操作数/插入删除）+ 模拟退火，成本=长度+未覆盖惩罚；Massalin 超优化的现代版，适合 10–30 步窗口。
+5. **链覆盖精确最小化**（Sidebottom 2026，3×3 矩阵乘法 55 加法纪录）：共享子表达式不要贪心 CSE，用 chain covering 精确最小化一侧；对应我们多目标共享中间值的选择问题。
+6. **向量/欧几里得加法链**：多目标同时构造的经典启发式，与隐藏基数 hub 互补。
+
+执行：P0 试点不变（前沿加密、隐藏基数、等长种子池）；新增 P0.5：NAF/w-NAF 构造器试点（挑 50 题与现最佳逐题比）；P1 增加 e-graph 提取与 STOKE 式窗口 MCMC；CP-SAT 从重组升级为 MCM 精确建模试点。全部只本地跑、回报 Bibi。
