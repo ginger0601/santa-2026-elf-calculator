@@ -3,7 +3,7 @@
 - 更新时间：2026-12-19（北京时间）
 - 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **当前最佳：124,209**（Kaggle 回执 60102473，COMPLETE）
+- **当前最佳：124,207**（Kaggle 回执 60105045，COMPLETE）
 
 ## 一、报名与数据
 
@@ -777,7 +777,41 @@ python verify.py verify --submission D:/space/codex/data/scan-0801/merge/candida
 - 说明：本批证明长预算慢冷对 gap=1 提示题并非全饱和（C2 攻 32 道 gap≥2 全 0 胜，gap=1 86 题出了 1 题 1 步）；逐题台账 C3 批将如实记账（含来源、耗时、结果）供 Muse 审查。
 - 回滚点：回 R16 124,210 → `submissions/submitted-124210/candidate.csv`（ref 60101982）。
 
+## 十五之七、R18 复核与提交：124,207
+
+- 起点：当前最佳 124,209（ref 60102473，`submissions/submitted-124209/candidate.csv`，SHA-256 `b9a8ef7705840214c2562a3beb286abb64f42e93a16fec3332ae8bcb91649c20`）。
+- 同步与派活：`git fetch origin` 后本地 HEAD = origin/main = `8381fc8`（C3 台账已推送），工作区仅未跟踪 `cross_chain.py`（未动）；issue #1 仍 open（standing:true），22 条评论最新 7864010942 为本机 C4 回复，无新外部派活 → 持续推进。
+- 公开前沿扫描：`data/pull_0919/`（08:44–09:17 UTC 更新的 17 份 kernel 输出 OK 17 + 8 份 dataset 程序表 OK 8）。多份公开整份候选已到 124,211：`goodpjw2008/santa-2026-dag-lns-programs` `our_programs.csv`、`ozertuu/santa-2026-sota-portfolio-programs` `best_programs.csv`、`sefacicek46/santa-2026-hyperwalk-programs-127988` `best_programs.csv`、`dennis6886/santa-2026-public-program-portfolio` `submission.csv`、`banany338`、`eldlabl0`、`jinusun`、`ozertuu open-frontier`、`sefacicek46 hyperwalk` 等同一程序；逐题回放基线 124,209：唯一收益 `scored_0332` 128→126（省 2 条，patch `data/scan-0919/patch.csv` sha256 `0d12fbd45e4ee5be560928f26880047b3b4d6ec4747007f80d7d183867278ede`），其余 999 题等长、0 非法。
+
+| 用途 | 本机路径 | SHA-256 |
+|---|---|---|
+| R17 基线 | `submissions/submitted-124209/candidate.csv` | `b9a8ef7705840214c2562a3beb286abb64f42e93a16fec3332ae8bcb91649c20` |
+| 单题补丁（1 题） | `data/scan-0919/patch.csv` | `0d12fbd45e4ee5be560928f26880047b3b4d6ec4747007f80d7d183867278ede` |
+| 新候选 | `submissions/submitted-124207/candidate.csv`（= `data/round-0919/candidate.csv`） | `fadc7bd94bb911f96ca8260788d036f81e82aebffefe375f0f37d7d47ae6cb87` |
+
+- 复核命令与结果：
+
+```
+python frontier.py submissions/submitted-124209/candidate.csv --patch data/scan-0919/patch.csv --out data/round-0919
+→ patch n=1 length=126 vs_base=1W/0L incremental_saved=2 sha256=0d12fbd4...
+→ merged=124207 saved=2 changed=1
+→ verified data/round-0919/candidate.csv n=1000 cv=124207 sha256=fadc7bd9...
+
+python frontier.py submissions/submitted-124209/candidate.csv data/round-0919/candidate.csv --out data/recheck-0919
+→ 1W/0L incremental_saved=2 → merged=124207 saved=2 changed=1 → 同 SHA-256 fadc7bd9...
+
+python verify.py verify --submission D:/space/codex/data/round-0919/candidate.csv --puzzles D:/space/codex/data/puzzles.csv
+→ valid=true, rows=1000, total_instructions=124207, n_failures=0, missing/extra/dup 均为空, min_instr=2, max_instr=265
+```
+
+- 逐题差异：`scored_0332` 128→126（省 2 条）；其余 999 题等长。
+- 提交：`kaggle competitions submit -c santa-2026 -f submissions/submitted-124207/candidate.csv -m "R18: 124207 = 124209 base + scored_0332 128->126 (-2) ... sha256 fadc7bd9..."`。
+  - 回执 ref **60105045**，提交时间 2026-12-19 09:24:59 UTC（北京 17:24）；提交后当日剩 87 次额度。
+  - 回执：SubmissionStatus.COMPLETE，publicScore **124,207**。
+- 备份：`submissions/submitted-124207/candidate.csv`（SHA-256 `fadc7bd94bb911f96ca8260788d036f81e82aebffefe375f0f37d7d47ae6cb87`）。
+- 回滚点：回上一最佳 124,209 → `submissions/submitted-124209/candidate.csv`（ref 60102473，SHA-256 `b9a8ef77...`）。
+
 ## 十六、当前最佳与下一步
 
-- 当前最佳：**124,209**（60102473，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302 → 124,219 → 124,218 → 124,215 → 124,213 → 124,212 → 124,211 → 124,210 → 124,209。
+- 当前最佳：**124,207**（60105045，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302 → 124,219 → 124,218 → 124,215 → 124,213 → 124,212 → 124,211 → 124,210 → 124,209 → 124,207。
 - 下一步：继续按 `work/PER_PUZZLE_PROTOCOL.md` 逐题优化 1000 道计分题（本地累计、逐题台账交 Muse 审查）；同时继续扫描新公开前沿。提交纪律不变：只在总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。

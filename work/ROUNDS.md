@@ -22,7 +22,9 @@
 | R13 | 2026-12-19 14:34 | 60098185 | 124,213，`submitted-124213/candidate.csv` | R12（124,215） | 124,213 | −2 | 1000/1000 通过，总长 124,213；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124213/candidate.csv` · `5c8eee6f5344345141803c52685cb03e154350505072c57fbc9d5c73b04c03ee` |
 | R14 | 2026-12-19 15:22 | 60099909 | 124,212，`submitted-124212/candidate.csv` | R13（124,213） | 124,212 | −1 | 1000/1000 通过，总长 124,212；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124212/candidate.csv` · `ed3461dac3278fab1f7645ba7bbf19af45795eb9047ae3c591e08548c0c273a2` |
 | R15 | 2026-12-19 15:42 | 60100707 | 124,211，`submitted-124211/candidate.csv` | R14（124,212） | 124,211 | −1 | 1000/1000 通过，总长 124,211；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124211/candidate.csv` · `c6210e810f28e5602112962379a8ba2d72efdf44fff633d195b489324e7bf9e9` |
-| **R14（当前最佳）** | **2026-12-19 15:23** | **60099909** | **124,212，`submitted-124212/candidate.csv`** | **R13（124,213）** | **124,212** | **−1** | **1000/1000 通过，总长 124,212；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124212/candidate.csv` · `ed3461dac3278fab1f7645ba7bbf19af45795eb9047ae3c591e08548c0c273a2`** |
+| R16 | 2026-12-19 16:10 | 60101982 | 124,210，`submitted-124210/candidate.csv` | R15（124,211） | 124,210 | −1 | 1000/1000 通过，总长 124,210；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124210/candidate.csv` · `2c83cf8c47645b3485127c2eb799a3a8a62bb763c74dba5cc399495f138e435d` |
+| R17 | 2026-12-19 16:23 | 60102473 | 124,209，`submitted-124209/candidate.csv` | R16（124,210） | 124,209 | −1 | 1000/1000 通过，总长 124,209；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124209/candidate.csv` · `b9a8ef7705840214c2562a3beb286abb64f42e93a16fec3332ae8bcb91649c20` |
+| **R18（当前最佳）** | **2026-12-19 17:24** | **60105045** | **124,207，`submitted-124207/candidate.csv`** | **R17（124,209）** | **124,207** | **−2** | **1000/1000 通过，总长 124,207；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124207/candidate.csv` · `fadc7bd94bb911f96ca8260788d036f81e82aebffefe375f0f37d7d47ae6cb87`** |
 
 ## R1 详情（2026-12-19）
 
@@ -371,3 +373,12 @@
 - 合并：`frontier.py submissions/submitted-124210/candidate.csv --patch data/camp-gc-gap1-01/patch.csv --out data/camp-gc-gap1-01/merge2` → 1W/0L merged=124209 sha256 `b9a8ef7705840214c2562a3beb286abb64f42e93a16fec3332ae8bcb91649c20`；二次 frontier 0 变化；verify.py valid=true rows=1000 total=124209 0 failures。
 - 提交：ref **60102473** COMPLETE **124,209**（08:23:18 UTC，北京 16:23；当日剩 89 次）；备份 `submissions/submitted-124209/candidate.csv`。
 - 回滚点：回 R16 124,210 → `submissions/submitted-124210/candidate.csv`（ref 60101982）。
+
+## R18 详情（2026-12-19）
+
+- 起点：124,209（ref 60102473，`submissions/submitted-124209/candidate.csv`，SHA-256 `b9a8ef77...`）。
+- 同步与派活：origin/main `8381fc8`；工作区仅未跟踪 `cross_chain.py`（未动）；issue #1 open（standing:true），无新外部派活。
+- 公开前沿：`data/pull_0919/`（08:44–09:17 UTC 更新，17 kernel OK + 8 dataset OK）。公开整份已到 124,211；逐题回放基线 124,209 唯一收益 `scored_0332` 128→126（省 2 条；`goodpjw2008/santa-2026-dag-lns-programs` our_programs.csv 等 10+ 份同程序；patch sha `0d12fbd4...`）。
+- 复核：`frontier.py --patch` 1W/0L merged=124207 saved=2 changed=1（sha `fadc7bd94bb911f96ca8260788d036f81e82aebffefe375f0f37d7d47ae6cb87`）；二次 frontier 同哈希 0 变化；`verify.py` valid=true rows=1000 total=124207 0 failures。
+- 提交：ref **60105045** COMPLETE **124,207**（09:24:59 UTC，北京 17:24；当日剩 87 次）；备份 `submissions/submitted-124207/candidate.csv`。
+- 回滚点：回 R17 124,209 → `submissions/submitted-124209/candidate.csv`（ref 60102473）。
