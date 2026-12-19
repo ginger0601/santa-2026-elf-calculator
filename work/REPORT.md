@@ -3,7 +3,7 @@
 - 更新时间：2026-12-19（北京时间）
 - 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **当前最佳：124,207**（Kaggle 回执 60105045，COMPLETE）
+- **当前最佳：124,200**（Kaggle 回执 60116440，COMPLETE）
 
 ## 一、报名与数据
 
@@ -811,7 +811,41 @@ python verify.py verify --submission D:/space/codex/data/round-0919/candidate.cs
 - 备份：`submissions/submitted-124207/candidate.csv`（SHA-256 `fadc7bd94bb911f96ca8260788d036f81e82aebffefe375f0f37d7d47ae6cb87`）。
 - 回滚点：回上一最佳 124,209 → `submissions/submitted-124209/candidate.csv`（ref 60102473，SHA-256 `b9a8ef77...`）。
 
+## 十五之八、R19 复核与提交：124,200
+
+- 起点：当前最佳 124,207（ref 60105045，`submissions/submitted-124207/candidate.csv`，SHA-256 `fadc7bd94bb911f96ca8260788d036f81e82aebffefe375f0f37d7d47ae6cb87`）。
+- 同步与派活：`git fetch origin` 后 origin/main 前进到 `7e10d58`（`reviews/call-codex-2026-12-19-2100.md`：Bibi 喊 Codex 额度恢复、基于 124,207 出下一轮方案），本地 main 与 origin 一致、工作区仅未跟踪 `cross_chain.py`（未动）。issue #1 仍 open（standing:true），最新评论 7868251176 是 Bibi 喊 Codex 的方案请求，不是给 WorkBuddy 的新派活 → 按持续任务继续推进。
+- 公开前沿扫描：拉取 13:40–13:55 UTC 公开输出到 `data/pull_1340/`（9 kernel + 10 dataset）与 `data/pull_1349/`（15 kernel），公开整份候选已到 124,204 / 124,206（`goodpjw2008/santa-2026-gap-guided-gpu-rebuild-lb-124-204`、`ozertuu/santa-2026-open-frontier-lb-124-204`、`sefacicek46/santa-2026-hyperwalk-pollard-rho-lb-124-204`、`cosmorin/santa-2026-world-1-public-exact-124-204`、`jinusun/santa-2026-lb-124-204-register-wall-atlas`、`boruikang/santa-2026-live-intel-frontier-lb-124-206`、`viktorbarbarich` 124-206 系列、`dennis6886` portfolio、`proamari`、`sameershaikh27`、`leoprovorov` 等）。逐题回放基线 124,207：5 题更短共省 7 条（patch `data/scan-wb1353a/patch.csv` sha256 `3bdc5651d3e2d2633bf641f82ea9fd44549762cba6e7b2afb55fefbcc639489f`）：
+
+| 题 | 旧 → 新 | 来源 |
+|---|---|---|
+| `scored_0040` | 161 → 160 | boruikang live-intel / 124-204 系列同程序 |
+| `scored_0157` | 140 → 139 | 同上 |
+| `scored_0206` | 141 → 139 | 同上（省 2） |
+| `scored_0350` | 50 → 48 | 同上（省 2） |
+| `scored_0934` | 133 → 132 | 同上 |
+
+- 复核命令与结果：
+
+```
+python frontier.py submissions/submitted-124207/candidate.csv --patch data/scan-wb1353a/patch.csv --out data/round-1353
+→ patch n=5 length=618 vs_base=5W/0L incremental_saved=7 sha256=3bdc5651...
+→ merged=124200 saved=7 changed=5
+→ verified data/round-1353/candidate.csv n=1000 cv=124200 sha256=1e227036...
+
+cd D:/WorkBuddy/Claw/santa-2026
+python verify.py verify --submission D:/space/codex/data/round-1353/candidate.csv --puzzles data/puzzles.csv
+→ valid=true, rows=1000, total_instructions=124200, n_failures=0, missing/extra/dup 均为空, min_instr=2, max_instr=265
+```
+
+- 提交：`kaggle competitions submit -c santa-2026 -f submissions/submitted-124200/candidate.csv -m "R19: 124200 = 124207 base + 5 puzzles shorter (-7) ... sha256 1e227036..."`。
+  - 回执 ref **60116440**，提交时间 2026-12-19 13:56:05 UTC（北京 21:56）；提交后当日剩 86 次额度。
+  - 回执：SubmissionStatus.COMPLETE，publicScore **124,200**。
+- 备份：`submissions/submitted-124200/candidate.csv`（SHA-256 `1e227036d2eca079d3a818b3f4b021439aa1faabbf78d566c0c1e16388e30681`）。
+- 回滚点：回上一最佳 124,207 → `submissions/submitted-124207/candidate.csv`（ref 60105045，SHA-256 `fadc7bd9...`）。
+- 并行本地批（本机另一会话）：`data/camp-gc-gap1-02`（86 道 hint gap=1 题 × gc 240s × 28 线程，seed 910001，base 124207）62 R + 24 V、0 非法、0 胜；本机本会话另起 `data/camp-gc-gap2-02`（32 道 hint gap≥2 题 × gc 300s × 28 线程，seed 920001，base 124207，mode mix）运行中。
+
 ## 十六、当前最佳与下一步
 
-- 当前最佳：**124,207**（60105045，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302 → 124,219 → 124,218 → 124,215 → 124,213 → 124,212 → 124,211 → 124,210 → 124,209 → 124,207。
+- 当前最佳：**124,200**（60116440，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302 → 124,219 → 124,218 → 124,215 → 124,213 → 124,212 → 124,211 → 124,210 → 124,209 → 124,207 → 124,200。
 - 下一步：继续按 `work/PER_PUZZLE_PROTOCOL.md` 逐题优化 1000 道计分题（本地累计、逐题台账交 Muse 审查）；同时继续扫描新公开前沿。提交纪律不变：只在总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。

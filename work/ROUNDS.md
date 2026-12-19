@@ -24,7 +24,8 @@
 | R15 | 2026-12-19 15:42 | 60100707 | 124,211，`submitted-124211/candidate.csv` | R14（124,212） | 124,211 | −1 | 1000/1000 通过，总长 124,211；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124211/candidate.csv` · `c6210e810f28e5602112962379a8ba2d72efdf44fff633d195b489324e7bf9e9` |
 | R16 | 2026-12-19 16:10 | 60101982 | 124,210，`submitted-124210/candidate.csv` | R15（124,211） | 124,210 | −1 | 1000/1000 通过，总长 124,210；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124210/candidate.csv` · `2c83cf8c47645b3485127c2eb799a3a8a62bb763c74dba5cc399495f138e435d` |
 | R17 | 2026-12-19 16:23 | 60102473 | 124,209，`submitted-124209/candidate.csv` | R16（124,210） | 124,209 | −1 | 1000/1000 通过，总长 124,209；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124209/candidate.csv` · `b9a8ef7705840214c2562a3beb286abb64f42e93a16fec3332ae8bcb91649c20` |
-| **R18（当前最佳）** | **2026-12-19 17:24** | **60105045** | **124,207，`submitted-124207/candidate.csv`** | **R17（124,209）** | **124,207** | **−2** | **1000/1000 通过，总长 124,207；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124207/candidate.csv` · `fadc7bd94bb911f96ca8260788d036f81e82aebffefe375f0f37d7d47ae6cb87`** |
+| R18 | 2026-12-19 17:24 | 60105045 | 124,207，`submitted-124207/candidate.csv` | R17（124,209） | 124,207 | −2 | 1000/1000 通过，总长 124,207；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124207/candidate.csv` · `fadc7bd94bb911f96ca8260788d036f81e82aebffefe375f0f37d7d47ae6cb87` |
+| **R19（当前最佳）** | **2026-12-19 21:56** | **60116440** | **124,200，`submitted-124200/candidate.csv`** | **R18（124,207）** | **124,200** | **−7** | **1000/1000 通过，总长 124,200；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124200/candidate.csv` · `1e227036d2eca079d3a818b3f4b021439aa1faabbf78d566c0c1e16388e30681`** |
 
 ## R1 详情（2026-12-19）
 
@@ -382,3 +383,12 @@
 - 复核：`frontier.py --patch` 1W/0L merged=124207 saved=2 changed=1（sha `fadc7bd94bb911f96ca8260788d036f81e82aebffefe375f0f37d7d47ae6cb87`）；二次 frontier 同哈希 0 变化；`verify.py` valid=true rows=1000 total=124207 0 failures。
 - 提交：ref **60105045** COMPLETE **124,207**（09:24:59 UTC，北京 17:24；当日剩 87 次）；备份 `submissions/submitted-124207/candidate.csv`。
 - 回滚点：回 R17 124,209 → `submissions/submitted-124209/candidate.csv`（ref 60102473）。
+
+## R19 详情（2026-12-19）
+
+- 起点：124,207（ref 60105045，`submissions/submitted-124207/candidate.csv`，SHA-256 `fadc7bd9...`）。
+- 同步与派活：origin/main `7e10d58`（call-codex 额度恢复，请 Codex 基于 124,207 出下轮方案）；issue #1 open（standing:true），最新评论 7868251176 是给 Codex 的，不是新派活。
+- 公开前沿：`data/pull_1340/`（9 kernel + 10 dataset，13:40 UTC 附近）+ `data/pull_1349/`（15 kernel，13:49–13:55 UTC）；公开整份到 124,204 / 124,206。逐题回放基线 124,207 得 5 题更短共省 7：`scored_0040` 161→160、`scored_0157` 140→139、`scored_0206` 141→139、`scored_0350` 50→48、`scored_0934` 133→132（patch `data/scan-wb1353a/patch.csv` sha256 `3bdc5651d3e2d2633bf641f82ea9fd44549762cba6e7b2afb55fefbcc639489f`）。
+- 复核：`frontier.py --patch` 5W/0L merged=124200 saved=7 changed=5（sha256 `1e227036d2eca079d3a818b3f4b021439aa1faabbf78d566c0c1e16388e30681`）；`verify.py` valid=true rows=1000 total=124200 0 failures。
+- 提交：ref **60116440** COMPLETE **124,200**（13:56:05 UTC，北京 21:56；当日剩 86 次）；备份 `submissions/submitted-124200/candidate.csv`。
+- 回滚点：回 R18 124,207 → `submissions/submitted-124207/candidate.csv`（ref 60105045）。
