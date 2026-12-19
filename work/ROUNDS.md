@@ -478,3 +478,13 @@
 - 备份：`submissions/local-verified-124191/candidate.csv`（同 sha）；未提交 Kaggle（无 ref）。回滚：`submissions/local-verified-124192/candidate.csv`。
 - 提示表更新：105 道 hint<cur 题、差值合计 169；定向 gc `data/camp-gc-hint2-wb0319`（top24 题 ×240s ×24 线程 ×1 rep，seed 319001，base 124,191，mode mix）：18 R + 6 V、0 非法、0 胜（273.6s）。
 - 当前：本地验证最佳 **124,191**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
+
+
+## R27（2026-12-20 04:18–04:36，本地验证 124,187，未提交）
+
+- 起点/目标：本地验证 124,191（sha `c97fb46d...`，未提交）；目标 124,094；origin/main `8cb9b11` 无新提交；issue #1 open standing、无新外部派活。
+- 公开前沿（收益）：`data/pull_wb2020/`（19:16–20:20 UTC 新 23 kernel + 10 dataset，除 program-pool 404 外全部 OK；公开整份到 124,195/124,196）38 份合法 CSV 对 124,191 逐题回放 → 3 题更短省 3：`scored_0034` 157→156、`scored_0202` 108→107、`scored_0934` 131→130（goodpjw2008 dag-lns 等 16 份同程序）；patch sha `a16b8bff...`；frontier 3W/0L merged=124188 sha `6fcf9504...`；verify valid=true rows=1000 total=124188 n_failures=0。备份 `submissions/local-verified-124188/`。
+- 本地 gc `data/camp-gc-hint-wb2020`（top28 hint 差值题 ×240s ×24 线程 ×1 rep，seed 2020001，base 124,188，mode mix）：21 R + 7 V、0 非法，1 胜 `scored_0671` 168→167（506.4s）。
+- 双校验（最终）：`frontier.py submissions/local-verified-124188/candidate.csv --patch data/camp-gc-hint-wb2020/patch.csv --out data/round-wb2020b` → 1W/0L merged=124187 saved=1 changed=1 sha256 `ca56a7c73a69eb5554753b09126440144c1edfe0e476e0ac8bb2ac362494ae17`；二次 frontier 同哈希；`verify.py` valid=true rows=1000 total=124187 n_failures=0。
+- 备份：`submissions/local-verified-124187/candidate.csv`（同 sha）；未提交 Kaggle（无 ref）。回滚：`submissions/local-verified-124188/candidate.csv`、`submissions/local-verified-124191/candidate.csv`。
+- 当前：本地验证最佳 **124,187**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
