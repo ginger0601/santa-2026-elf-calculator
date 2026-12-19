@@ -426,3 +426,14 @@
 - 备份：`submissions/local-verified-124197/candidate.csv`；回滚点：`submissions/submitted-124199/candidate.csv`（ref 60116925/60116938）。未提交 Kaggle。
 - 当前状态：本地验证最佳 **124,197**；Kaggle 已确认最佳 124,199；下一目标 124,196。
 - 本会话附加零收益实验（23:24–次日 00:00）：公开前沿 `data/pull_wb2325/2335/2342/2353/2358`（15:03–15:53 UTC 新 kernel/dataset）及 14:23 版 program-pool（23,721 条程序）对 124,199 逐题回放均 0 胜；新增公开等长异构变体池 `data/wb_pubvariants.jsonl`（106 道 hint 题、414 条等长异构程序）；以变体为起点的 triwalk 两批均 0 缩短：`data/camp-tri-var-gap2-wb01`（39 道 gap≥2 题 × tw.exe 150s ×2 配置，seed 232501，parallel 10，39 runs 0 错 0 非法 0 变短，601.0s）、`data/camp-tri-var-gap1-wb01`（67 道 gap=1 题 × 110s，seed 232601，parallel 10，67 runs 0 错 0 非法 0 变短，771.4s）。本会话另存同候选备份 `submissions/local-124197/candidate.csv`（sha `8f2d7885...`）。
+
+## R22 详情（2026-12-20 00:19–00:37，本地验证 124,194，未提交）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」；成绩以本地双校验为证，无回执 ref；按 23:25 要求每轮结果（含零收益实验）写入 work 文档并 push。
+- 起点：本地验证 124,197（`submissions/local-verified-124197/candidate.csv`，sha `8f2d7885...`）；Kaggle 已确认 124,199（ref 60116925/60116938 COMPLETE）。
+- 同步：origin/main `264c3a7` 无新提交；工作区仅未跟踪 `cross_chain.py` 未动；issue #1 open（standing:true）、31 条评论无新外部派活（最新 7870155791 为本自动化 R21 回报）。
+- 公开前沿（收益）：`data/pull_wb1622/`（16:03–16:20 UTC 新 5 kernel + 4 dataset；program-pool 15:54 更新下载 404 未扫）逐题回放 124,197 得 2 题省 3：`scored_0400` 210→208、`scored_0677` 211→210（ozertuu sota-portfolio / sefacicek46 hyperwalk 等 4 份同程序；公开整份 124,200）。patch `data/scan-wb1622/patch.csv` sha `133e8dd6...`。
+- 双校验：`frontier.py submissions/local-verified-124197/candidate.csv --patch data/scan-wb1622/patch.csv --out data/round-wb1622` → 2W/0L merged=124194 saved=3 changed=2 sha `e54faa13d6f8794167d3f17e5a719fac274d9fd711fa9d137554217f853e339f`；二次 frontier 同哈希 0 变化；`verify.py` valid=true rows=1000 total=124194 n_failures=0。
+- 备份：`submissions/local-verified-124194/candidate.csv`（同哈希）。未提交 Kaggle。
+- 附加实验：① `data/radix_wb1625.py` PLAN-BIBI P0② 隐藏基数检测首版全扫 1000 题：严格阈值检出 3 题（scored_0149 B=156、scored_0901 B=183、scored_0892 B=32），其中基数缺失 2 题（0149/0901），清单 `data/radix_wb1625.json`，仅检测未改求解器、0 收益；② `data/camp-gc-gap2-wb1625`（32 道 gap≥2 题 × gc 240s × 24 线程 ×1 rep，seed 162501，base 124194，mode mix）：14 R + 18 V、0 非法、0 胜（515.0s）。
+- 当前：本地验证最佳 **124,194**，Kaggle 已确认 124,199，下一目标 124,193。

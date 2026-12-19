@@ -885,3 +885,18 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 回滚点：回 Kaggle 已确认最佳 124,199 → `submissions/submitted-124199/candidate.csv`（ref 60116925/60116938，SHA-256 `aa22c787...`）。
 - 当前状态：本地验证最佳 **124,197**（未提交）；Kaggle 已确认最佳 124,199；下一目标 124,196。后续按 `PLAN-BIBI.md` P0 推进隐藏基数检测与结构性降法。
 - 本会话附加零收益实验：公开前沿 `data/pull_wb2325/2335/2342/2353/2358` 与 14:23 版 program-pool（23,721 条程序）对 124,199 均 0 胜；公开等长异构变体池 `data/wb_pubvariants.jsonl`（106 题、414 条）；变体起点 triwalk `data/camp-tri-var-gap2-wb01`（39 题 ×150s ×2 配置，seed 232501，39 runs 0 缩短）与 `data/camp-tri-var-gap1-wb01`（67 题 ×110s，seed 232601，67 runs 0 缩短）；同候选备份 `submissions/local-124197/candidate.csv`（sha `8f2d7885...`）。
+
+## 二十、R22 本地验证 124,194（2026-12-20 00:19–00:37，未提交 Kaggle）
+
+- 口径：遵照宝砸 2026-12-19 22:07 / 23:40 指示「只本地跑、不提交 Kaggle」，本轮只做本地优化与双校验，不消耗提交额度、无回执 ref；按宝砸 23:25 指示每轮（含零收益实验）结果写入 `work/REPORT.md` / `work/ROUNDS.md` 并 push，供 Muse/Bibi 监督。
+- 起点：本地验证最佳 124,197（`submissions/local-verified-124197/candidate.csv`，SHA-256 `8f2d7885...`，无 Kaggle ref）；Kaggle 已确认最佳仍 124,199（ref 60116925/60116938 COMPLETE）。
+- 同步与派活：`git fetch` 后 origin/main = `264c3a7`（无新提交）；工作区仅未跟踪 `cross_chain.py`（未动）；issue #1 仍 open（standing:true），31 条评论，最新 7870155791 为本自动化 R21 回报，无新外部派活。
+- 公开前沿 10 分钟级扫描（有收益）：16:20 UTC 拉取 `data/pull_wb1622/`——5 个 16:03–16:20 UTC 新 kernel 输出（goodpjw2008 gap-guided-gpu-rebuild-lb-124-200、ozertuu open-frontier-lb-124-200、sefacicek46 beam-dict-open-frontier-lb-124-200、sefacicek46 hyperwalk-pollard-rho-lb-124-200、boruikang live-intel-frontier-lb-124-203）+ 4 个更新数据集（ozertuu santa-2026-sota-portfolio-programs 16:17、ishankarnick frontier-programs 16:17、sefacicek46 hyperwalk-programs-127988 16:17、boruikang leaderboard-and-baseline-intel 16:03）；`ghazarosbarseghyan91/santa-2026-program-pool`（15:54 更新）下载仍 404 未扫。逐题回放 124,197 得 2 题更短共省 3：`scored_0400` 210→208、`scored_0677` 211→210（ozertuu/sota-portfolio、sefacicek46/hyperwalk 与两份 kernel 输出 4 份同程序，公开整份 124,200）；patch `data/scan-wb1622/patch.csv` SHA-256 `133e8dd69bacf764289284c89c664e0fb5af7b8db64707b068d88676eef110fa`。
+- 双校验通过：
+  - `python frontier.py submissions/local-verified-124197/candidate.csv --patch data/scan-wb1622/patch.csv --out data/round-wb1622` → patch 2W/0L `incremental_saved=3`，`merged=124194 saved=3 changed=2`，sha256 `e54faa13d6f8794167d3f17e5a719fac274d9fd711fa9d137554217f853e339f`。
+  - 二次 `python frontier.py data/round-wb1622/candidate.csv --out data/round-wb1622-recheck` → `n=1000 cv=124194`，merged 0 变化同哈希。
+  - `cd D:/WorkBuddy/Claw/santa-2026 && python verify.py verify --submission D:/space/codex/data/round-wb1622/candidate.csv --puzzles data/puzzles.csv` → `valid=true, rows=1000, total_instructions=124194, n_failures=0, missing/extra/dup 均为空, min_instr=2, max_instr=265`。
+- 备份：`submissions/local-verified-124194/candidate.csv`（SHA-256 同 `e54faa13...`）；按口径未提交 Kaggle（无 ref）。回滚点：`submissions/local-verified-124197/candidate.csv`（本地 124,197）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`（ref 60116925/60116938 COMPLETE）。
+- 附加实验 1（PLAN-BIBI P0② 隐藏基数检测首版，0 收益）：新增 `data/radix_wb1625.py`，全量扫 1000 题（候选 B 取 T//q±1，q=2..16，另加差集 GCD 因子；判定 |T mod B|≤16 且商 2..16 覆盖 ≥max(3, 60% 目标) 且 B≥32）。严格阈值下检出 3 题：`scored_0149`（B=156，目标 6，4 命中）、`scored_0901`（B=183，目标 6，4 命中）、`scored_0892`（B=32，8/8 命中）；其中基数缺失（B 及 k×B(k≤16) 均未出现在当前最佳程序中间值）2 题：`scored_0149`（程序 16 条）、`scored_0901`（17 条）。清单 `data/radix_wb1625.json`。局限：严格阈值下命中面窄、部分目标余数偏大（141/148/180 等），本轮仅完成检测清单，未实现「强制建 hub 分支」求解器改造，不虚报收益；下步放宽/换检测式后再试点。
+- 附加实验 2（本地慢冷，0 收益）：`data/camp-gc-gap2-wb1625`（32 道 `data/gap2_ids.txt` hint gap≥2 题 × gc 240s × 24 线程 × 1 rep，seed 162501，base 124,194，mode mix）：32 jobs，14 R + 18 V、0 非法、0 胜（515.0s）。
+- 当前状态：本地验证最佳 **124,194**（未提交，无 ref）；Kaggle 已确认最佳 124,199；下一目标 124,193。
