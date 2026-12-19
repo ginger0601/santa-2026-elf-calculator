@@ -3,7 +3,7 @@
 - 更新时间：2026-12-19（北京时间）
 - 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **当前最佳：124,212**（Kaggle 回执 60099909，COMPLETE）
+- **当前最佳：124,211**（Kaggle 回执 60100707，COMPLETE）
 
 ## 一、报名与数据
 
@@ -696,7 +696,44 @@ python verify.py verify --submission D:/space/codex/data/scan-0650b/merge/candid
 - 回 R13 最佳 124,213：`submissions/submitted-124213/candidate.csv`（ref 60098185，SHA-256 `5c8eee6f...`）。
 - 回 R12 124,215：`submissions/submitted-124215/candidate.csv`（ref 60095492，SHA-256 `72fee48b...`）。
 
+## 十五之四、R15 复核与提交：124,211
+
+> 执行说明：本轮与并发的逐题战役会话同时在机运行；自动化侧完成新公开前沿拉取、逐题回放、合并、双校验与提交，并按回执写回记录。
+
+- 起点：当前最佳 124,212（ref 60099909，`submissions/submitted-124212/candidate.csv`，SHA-256 `ed3461dac3278fab1f7645ba7bbf19af45795eb9047ae3c591e08548c0c273a2`）。
+- 同步与派活：`git fetch origin` 多次遇 TLS 握手失败；本地 HEAD/origin/main 为 `e901988`（R14 记录已推送）。issue #1 仍 open（standing:true），13 条评论中最新 7862728281 为宝砸逐题优化战役新指示（不逐分挤牙膏、逐题记账，见 `work/PER_PUZZLE_PROTOCOL.md`），7863221037 为 R14 回报，无其他新派活。
+- 公开前沿扫描：拉取 2026-12-19 06:55–07:33 UTC 更新的 12 份 kernel 输出 + 5 份 dataset（`data/pull_wb0733/`，清单 `data/pull_wb0733_refs_k2.txt` / `_d2.txt`）。多份公开整份候选已到 124,214：`goodpjw2008/santa-2026-gap-guided-gpu-rebuild-lb-124-214`、`ozertuu/santa-2026-open-frontier-lb-124-214`、`dennis6886/santa-2026-public-program-portfolio`、`sefacicek46/santa-2026-hyperwalk-pollard-rho-lb-124-214`、`cosmorin/santa-2026-world-1-public-exact-124-214`、`gamerdsinghvi/santa-2026-triwalk-live-annealing-lb-124-215`，以及 `goodpjw2008/santa-2026-dag-lns-programs` / `sefacicek46/santa-2026-hyperwalk-programs-127988` 等 dataset。逐题回放基线 124,212：唯一收益 `scored_0238` 129→128（多份输出同程序，只计一次）；`boruikang` / `akibshaikh07` / `girrajjangid` / `farshidamira` 等 124,216–124,308 输出 0 胜。
+- 输入与哈希：
+
+| 用途 | 本机路径 | SHA-256 |
+|---|---|---|
+| R14 基线 | `submissions/submitted-124212/candidate.csv` | `ed3461dac3278fab1f7645ba7bbf19af45795eb9047ae3c591e08548c0c273a2` |
+| 单题补丁（1 题） | `data/scan-wb0733/patch.csv` | `5358809497aa4754302d64b5d117ac35228de83211c87136bfc13dd5043c5860` |
+| 新候选 | `submissions/local-124211/candidate.csv`（= `submitted-124211/candidate.csv`） | `c6210e810f28e5602112962379a8ba2d72efdf44fff633d195b489324e7bf9e9` |
+
+- 复核命令与结果：
+
+```
+python frontier.py submissions/submitted-124212/candidate.csv --patch data/scan-wb0733/patch.csv --out submissions/local-124211
+→ patch n=1 length=128 vs_base=1W/0L incremental_saved=1 sha256=53588094...
+→ merged=124211 saved=1 changed=1
+→ verified submissions/local-124211/candidate.csv n=1000 cv=124211 sha256=c6210e81...
+
+python verify.py verify --submission D:/space/codex/submissions/submitted-124211/candidate.csv --puzzles data/puzzles.csv
+→ valid=true, rows=1000, total_instructions=124211, n_failures=0, missing/extra/dup 均为空
+```
+
+- 逐题差异：`scored_0238` 129→128（省 1 条）；其余 999 题等长。明细 `data/scan-wb0733.log` / `data/scan-wb0733/`。
+- 提交：`kaggle competitions submit -c santa-2026 -f submissions/submitted-124211/candidate.csv -m "R15: 124211 = 60099909 base 124212 + scored_0238 129->128 from public 124214 frontier ... sha256 c6210e81..."`（TLS 抖动重试 6 次后成功）。
+  - 回执 ref **60100707**，提交时间 2026-12-19 07:41:59 UTC（北京 2026-12-19 15:42）；提交后当日剩 91 次额度。
+  - 回执：SubmissionStatus.COMPLETE，publicScore **124,211**。
+- 备份：`submissions/submitted-124211/candidate.csv`（SHA-256 `c6210e810f28e5602112962379a8ba2d72efdf44fff633d195b489324e7bf9e9`）。
+- 回滚点：
+  - 回上一最佳 124,212 → `submissions/submitted-124212/candidate.csv`（ref 60099909，SHA-256 `ed3461da...`）
+  - 回 R13 124,213 → `submissions/submitted-124213/candidate.csv`（ref 60098185，SHA-256 `5c8eee6f...`）
+- 附加本地慢试验（未产生提交）：`data/camp2-wb01` 对 32 道提示差 ≥2 的题（`liuzewen123/santa-2026-lengths-124053`，`data/camp2-wb01_ids.txt`）用 triwalk 6 配置 × 2 种子 × 240s × 32 并行 = 64 次真实运行，0 变短（runs=64, errors=0, invalid=0, shorter_reported=0），saved=0。
+
 ## 十六、当前最佳与下一步
 
-- 当前最佳：**124,212**（60099909，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302 → 124,219 → 124,218 → 124,215 → 124,213 → 124,212。
-- 下一步：按 Codex 更新的 PLAN.md「下一轮」执行跨分支重建、高压题重排与随机探索（已提供 `joint_search.py`）；继续消化剩余未尝试的外部提示题，并同步扫描新公开前沿。提交纪律不变：只在总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。
+- 当前最佳：**124,211**（60100707，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302 → 124,219 → 124,218 → 124,215 → 124,213 → 124,212 → 124,211。
+- 下一步：按 `work/PER_PUZZLE_PROTOCOL.md` 逐题优化 1000 道计分题（本地累计、逐题台账交 Muse 审查，战役批次结束统一提交）；同时继续扫描新公开前沿。提交纪律不变：只在总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。

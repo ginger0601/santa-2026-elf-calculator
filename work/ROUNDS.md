@@ -20,6 +20,8 @@
 | R11 | 2026-12-19 12:35 | 60093450 | 124,218，`submitted-124218/candidate.csv` | R10（124,219） | 124,218 | −1 | 1000/1000 通过，总长 124,218；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124218/candidate.csv` · `1e73cefd6946a64f160a3a18d41b5877abf3d121aaf88a47903d2bb60d20d1e8` |
 | R12 | 2026-12-19 13:28 | 60095492 | 124,215，`submitted-124215/candidate.csv` | R11（124,218） | 124,215 | −3 | 1000/1000 通过，总长 124,215；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124215/candidate.csv` · `72fee48b2af496fb302431146efc659b11ba5af076065eaffda62e8b610da87f` |
 | R13 | 2026-12-19 14:34 | 60098185 | 124,213，`submitted-124213/candidate.csv` | R12（124,215） | 124,213 | −2 | 1000/1000 通过，总长 124,213；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124213/candidate.csv` · `5c8eee6f5344345141803c52685cb03e154350505072c57fbc9d5c73b04c03ee` |
+| R14 | 2026-12-19 15:22 | 60099909 | 124,212，`submitted-124212/candidate.csv` | R13（124,213） | 124,212 | −1 | 1000/1000 通过，总长 124,212；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124212/candidate.csv` · `ed3461dac3278fab1f7645ba7bbf19af45795eb9047ae3c591e08548c0c273a2` |
+| R15 | 2026-12-19 15:42 | 60100707 | 124,211，`submitted-124211/candidate.csv` | R14（124,212） | 124,211 | −1 | 1000/1000 通过，总长 124,211；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124211/candidate.csv` · `c6210e810f28e5602112962379a8ba2d72efdf44fff633d195b489324e7bf9e9` |
 | **R14（当前最佳）** | **2026-12-19 15:23** | **60099909** | **124,212，`submitted-124212/candidate.csv`** | **R13（124,213）** | **124,212** | **−1** | **1000/1000 通过，总长 124,212；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124212/candidate.csv` · `ed3461dac3278fab1f7645ba7bbf19af45795eb9047ae3c591e08548c0c273a2`** |
 
 ## R1 详情（2026-12-19）
@@ -333,3 +335,21 @@
 - 回滚点：
   - 回上一最佳 124,213 → `submissions/submitted-124213/candidate.csv`（ref 60098185，SHA-256 `5c8eee6f...`）
   - 回 R12 124,215 → `submissions/submitted-124215/candidate.csv`（ref 60095492，SHA-256 `72fee48b...`）
+
+## R15 详情（2026-12-19）
+
+- 起点：当前最佳 124,212（ref 60099909，`submissions/submitted-124212/candidate.csv`，SHA-256 `ed3461da...`）。
+- 同步与派活：`git fetch origin` 多次 TLS 抖动；origin/main `e901988`；issue #1 仍 open（standing:true），13 条评论中无其他新外部派活，按逐题战役指示持续推进。
+- 公开前沿扫描：拉取 06:55–07:33 UTC 更新的 12 份 kernel + 5 份 dataset 到 `data/pull_wb0733/`。逐题回放基线 124,212：`scored_0238` 129→128（goodpjw2008 gap-guided-gpu-rebuild / ozertuu open-frontier / dennis6886 portfolio / sefacicek46 hyperwalk / cosmorin world-1 与 goodpjw2008 dag-lns-programs 同程序，只计一次）；其余公开输出 0 胜。补丁 `data/scan-wb0733/patch.csv` SHA-256 `5358809497aa4754302d64b5d117ac35228de83211c87136bfc13dd5043c5860`。
+- 复核命令：
+  - `python frontier.py submissions/submitted-124212/candidate.csv --patch data/scan-wb0733/patch.csv --out submissions/local-124211` → `patch n=1 length=128 vs_base=1W/0L incremental_saved=1`，`merged=124211 saved=1 changed=1`，`verified ... cv=124211 sha256=c6210e81...`
+  - `cd D:/WorkBuddy/Claw/santa-2026 && python verify.py verify --submission D:/space/codex/submissions/submitted-124211/candidate.csv --puzzles data/puzzles.csv` → `valid=true`，`rows=1000`，`total_instructions=124211`，`n_failures=0`，无缺/重/多 ID。
+- 逐题差异：`scored_0238` 129→128（省 1 条）；其余 999 题等长。
+- 提交：`kaggle competitions submit -c santa-2026 -f submissions/submitted-124211/candidate.csv -m "R15: 124211 = 60099909 base 124212 + scored_0238 129->128 from public 124214 frontier ... sha256 c6210e81..."`。
+  - 回执 ref **60100707**，提交时间 2026-12-19 07:41:59 UTC（北京 2026-12-19 15:42）；提交后当日剩 91 次额度。
+  - 回执：SubmissionStatus.COMPLETE，publicScore **124,211**。
+- 备份：`submissions/submitted-124211/candidate.csv`（SHA-256 `c6210e810f28e5602112962379a8ba2d72efdf44fff633d195b489324e7bf9e9`）。
+- 回滚点：
+  - 回上一最佳 124,212 → `submissions/submitted-124212/candidate.csv`（ref 60099909，SHA-256 `ed3461da...`）
+  - 回 R13 124,213 → `submissions/submitted-124213/candidate.csv`（ref 60098185，SHA-256 `5c8eee6f...`）
+- 附加本地尝试：`data/camp2-wb01` triwalk 32 道提示差 ≥2 题 × 6 配置 × 2 种子 × 240s × 32 并行 = 64 次真实运行，0 变短（0 invalid / 0 errors），saved=0；未提交、不改变台账最佳。
