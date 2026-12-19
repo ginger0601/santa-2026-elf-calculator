@@ -19,7 +19,8 @@
 | R10 | 2026-12-19 11:24 | 60091273 | 124,219，`submitted-124219/candidate.csv` | R9（124,302） | 124,219 | −83 | 1000/1000 通过，总长 124,219；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124219/candidate.csv` · `f11a2a013831f0ca8975cbfda916218b9f13090a560f8369f862adf0279d49a4` |
 | R11 | 2026-12-19 12:35 | 60093450 | 124,218，`submitted-124218/candidate.csv` | R10（124,219） | 124,218 | −1 | 1000/1000 通过，总长 124,218；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124218/candidate.csv` · `1e73cefd6946a64f160a3a18d41b5877abf3d121aaf88a47903d2bb60d20d1e8` |
 | R12 | 2026-12-19 13:28 | 60095492 | 124,215，`submitted-124215/candidate.csv` | R11（124,218） | 124,215 | −3 | 1000/1000 通过，总长 124,215；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124215/candidate.csv` · `72fee48b2af496fb302431146efc659b11ba5af076065eaffda62e8b610da87f` |
-| **R13（当前最佳）** | **2026-12-19 14:34** | **60098185** | **124,213，`submitted-124213/candidate.csv`** | **R12（124,215）** | **124,213** | **−2** | **1000/1000 通过，总长 124,213；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124213/candidate.csv` · `5c8eee6f5344345141803c52685cb03e154350505072c57fbc9d5c73b04c03ee`** |
+| R13 | 2026-12-19 14:34 | 60098185 | 124,213，`submitted-124213/candidate.csv` | R12（124,215） | 124,213 | −2 | 1000/1000 通过，总长 124,213；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124213/candidate.csv` · `5c8eee6f5344345141803c52685cb03e154350505072c57fbc9d5c73b04c03ee` |
+| **R14（当前最佳）** | **2026-12-19 15:23** | **60099909** | **124,212，`submitted-124212/candidate.csv`** | **R13（124,213）** | **124,212** | **−1** | **1000/1000 通过，总长 124,212；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124212/candidate.csv` · `ed3461dac3278fab1f7645ba7bbf19af45795eb9047ae3c591e08548c0c273a2`** |
 
 ## R1 详情（2026-12-19）
 
@@ -311,3 +312,24 @@
 - 回滚点：
   - 回上一最佳 124,215 → `submissions/submitted-124215/candidate.csv`（ref 60095492，SHA-256 `72fee48b...`）
   - 回 R11 124,218 → `submissions/submitted-124218/candidate.csv`（ref 60093450，SHA-256 `1e73cefd...`）
+
+## R14 详情（2026-12-19）
+
+- 起点：当前最佳 124,213（ref 60098185，`submissions/submitted-124213/candidate.csv`，SHA-256 `5c8eee6f...`）。
+- 同步与派活：`git fetch origin` 因 TLS 握手抖动失败，issue #1 仍 open（standing:true），按持续任务推进；先提交逐题台账（commit `6cc65e5`）。
+- 公开前沿扫描：`data/pull_0650/`（06:26–07:15 UTC 拉取的两份完整 kernel 输出 `ghazarosbarseghyan91/santa-2026-verified-merge`、`prvsiyan/santa-is-not-happy`）。对 124,213 逐题回放：`ghazarosbarseghyan91` 的 `submission.csv`（整份 124,215，1W/4L）中 `scored_0059` 123→122；`prvsiyan` 的 `submission.csv`（124,216）无更短（其 `programs.json.xz` 为每题目 1 条，即该提交本身）。
+- 输入核对：
+  - R13 基线 `submissions/submitted-124213/candidate.csv` → `5c8eee6f5344345141803c52685cb03e154350505072c57fbc9d5c73b04c03ee`
+  - 补丁 `data/scan-0650b/patch.csv` → `1f101b007d597fed27eb40ee59b9012a00354402d34bbb46ba250e4e6162123d`
+  - 新候选 `data/scan-0650b/merge/candidate.csv` → `ed3461dac3278fab1f7645ba7bbf19af45795eb9047ae3c591e08548c0c273a2`
+- 复核命令：
+  - `python frontier.py submissions/local-124213/candidate.csv --patch data/scan-0650b/patch.csv --out data/scan-0650b/merge` → `patch n=1 length=122 1W/0L`，`merged=124212 saved=1 changed=1`，`verified ... cv=124212 sha256=ed3461da...`
+  - `cd D:/WorkBuddy/Claw/santa-2026 && python verify.py verify --submission D:/space/codex/data/scan-0650b/merge/candidate.csv --puzzles data/puzzles.csv` → `valid=true`，`rows=1000`，`total_instructions=124212`，`n_failures=0`，无缺/重/多 ID。
+- 逐题差异：`scored_0059` 123→122（省 1 条）；其余 999 题等长。
+- 提交：`kaggle competitions submit -c santa-2026 -f submissions/submitted-124212/candidate.csv -m "124212: scored_0059 123->122 from ghazarosbarseghyan91/santa-2026-verified-merge submission.csv (merged on 124213 base, frontier 1W/0L sha ed3461da, verify valid 1000 rows 0 fail). Per-puzzle campaign batch R14."`。
+  - 回执 ref **60099909**，提交时间 2026-12-19 07:22:48 UTC（北京 2026-12-19 15:22）；提交后当日剩 92 次额度。
+  - 回执：SubmissionStatus.COMPLETE，publicScore **124,212**。
+- 备份：`submissions/submitted-124212/candidate.csv`（SHA-256 `ed3461dac3278fab1f7645ba7bbf19af45795eb9047ae3c591e08548c0c273a2`）。
+- 回滚点：
+  - 回上一最佳 124,213 → `submissions/submitted-124213/candidate.csv`（ref 60098185，SHA-256 `5c8eee6f...`）
+  - 回 R12 124,215 → `submissions/submitted-124215/candidate.csv`（ref 60095492，SHA-256 `72fee48b...`）
