@@ -363,3 +363,11 @@
 - 提交：ref **60101982** COMPLETE **124,210**（08:10:52 UTC，北京 16:10；当日剩 90 次）；备份 `submissions/submitted-124210/candidate.csv`。
 - 本地批：`data/camp-gc-gap1-01`（86 道 hint gap=1 题 × 300s × 28 线程，seed 810001，base 124211，mode mix）运行中，结果下轮补记。
 - 回滚点：回 R15 124,211 → `submissions/submitted-124211/candidate.csv`（ref 60100707）。
+
+## R17 详情（2026-12-19，本地逐题求解器首胜）
+
+- 起点：124,210（ref 60101982，`submissions/submitted-124210/candidate.csv`，SHA-256 `2c83cf8c...`）。
+- 本地批：`data/camp-gc-gap1-01`，86 道 hint gap=1 题 × gc 慢冷 300s × 28 线程，seed 810001，base 124211，mode mix，1201.9s；56 R + 30 V，0 非法，1 胜：`scored_0757` 118→117（patch sha `e8163d0e...`）。
+- 合并：`frontier.py submissions/submitted-124210/candidate.csv --patch data/camp-gc-gap1-01/patch.csv --out data/camp-gc-gap1-01/merge2` → 1W/0L merged=124209 sha256 `b9a8ef7705840214c2562a3beb286abb64f42e93a16fec3332ae8bcb91649c20`；二次 frontier 0 变化；verify.py valid=true rows=1000 total=124209 0 failures。
+- 提交：ref **60102473** COMPLETE **124,209**（08:23:18 UTC，北京 16:23；当日剩 89 次）；备份 `submissions/submitted-124209/candidate.csv`。
+- 回滚点：回 R16 124,210 → `submissions/submitted-124210/candidate.csv`（ref 60101982）。

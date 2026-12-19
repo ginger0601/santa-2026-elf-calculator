@@ -3,7 +3,7 @@
 - 更新时间：2026-12-19（北京时间）
 - 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **当前最佳：124,210**（Kaggle 回执 60101982，COMPLETE）
+- **当前最佳：124,209**（Kaggle 回执 60102473，COMPLETE）
 
 ## 一、报名与数据
 
@@ -768,7 +768,16 @@ python verify.py verify --submission D:/space/codex/data/scan-0801/merge/candida
 - 回滚点：回上一最佳 124,211 → `submissions/submitted-124211/candidate.csv`（ref 60100707，SHA-256 `c6210e81...`）。
 - 并行本地批：`data/camp-gc-gap1-01`（86 道 hint gap=1 题 × 300s × 28 线程，seed 810001，base 124211，mode mix）运行中/结果见下轮记录；逐题战役台账 `work/PER_PUZZLE_LEDGER.md` 仍为 C1+C2（待 C3 批追加）。
 
+## 十五之六、R17 复核与提交：124,209（本地逐题求解器首胜）
+
+- 起点：当前最佳 124,210（ref 60101982，`submissions/submitted-124210/candidate.csv`，SHA-256 `2c83cf8c...`）。
+- 本地逐题批 `data/camp-gc-gap1-01`：86 道 hint gap=1 题（`data/hint_gap1_ids.txt`，来自 `liuzewen123/santa-2026-lengths-124053` 相对本地更短的题）用 `gc.exe` 慢冷 × 300s/题 × 28 线程，seed 810001，base 124211，mode mix；86 jobs 实际 1201.9s 跑完：56 R + 30 未调度值集(V)，0 非法，**首个严格更短：`scored_0757` 118→117**（省 1 条，`data/camp-gc-gap1-01/patch.csv` sha256 `e8163d0eaf6f68ebd26d1f0dac6668c95a385e748de5c93978db9f1598b7ef80`）。
+- 合并到 R16 已提交 124,210 之上（`frontier.py submissions/submitted-124210/candidate.csv --patch data/camp-gc-gap1-01/patch.csv --out data/camp-gc-gap1-01/merge2`）→ 1W/0L、`merged=124209 saved=1 changed=1`、sha256 `b9a8ef7705840214c2562a3beb286abb64f42e93a16fec3332ae8bcb91649c20`；二次 frontier 0 变化；`verify.py` → `valid=true`、`rows=1000`、`total_instructions=124209`、`n_failures=0`。
+- 提交：ref **60102473**，2026-12-19 08:23:18 UTC（北京 16:23），COMPLETE publicScore **124,209**；当日剩 89 次。备份 `submissions/submitted-124209/candidate.csv`。
+- 说明：本批证明长预算慢冷对 gap=1 提示题并非全饱和（C2 攻 32 道 gap≥2 全 0 胜，gap=1 86 题出了 1 题 1 步）；逐题台账 C3 批将如实记账（含来源、耗时、结果）供 Muse 审查。
+- 回滚点：回 R16 124,210 → `submissions/submitted-124210/candidate.csv`（ref 60101982）。
+
 ## 十六、当前最佳与下一步
 
-- 当前最佳：**124,210**（60101982，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302 → 124,219 → 124,218 → 124,215 → 124,213 → 124,212 → 124,211 → 124,210。
+- 当前最佳：**124,209**（60102473，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302 → 124,219 → 124,218 → 124,215 → 124,213 → 124,212 → 124,211 → 124,210 → 124,209。
 - 下一步：继续按 `work/PER_PUZZLE_PROTOCOL.md` 逐题优化 1000 道计分题（本地累计、逐题台账交 Muse 审查）；同时继续扫描新公开前沿。提交纪律不变：只在总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。
