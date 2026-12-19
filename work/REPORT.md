@@ -3,7 +3,7 @@
 - 更新时间：2026-12-19（北京时间）
 - 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳：124,193**（R24，本地 `frontier.py` + `verify.py` 双校验通过；按宝砸 2026-12-19 22:07 口径暂不提交 Kaggle）；**Kaggle 已确认最佳：124,199**（回执 60116938 / 60116925，COMPLETE；同候选 SHA-256）
+- **本地验证最佳：124,191**（R26，本地 `frontier.py` + `verify.py` 双校验通过；按宝砸 2026-12-19 22:07 口径暂不提交 Kaggle）；**Kaggle 已确认最佳：124,199**（回执 60116938 / 60116925，COMPLETE；同候选 SHA-256）
 
 ## 一、报名与数据
 
@@ -949,3 +949,18 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - Bibi 紧急派活 P0② 隐藏基数强制 hub 试点（0 收益，已实跑回报）：`data/radix_scan_wb0220.py` 放宽阈值全扫 1000 题，检出 25 道含隐藏基数结构题、其中 **17 道基数缺失**（`data/radix_scan_wb0220.json`；top：0882 B=167、0399 B=162、0024 B=181、0842 B=116、0913 B=58 等）；`data/radix_hub_pilot_wb0220.py` 对 17 题在 mikhail84 cg_cpsat 最小基数推导图上强制 `y[B]=1`（候选宇宙额外加入 1..16 倍 B，60s/题 ×17 并行，单线程/题）→ 17/17 FEASIBLE，obj 均 ≥ 当前长度（如 0399 23 vs 21、0882 26 vs 23、0913 27 vs 25），**0 题变短**（`data/radix_hub_wb0220/summary.json`）。结论：强建基数 hub 在现 CP-SAT 宇宙内反而多 2–5 步，未见结构性收益。
 - 附加本地 gc（0 收益）：`data/camp-gc-radix-wb0220`（17 道基数缺失题 × gc.exe 150s × 17 线程 ×1 rep，seed 202001，base 124,193，mode mix）：17 R/0 V、0 非法、0 胜、gain 0（150.4s）。
 - 当前状态：本地验证最佳 **124,192**（未提交），Kaggle 已确认 124,199，下一目标保持 **124,094**（宝砸 00:44 修订）。后续按 Bibi 紧急派活继续并行：MCM-CP/e-graph/GA/MCTS 最小试点、v4 神经合成/LLL/库学习，以及 10 分钟级前沿扫描。
+
+
+## 二十四、R26 本地验证 124,191（2026-12-20 03:19–03:40，未提交 Kaggle）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」；按 23:25 要求每轮结果（含零收益实验）写入 work 文档并 push，issue #1 简短回报供 Muse 监督。
+- 起点：本地验证最佳 124,192（`submissions/local-verified-124192/candidate.csv`，sha `557db49b...`）；Kaggle 已确认 124,199（ref 60116927 系列 60116938 / 60116925 COMPLETE）。下一目标 124,094。
+- 同步与派活：`git fetch` 后 origin/main 仍 `0518bb4`（无新提交），工作区仅未跟踪 `cross_chain.py` 未动；issue #1 仍 open（standing:true），39 条评论最新 7872494243 为本自动化 R25 回报，无新外部派活 → 持续任务继续推进。
+- 公开前沿高频扫描（本轮收益）：`data/pull_wb0319/`（18:21–19:16 UTC 新 9 个 kernel 输出：ozertuu open-frontier-lb-124-198、sefacicek46 beam-dict/hyperwalk-pollard-rho-lb-124-198、boruikang live-intel、katsudonchan 124-191 verified public lab、harvardstudent/akibshaikh07、goodpjw2008 gap-guided-gpu-rebuild-lb-124-198、leoprovorov cut-regrow + 7 个更新 dataset：goodpjw2008 dag-lns-programs 19:16、ozertuu sota-portfolio 19:14、sefacicek46 hyperwalk-programs 19:14、ishankarnick frontier-programs 19:13、leoprovorov ice-and-fire 19:07、boruikang leaderboard-and-baseline-intel 19:02、ghazaros program-pool 17:27），全部下载成功；22 份合法 id,program CSV 逐题回放 124,192 → 唯一收益 **`scored_0934` 132→131**（goodpjw2008 dag-lns `our_programs.csv` 等 6 份同程序；patch `data/scan-wb0319/patch.csv` sha256 `14584ebda6fd92c0cae138763caca3f1d3009ab19f380a199429903b2995057b`）。公开整份已到 124,198。
+- 双校验通过：
+  - `python frontier.py submissions/local-verified-124192/candidate.csv --patch data/scan-wb0319/patch.csv --out data/round-wb0319` → patch 1W/0L `incremental_saved=1`，`merged=124191 saved=1 changed=1`，sha256 `c97fb46dc9c2a9e597238cb4362eab1ad57c351639f5623bbb0c22d1be5a250b`。
+  - `cd D:/WorkBuddy/Claw/santa-2026 && python verify.py verify --submission D:/space/codex/data/round-wb0319/candidate.csv --puzzles data/puzzles.csv` → `valid=true, rows=1000, total_instructions=124191, n_failures=0, missing/extra/dup 均为空, min_instr=2, max_instr=265`。
+- 备份：`submissions/local-verified-124191/candidate.csv`（sha256 同上，merge/verify/备份三份一致）；按口径未提交 Kaggle（无 ref）。回滚点：`submissions/local-verified-124192/candidate.csv`（本地 124,192）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`（ref 60116938 / 60116925 COMPLETE）。
+- 提示表交叉更新：`data/watch/hints_all.csv`（reported_min / yashashmathur01 / pawekonrad / cosmorin 四列提示）对 124,191 得 105 道 hint<cur 题、差值合计 169（gap1 68 / gap2 22 / gap3 8 / gap4 3 / gap5 3 / gap6 1）；取差值最大 24 题（`data/ids_wb0319.txt`）作为本轮定向集。
+- 附加本地 gc 慢冷（0 收益）：`data/camp-gc-hint2-wb0319`（24 题 × gc.exe 240s × 24 线程 × 1 rep，seed 319001，base 124,191，mode mix）：18 R + 6 V、0 非法、0 胜、gain 0（273.6s，`summary.json`）。
+- 当前状态：本地验证最佳 **124,191**（未提交），Kaggle 已确认 124,199，下一目标保持 **124,094**（宝砸 00:44 修订）。后续继续：10 分钟级前沿扫描 + MCM-CP / e-graph / GA / MCTS 最小试点与 v4 三条线（神经引导合成 / LLL 整数关系 / 库学习）。

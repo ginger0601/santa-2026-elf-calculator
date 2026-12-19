@@ -468,3 +468,13 @@
 - 隐藏基数强制 hub 试点（P0②，0 收益）：`data/radix_scan_wb0220.py` 放宽阈值检出 25 题、17 题基数缺失（`data/radix_scan_wb0220.json`）；`data/radix_hub_pilot_wb0220.py` 对 17 题 CP-SAT 强制 `y[B]=1`（60s×17 并行，加 1..16 倍 B 候选）→ 17/17 FEASIBLE 但 obj 均 ≥ 现行长度，0 变短（`data/radix_hub_wb0220/summary.json`）。
 - 附加 gc（0 收益）：`data/camp-gc-radix-wb0220`（17 题 ×150s ×17 线程 ×1 rep，seed 202001，base 124,193，mode mix）：17 R/0 V、0 非法、0 胜（150.4s）。
 - 当前：本地验证最佳 **124,192**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**；MCM-CP/e-graph/GA/MCTS 及 v4 三条线续跑。
+
+
+## R26（2026-12-20 03:19–03:40，本地验证 124,191，未提交）
+
+- 起点/目标：本地验证 124,192（sha `557db49b...`，未提交）；目标 124,094；origin/main `0518bb4` 无新提交；issue #1 open standing、无新外部派活。
+- 公开前沿（收益）：`data/pull_wb0319/`（18:21–19:16 UTC 新 9 kernel + 7 dataset，全部 OK；公开整份到 124,198）22 份合法 CSV 对 124,192 逐题回放 → 唯一收益 `scored_0934` 132→131（goodpjw2008 dag-lns our_programs.csv 等 6 份同程序）。
+- 双校验：`frontier.py submissions/local-verified-124192/candidate.csv --patch data/scan-wb0319/patch.csv --out data/round-wb0319` → 1W/0L merged=124191 saved=1 changed=1 sha256 `c97fb46dc9c2a9e597238cb4362eab1ad57c351639f5623bbb0c22d1be5a250b`；`verify.py` valid=true rows=1000 total=124191 n_failures=0。
+- 备份：`submissions/local-verified-124191/candidate.csv`（同 sha）；未提交 Kaggle（无 ref）。回滚：`submissions/local-verified-124192/candidate.csv`。
+- 提示表更新：105 道 hint<cur 题、差值合计 169；定向 gc `data/camp-gc-hint2-wb0319`（top24 题 ×240s ×24 线程 ×1 rep，seed 319001，base 124,191，mode mix）：18 R + 6 V、0 非法、0 胜（273.6s）。
+- 当前：本地验证最佳 **124,191**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
