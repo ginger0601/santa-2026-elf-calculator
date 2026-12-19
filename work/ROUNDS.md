@@ -437,3 +437,4 @@
 - 备份：`submissions/local-verified-124194/candidate.csv`（同哈希）。未提交 Kaggle。
 - 附加实验：① `data/radix_wb1625.py` PLAN-BIBI P0② 隐藏基数检测首版全扫 1000 题：严格阈值检出 3 题（scored_0149 B=156、scored_0901 B=183、scored_0892 B=32），其中基数缺失 2 题（0149/0901），清单 `data/radix_wb1625.json`，仅检测未改求解器、0 收益；② `data/camp-gc-gap2-wb1625`（32 道 gap≥2 题 × gc 240s × 24 线程 ×1 rep，seed 162501，base 124194，mode mix）：14 R + 18 V、0 非法、0 胜（515.0s）。
 - 当前：本地验证最佳 **124,194**，Kaggle 已确认 124,199，下一目标 124,193。
+- 回应 Bibi 派活 v2（7870583020）与 review-03：① gap 口径更正——对 124,194 与 `liuzewen123 lengths-124053` 比较，`hint<cur` 共 116 题、差值总和 **164**（gap1 84/ gap2 19 / gap3 12 / gap6 1；提示合计 124,030），R21 所说「75」系误写；② NAF/w-NAF 理论试点 `data/naf_pilot_wb1650.py`：最长 50 题（现总长 12,275）w2–w5 估算合计 119,972 / 112,461 / 107,737 / 104,264，0/50 题短于现程序，纯 NAF 构造不可行（仅记 0 收益，未写完整构造器）；③ MCM CP-SAT / e-graph / STOKE 排后续轮次。
