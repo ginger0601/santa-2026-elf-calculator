@@ -498,3 +498,13 @@
 - 提示表更新：105 道 hint<cur 题、差值合计 168；定向 gc `data/camp-gc-hint-wb2120`（top28 题 ×240s ×28 线程 ×1 rep，seed 520001，base 124,186，mode mix）：21 R + 7 V、0 非法、0 胜（274.7s）。
 - 21:38 UTC 复查列表无更新输出。
 - 当前：本地验证最佳 **124,186**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
+
+
+## R29（2026-12-20 07:18–07:45，本地验证 124,185，未提交）
+
+- 起点/目标：本地验证 124,186（sha `857269c1...`，未提交）；目标 124,094；origin/main `8940bd9` 无新提交，仅未跟踪 `cross_chain.py` 未动；issue #1 open standing、43 条评论无新外部派活。
+- 公开前沿第一段 `data/pull_wb0718/`（21:19–23:17 UTC 新 7 kernel + 6 dataset，全部 OK）12 份合法 CSV 对 124,186 0 胜；program-pool `pool.json` 23,721 条程序 0 胜 0 非法。
+- 公开前沿第二段 `data/pull_wb0738/`（23:20–23:35 UTC 新 5 kernel + 4 dataset，dag-lns 404，其余 8 目标 OK）11 份合法 CSV 对 124,186 → 唯一收益 `scored_0549` 100→99（ozertuu sota-portfolio `best_programs.csv` 等 7 份同程序）；patch sha `b77661c5...`。
+- 双校验：`frontier.py submissions/local-verified-124186/candidate.csv --patch data/scan-wb0738/patch.csv --out data/merge-wb0738` → 1W/0L merged=124185 saved=1 changed=1 sha256 `55f34f98da218f0e7e49cf5d84d3cb5301456e09af7e703e77017931dfef2338`；二次 merge 同哈希；`verify.py` valid=true rows=1000 total=124185 n_failures=0。备份 `submissions/local-verified-124185/candidate.csv`；未提交 Kaggle（无 ref）。回滚：`submissions/local-verified-124186/candidate.csv`。
+- 附加本地 gc `data/camp-gc-hint-wb0718`（top30 提示差值题 ×300s ×28 线程 ×1 rep，seed 718001，base 124,186，mode mix）：22 R + 8 V、0 非法、0 胜（600.6s）。
+- 当前：本地验证最佳 **124,185**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
