@@ -16,7 +16,8 @@
 | R7 | 2026-12-19 08:37 | 60085669 | 124,304，`submitted-124304/candidate.csv` | R6（124,305） | 124,304 | −1 | 1000/1000 通过，总长 124,304；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124304/candidate.csv` · `6eda93d225f27d07cbde3287baca9716d6960053511f9c112040ef8ad12debdf` |
 | R8 | 2026-12-19 09:27 | 60087264 | 124,303，`submitted-124303/candidate.csv` | R7（124,304） | 124,303 | −1 | 1000/1000 通过，总长 124,303；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124303/candidate.csv` · `5f8b2ff507f2f85bd9146b5c60cba90afbdf3f53090c0941c8ee393f935c83d1` |
 | R9 | 2026-12-19 10:32 | 60089521 | 124,302，`submitted-124302/candidate.csv` | R8（124,303） | 124,302 | −1 | 1000/1000 通过，总长 124,302；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124302/candidate.csv` · `31cc14f7afa22e61ffc62e46a8c94faf3688a375b1291dc80fc791d9bd627e19` |
-| **R10（当前最佳）** | **2026-12-19 11:24** | **60091273** | **124,219，`submitted-124219/candidate.csv`** | **R9（124,302）** | **124,219** | **−83** | **1000/1000 通过，总长 124,219；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124219/candidate.csv` · `f11a2a013831f0ca8975cbfda916218b9f13090a560f8369f862adf0279d49a4`** |
+| R10 | 2026-12-19 11:24 | 60091273 | 124,219，`submitted-124219/candidate.csv` | R9（124,302） | 124,219 | −83 | 1000/1000 通过，总长 124,219；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124219/candidate.csv` · `f11a2a013831f0ca8975cbfda916218b9f13090a560f8369f862adf0279d49a4` |
+| **R11（当前最佳）** | **2026-12-19 12:35** | **60093450** | **124,218，`submitted-124218/candidate.csv`** | **R10（124,219）** | **124,218** | **−1** | **1000/1000 通过，总长 124,218；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124218/candidate.csv` · `1e73cefd6946a64f160a3a18d41b5877abf3d121aaf88a47903d2bb60d20d1e8`** |
 
 ## R1 详情（2026-12-19）
 
@@ -249,3 +250,18 @@
 - 回滚点：
   - 回上一最佳 124,302 → `submissions/submitted-124302/candidate.csv`（ref 60089521，SHA-256 `31cc14f7...`）
   - 回 R8 124,303 → `submissions/submitted-124303/candidate.csv`（ref 60087264，SHA-256 `5f8b2ff5...`）
+
+## R11 详情（2026-12-19）
+
+- 起点：当前最佳 124,219（ref 60091273，`submissions/submitted-124219/candidate.csv`，SHA-256 `f11a2a01...`）。
+- 同步与派活：`git fetch origin` 后 origin/main 仍为 `b6e92fa`，工作区干净；issue #1 仍 open（standing:true），9 条评论均为既有回报，无新增外部派活，继续按 PLAN 推进。
+- 公开前沿扫描：拉取 2026-12-19 03:19–04:19 UTC 更新的公开输出（`data/pull_0419/`：20 份 kernel 输出 + 4 份 dataset，5 份完整候选与 kg-state `best.csv`），对 124,219 均 0W/2L（本机保留的 2 条优势未丢），未取到更短程序。
+- 本地慢冷定向批次 `data/next-013`：以 `liuzewen123/santa-2026-lengths-124053` 长度提示（119 题更短、差 167 条）与既有尝试记录取差，选 41 道未尝试且提示更短的题（提示差合计 57 条），配合 `data/donor-0419/candidate.csv` 等长异构起点库（490 题，其中 20 道目标题有异构起点）；41 题 × 300s × 30 线程，seed 123200。结果 41 jobs / 32 replayed（9 个未调度值集）/ 1W-28L-3 等长，`scored_0166` 195→194（省 1 条；bound 28；gap 166→165；peak_live 46），合并 124,219→124,218（saved=1 changed=1）。
+- 校验：`frontier.py submissions/submitted-124219/candidate.csv data/next-013/merge/candidate.csv --out data/scan-0419-verify` → `1W/0L incremental_saved=1`，`merged=124218 saved=1 changed=1`，两次同 SHA-256 `1e73cefd...`；独立 `verify.py` → `valid=true`，`rows=1000`，`total_instructions=124218`，`n_failures=0`，无缺/重/多 ID。
+- 提交：`kaggle competitions submit -c santa-2026 -f submissions/submitted-124218/candidate.csv -m "R11: 124218 = 60091273 base 124219 + scored_0166 195->194 from local slow-cooling next-013 (41 untried hint puzzles x300s, seed 123200, donor-0419); replay 1000/1000 pass, sha256 1e73cefd..."`。
+  - 回执 ref **60093450**，提交时间 2026-12-19 04:35:21 UTC（北京 2026-12-19 12:35）；提交后当日剩 95 次额度。
+  - 回执：SubmissionStatus.COMPLETE，publicScore **124,218**。
+- 备份：`submissions/submitted-124218/candidate.csv`（SHA-256 `1e73cefd6946a64f160a3a18d41b5877abf3d121aaf88a47903d2bb60d20d1e8`）。
+- 回滚点：
+  - 回上一最佳 124,219 → `submissions/submitted-124219/candidate.csv`（ref 60091273，SHA-256 `f11a2a01...`）
+  - 回 R9 124,302 → `submissions/submitted-124302/candidate.csv`（ref 60089521，SHA-256 `31cc14f7...`）
