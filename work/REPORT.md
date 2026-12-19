@@ -3,7 +3,7 @@
 - 更新时间：2026-12-19（北京时间）
 - 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **当前最佳：124,305**（Kaggle 回执 60078145，COMPLETE）
+- **当前最佳：124,304**（Kaggle 回执 60085669，COMPLETE）
 
 ## 一、报名与数据
 
@@ -321,7 +321,52 @@ python verify.py verify --submission D:/space/codex/data/next-005/merge/candidat
 - 回 R5 最佳 124,306：`submissions/submitted-124306/candidate.csv`（ref 60077917，SHA-256 `602b35b4...`）。
 - 回 R4 124,309：`submissions/submitted-124309/candidate.csv`（ref 60076447，SHA-256 `5fd0b45c...`）。
 
+## 十一、R7 复核与提交：124,304
+
+### 起点与来源
+
+- 起点：R6 当前最佳 124,305（ref 60078145，`submissions/submitted-124305/candidate.csv`，SHA-256 `2a2adedd...`）。
+- 新最佳来源：拉取 2026-12-18 23:16–2026-12-19 00:21 UTC 更新的公开 124,308 前沿输出（`data/pull_0015/`）并逐题回放扫描：8 份 kernel submission（boruikang live-intel-frontier-lb-124-308、viktorbarbarich search-animated-124-308、jinusun register-wall-atlas、sefacicek46 hyperwalk-pollard-rho-124-308、dennis6886 portfolio、goodpjw2008 deep-rebuild-annealing-124-308、leoprovorov cut-regrow、ghazarosbarseghyan91 error-chunk-merge；banany338、leoprovorov engine-race、sefacicek46 beam-dict、ghazarosbarseghyan91 verified-merge 输出为空或未含 submission）与 10 份 dataset 程序表（ishankarnick frontier-programs、leoprovorov ice-and-fire-programs public_merge、viktorbarbarich best-programs / value-graph-lns best+rescheduled、sefacicek46 hyperwalk-programs best、goodpjw2008 dag-lns our_programs+public_frontier、ghazarosbarseghyan91 kg-state best、program-pool best）。两路扫描均只发现 1 题更短：`scored_0491` 166→165（boruikang live-intel-frontier-lb-124-308，与 ishankarnick frontier-programs submission.csv 字节一致）。
+
+### 输入与哈希
+
+| 用途 | 本机路径 | SHA-256 |
+|---|---|---|
+| R6 基线 | `submissions/submitted-124305/candidate.csv` | `2a2adedd6facd7d09267f3462c004e88dafe230a10016f1e40ccede5f521b0e3` |
+| 新候选 | `data/scan-0015-001/candidate.csv` | `6eda93d225f27d07cbde3287baca9716d6960053511f9c112040ef8ad12debdf` |
+
+### 复核命令与逐题差异
+
+```
+python frontier.py submissions/submitted-124305/candidate.csv <8 份 kernel submission.csv> --out data/scan-0015-001
+→ merged=124304 saved=1 changed=1
+  verified data/scan-0015-001/candidate.csv n=1000 cv=124304 sha256=6eda93d2...
+
+python frontier.py submissions/submitted-124305/candidate.csv <10 份 dataset CSV> --out data/scan-0015-ds
+→ merged=124304 saved=1 changed=1
+  verified data/scan-0015-ds/candidate.csv n=1000 cv=124304 sha256=6eda93d2...
+
+cd D:/WorkBuddy/Claw/santa-2026
+python verify.py verify --submission D:/space/codex/data/scan-0015-001/candidate.csv --puzzles data/puzzles.csv
+→ valid=true, rows=1000, total_instructions=124304, n_failures=0, missing/extra/dup 均为空
+```
+
+- 逐题差异：`scored_0491` 166 → 165（省 1 条；bound 32；gap 133；peak_live 48）；其余 999 题等长。明细 `data/scan-0015-001/audit.csv`。
+
+### 提交与回执
+
+- 备份：`submissions/submitted-124304/candidate.csv`（SHA-256 `6eda93d225f27d07cbde3287baca9716d6960053511f9c112040ef8ad12debdf`）。
+- 命令：`kaggle competitions submit -c santa-2026 -f submissions/submitted-124304/candidate.csv -m "R7: 124304 = 60078145 base 124305 + scored_0491 166->165 from public 124308 frontier scan (boruikang live-intel / ishankarnick frontier-programs, pull 00:03-00:16 UTC); local replay 1000/1000 pass, sha256 6eda93d2..."`。
+- 回执 ref：**60085669**；提交时间 2026-12-19 00:37:33 UTC（北京 2026-12-19 08:37）；提交后当日剩 99 次额度。
+- 回执结果：**COMPLETE，分数 124,304**。当前最佳更新为 124,304。
+- 备注：本轮初始阶段 Kaggle API 多次出现 TLS 握手 EOF（IntrospectToken），下载与提交均经重试后成功；前三次提交尝试均停在鉴权阶段、未生成任何回执，最终仅有一次成功提交。
+
+### 回滚记录
+
+- 回 R6 最佳 124,305：`submissions/submitted-124305/candidate.csv`（ref 60078145，SHA-256 `2a2adedd...`）。
+- 回 R5 124,306：`submissions/submitted-124306/candidate.csv`（ref 60077917，SHA-256 `602b35b4...`）。
+
 ## 六、当前最佳与下一步
 
-- 当前最佳：**124,305**（60078145，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305。
-- 下一步：Codex 额度恢复后基于 124,305 复盘更新 PLAN.md；继续消化剩余未尝试的外部提示题（慢冷引擎/别家求解器/约束求解），同步扫描新公开前沿。提交纪律不变：只在总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。
+- 当前最佳：**124,304**（60085669，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304。
+- 下一步：Codex 额度恢复后基于 124,304 复盘更新 PLAN.md；继续消化剩余未尝试的外部提示题（慢冷引擎/别家求解器/约束求解），同步扫描新公开前沿。提交纪律不变：只在总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。
