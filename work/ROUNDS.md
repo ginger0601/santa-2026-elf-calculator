@@ -353,3 +353,13 @@
   - 回上一最佳 124,212 → `submissions/submitted-124212/candidate.csv`（ref 60099909，SHA-256 `ed3461da...`）
   - 回 R13 124,213 → `submissions/submitted-124213/candidate.csv`（ref 60098185，SHA-256 `5c8eee6f...`）
 - 附加本地尝试：`data/camp2-wb01` triwalk 32 道提示差 ≥2 题 × 6 配置 × 2 种子 × 240s × 32 并行 = 64 次真实运行，0 变短（0 invalid / 0 errors），saved=0；未提交、不改变台账最佳。
+
+## R16 详情（2026-12-19）
+
+- 起点：当前最佳 124,211（ref 60100707，`submissions/submitted-124211/candidate.csv`，SHA-256 `c6210e81...`）。
+- 同步与派活：origin/main = `e064cb6`；issue #1 open（standing:true），无新外部派活。
+- 公开前沿：`data/pull_0801/`（07:36–08:01 UTC 更新，22 kernel OK + 5 dataset OK）。公开整份已到 124,213；逐题回放基线 124,211 唯一收益 `scored_0733` 86→85（`ghazarosbarseghyan91/santa-2026-kg-state` best.csv 等 8 份同程序；patch `data/scan-0801/patch.csv` sha `97f5b952...`）。
+- 复核：`frontier.py --patch` 1W/0L merged=124210 saved=1 changed=1（sha `2c83cf8c47645b3485127c2eb799a3a8a62bb763c74dba5cc399495f138e435d`）；二次 frontier 同哈希 0 变化；`verify.py` valid=true rows=1000 total=124210 0 failures。
+- 提交：ref **60101982** COMPLETE **124,210**（08:10:52 UTC，北京 16:10；当日剩 90 次）；备份 `submissions/submitted-124210/candidate.csv`。
+- 本地批：`data/camp-gc-gap1-01`（86 道 hint gap=1 题 × 300s × 28 线程，seed 810001，base 124211，mode mix）运行中，结果下轮补记。
+- 回滚点：回 R15 124,211 → `submissions/submitted-124211/candidate.csv`（ref 60100707）。

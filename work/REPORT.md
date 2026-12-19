@@ -3,7 +3,7 @@
 - 更新时间：2026-12-19（北京时间）
 - 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **当前最佳：124,211**（Kaggle 回执 60100707，COMPLETE）
+- **当前最佳：124,210**（Kaggle 回执 60101982，COMPLETE）
 
 ## 一、报名与数据
 
@@ -733,7 +733,42 @@ python verify.py verify --submission D:/space/codex/submissions/submitted-124211
   - 回 R13 124,213 → `submissions/submitted-124213/candidate.csv`（ref 60098185，SHA-256 `5c8eee6f...`）
 - 附加本地慢试验（未产生提交）：`data/camp2-wb01` 对 32 道提示差 ≥2 的题（`liuzewen123/santa-2026-lengths-124053`，`data/camp2-wb01_ids.txt`）用 triwalk 6 配置 × 2 种子 × 240s × 32 并行 = 64 次真实运行，0 变短（runs=64, errors=0, invalid=0, shorter_reported=0），saved=0。
 
+## 十五之五、R16 复核与提交：124,210
+
+- 起点：当前最佳 124,211（ref 60100707，`submissions/submitted-124211/candidate.csv`，SHA-256 `c6210e810f28e5602112962379a8ba2d72efdf44fff633d195b489324e7bf9e9`）。
+- 同步与派活：`git fetch origin` 正常，本地 HEAD = origin/main = `e064cb6`（C2 逐题台账已推送）；工作区仅并行会话遗留未跟踪 `cross_chain.py`（未动）。issue #1 仍 open（standing:true），15 条评论最新 7863330297 为本机 R15 回报，无新外部派活，按持续任务推进。
+- 公开前沿扫描：拉取 2026-12-19 07:36–08:01 UTC 更新的 22 份 kernel 输出（OK 22）+ 6 份 dataset（OK 5，`leoprovorov/ice-and-fire` 已在前批拉过完整版），落到 `data/pull_0801/`。多份公开整份候选已到 124,213：`ghazarosbarseghyan91/santa-2026-kg-state` `best.csv`、`ishankarnick/santa-2026-frontier-programs` `submission.csv`、`ozertuu/santa-2026-sota-portfolio-programs` `best_programs.csv`、`sefacicek46/santa-2026-hyperwalk-programs-127988` `best_programs.csv`、`dennis6886/santa-2026-public-program-portfolio` `submission.csv`、`ozertuu/santa-2026-open-frontier-lb-124-213`、`sefacicek46/santa-2026-hyperwalk-pollard-rho-lb-124-213`、`eldlabl0/santa-s-not-real` 等（多份同程序只计一次）。逐题回放基线 124,211：唯一收益 `scored_0733` 86→85（省 1 条）；`akibshaikh07` / `jinusun` / `proamari` / `leoprovorov` 等 124,214 输出 0 胜。
+
+| 用途 | 本机路径 | SHA-256 |
+|---|---|---|
+| R15 基线 | `submissions/submitted-124211/candidate.csv` | `c6210e810f28e5602112962379a8ba2d72efdf44fff633d195b489324e7bf9e9` |
+| 单题补丁（1 题） | `data/scan-0801/patch.csv` | `97f5b9523becfc4c173099d2b54cc9d900fa47d47d392b0d9fcc566a33b05d9e` |
+| 新候选 | `submissions/submitted-124210/candidate.csv`（= `data/scan-0801/merge/candidate.csv`） | `2c83cf8c47645b3485127c2eb799a3a8a62bb763c74dba5cc399495f138e435d` |
+
+- 复核命令与结果：
+
+```
+python frontier.py submissions/submitted-124211/candidate.csv --patch data/scan-0801/patch.csv --out data/scan-0801/merge
+→ patch n=1 length=85 vs_base=1W/0L incremental_saved=1 sha256=97f5b952...
+→ merged=124210 saved=1 changed=1
+→ verified data/scan-0801/merge/candidate.csv n=1000 cv=124210 sha256=2c83cf8c...
+
+python frontier.py data/scan-0801/merge/candidate.csv --out data/scan-0801/recheck
+→ merged=124210 saved=0 changed=0
+
+python verify.py verify --submission D:/space/codex/data/scan-0801/merge/candidate.csv --puzzles data/puzzles.csv
+→ valid=true, rows=1000, total_instructions=124210, n_failures=0, missing/extra/dup 均为空
+```
+
+- 逐题差异：`scored_0733` 86→85（省 1 条）；其余 999 题等长。明细 `data/scan-0801/`。
+- 提交：`kaggle competitions submit -c santa-2026 -f submissions/submitted-124210/candidate.csv -m "R16: 124210 = 124211 base + scored_0733 86->85 from public 124213 frontier ... sha256 2c83cf8c..."`。
+  - 回执 ref **60101982**，提交时间 2026-12-19 08:10:52 UTC（北京 16:10）；当日剩 90 次额度。
+  - 回执：SubmissionStatus.COMPLETE，publicScore **124,210**。
+- 备份：`submissions/submitted-124210/candidate.csv`（SHA-256 `2c83cf8c47645b3485127c2eb799a3a8a62bb763c74dba5cc399495f138e435d`）。
+- 回滚点：回上一最佳 124,211 → `submissions/submitted-124211/candidate.csv`（ref 60100707，SHA-256 `c6210e81...`）。
+- 并行本地批：`data/camp-gc-gap1-01`（86 道 hint gap=1 题 × 300s × 28 线程，seed 810001，base 124211，mode mix）运行中/结果见下轮记录；逐题战役台账 `work/PER_PUZZLE_LEDGER.md` 仍为 C1+C2（待 C3 批追加）。
+
 ## 十六、当前最佳与下一步
 
-- 当前最佳：**124,211**（60100707，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302 → 124,219 → 124,218 → 124,215 → 124,213 → 124,212 → 124,211。
-- 下一步：按 `work/PER_PUZZLE_PROTOCOL.md` 逐题优化 1000 道计分题（本地累计、逐题台账交 Muse 审查，战役批次结束统一提交）；同时继续扫描新公开前沿。提交纪律不变：只在总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。
+- 当前最佳：**124,210**（60101982，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302 → 124,219 → 124,218 → 124,215 → 124,213 → 124,212 → 124,211 → 124,210。
+- 下一步：继续按 `work/PER_PUZZLE_PROTOCOL.md` 逐题优化 1000 道计分题（本地累计、逐题台账交 Muse 审查）；同时继续扫描新公开前沿。提交纪律不变：只在总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。
