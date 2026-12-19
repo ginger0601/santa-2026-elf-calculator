@@ -935,3 +935,17 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
   - 重复值复制传播窥孔 `data/dupreg_wb1730.py`：扫描全部 124,194 步中结果值已在其他寄存器活跃的情况并做 dest→src 改名，0 个候选（测试 0 次，现最佳程序不保留重复活跃值）。
   - 尾部重合成束搜索 `data/tailbeam_wb1730.py`（PLAN-BIBI P1 窗口重建的 CPU 小窗口版）：对 1000 题每题最后 2–8 条指令做前缀状态 + 束搜索（beam 64，深度≤4，仅生成目标或一步 helper 值），3,031 个窗口试验 0 胜（87.9s）；说明现最佳程序尾部不易在 ≤4 步内被重合成缩短。
 - 当前状态：本地验证最佳 **124,193**（未提交，无 ref），Kaggle 已确认 124,199，下一目标 **124,094**。
+
+
+## 二十三、R25 本地验证 124,192（2026-12-20 02:19–02:40，未提交 Kaggle；响应 Bibi 紧急派活 7872304255 / v4 7872328197）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」；按 23:25 要求把每轮结果（含零收益实验）写入 work 文档并 push，issue #1 简短回报供 Muse 监督。
+- 同步与派活：`git fetch` 后 origin/main 快进 `cb09cd3..598b0d8`（Bibi `PLAN-BIBI.md` v4：神经引导合成 / 整数关系 LLL / 库学习，加三条线常设规则；工作区仅未跟踪 `cross_chain.py` 未动）。issue #1 open（standing:true），新增评论 7872304255（Bibi 紧急派活：公开前沿最高频扫描、隐藏基数 20 题强制建 hub 1 小时内回报、MCM-CP/e-graph/GA/MCTS 试点并行、gc/triwalk 长预算继续）与 7872328197（v4 三条线滚动开，每条线结果含 0 都回报）。
+- 公开前沿 10 分钟级扫描（收益）：`data/pull_wb0240/`（17:24–18:21 UTC 新 22 kernel 输出 + 8 dataset，全部下载成功；公开整份已到 124,197/124,199，katsudonchan 124,197 verified）对 124,193 基线逐题回放：33 份合法 id,program CSV 全部扫描，唯一收益 `scored_0658` 158→157（`data/pull_wb0240/datasets/ghazarosbarseghyan91__santa-2026-kg-state/best.csv` 等 20 份同程序；patch `data/scan-wb0240/patch.csv` sha `02ae097f...`）。
+- 双校验通过：
+  - `python frontier.py submissions/local-verified-124193/candidate.csv --patch data/scan-wb0240/patch.csv --out data/round-wb0240` → patch 1W/0L、merged=124192 saved=1 changed=1、sha256 `557db49bcd2a6bf31a85b1641f95e437b3720e18300a95f95236793b43daafd5`。
+  - `verify.py verify --submission D:/space/codex/data/round-wb0240/candidate.csv --puzzles data/puzzles.csv` → `valid=true, rows=1000, failures=[], n_failures=0`，总长 124,192。
+- 备份：`submissions/local-verified-124192/candidate.csv`（同 sha `557db49b...`）；未提交 Kaggle（无 ref）。回滚：`submissions/local-verified-124193/candidate.csv`；Kaggle 已确认最佳仍 124,199。
+- Bibi 紧急派活 P0② 隐藏基数强制 hub 试点（0 收益，已实跑回报）：`data/radix_scan_wb0220.py` 放宽阈值全扫 1000 题，检出 25 道含隐藏基数结构题、其中 **17 道基数缺失**（`data/radix_scan_wb0220.json`；top：0882 B=167、0399 B=162、0024 B=181、0842 B=116、0913 B=58 等）；`data/radix_hub_pilot_wb0220.py` 对 17 题在 mikhail84 cg_cpsat 最小基数推导图上强制 `y[B]=1`（候选宇宙额外加入 1..16 倍 B，60s/题 ×17 并行，单线程/题）→ 17/17 FEASIBLE，obj 均 ≥ 当前长度（如 0399 23 vs 21、0882 26 vs 23、0913 27 vs 25），**0 题变短**（`data/radix_hub_wb0220/summary.json`）。结论：强建基数 hub 在现 CP-SAT 宇宙内反而多 2–5 步，未见结构性收益。
+- 附加本地 gc（0 收益）：`data/camp-gc-radix-wb0220`（17 道基数缺失题 × gc.exe 150s × 17 线程 ×1 rep，seed 202001，base 124,193，mode mix）：17 R/0 V、0 非法、0 胜、gain 0（150.4s）。
+- 当前状态：本地验证最佳 **124,192**（未提交），Kaggle 已确认 124,199，下一目标保持 **124,094**（宝砸 00:44 修订）。后续按 Bibi 紧急派活继续并行：MCM-CP/e-graph/GA/MCTS 最小试点、v4 神经合成/LLL/库学习，以及 10 分钟级前沿扫描。

@@ -459,3 +459,12 @@
 - 备份：`submissions/local-verified-124193/candidate.csv`（同 sha）；未提交 Kaggle（无 ref）。回滚：`submissions/local-verified-124194/candidate.csv`。
 - 附加实验 0 收益：① 单指令删除窥孔 `data/peephole_wb1730.py` 124,194 次测试 0 胜；② 重复值复制传播改名 `data/dupreg_wb1730.py` 0 候选；③ 尾部窗口重合成束搜索 `data/tailbeam_wb1730.py`（2–8 条尾窗口、beam64、深度≤4，3031 窗口）0 胜（87.9s）。
 - 当前：本地验证最佳 **124,193**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
+
+## R25（2026-12-20 02:19–02:40，本地验证 124,192，未提交；响应 Bibi 紧急派活 7872304255 / v4 7872328197）
+
+- 起点/目标：本地验证 124,193（sha `0673c2c6...`，未提交）；目标 124,094；origin/main 快进到 `598b0d8`（PLAN-BIBI v4）；工作区仅未跟踪 `cross_chain.py` 未动；issue #1 新派活 7872304255（紧急：前沿扫描、隐藏基数 20 题强制 hub、MCM-CP/e-graph/GA/MCTS 并行试点、gc/triwalk 长预算）与 7872328197（v4：神经引导合成 / LLL 整数关系 / 库学习）。
+- 公开前沿扫描（收益）：`data/pull_wb0240/`（17:24–18:21 UTC 新 22 kernel + 8 dataset，全部 OK）33 份合法 CSV 逐题回放 124,193 → 唯一收益 `scored_0658` 158→157（ghazaros kg-state best.csv 等 20 份同程序）。
+- 双校验：`frontier.py submissions/local-verified-124193/candidate.csv --patch data/scan-wb0240/patch.csv --out data/round-wb0240` → 1W/0L merged=124192 saved=1 sha256 `557db49bcd2a6bf31a85b1641f95e437b3720e18300a95f95236793b43daafd5`；`verify.py` valid=true rows=1000 total=124192 n_failures=0。备份 `submissions/local-verified-124192/candidate.csv`；未提交 Kaggle（无 ref）。
+- 隐藏基数强制 hub 试点（P0②，0 收益）：`data/radix_scan_wb0220.py` 放宽阈值检出 25 题、17 题基数缺失（`data/radix_scan_wb0220.json`）；`data/radix_hub_pilot_wb0220.py` 对 17 题 CP-SAT 强制 `y[B]=1`（60s×17 并行，加 1..16 倍 B 候选）→ 17/17 FEASIBLE 但 obj 均 ≥ 现行长度，0 变短（`data/radix_hub_wb0220/summary.json`）。
+- 附加 gc（0 收益）：`data/camp-gc-radix-wb0220`（17 题 ×150s ×17 线程 ×1 rep，seed 202001，base 124,193，mode mix）：17 R/0 V、0 非法、0 胜（150.4s）。
+- 当前：本地验证最佳 **124,192**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**；MCM-CP/e-graph/GA/MCTS 及 v4 三条线续跑。
