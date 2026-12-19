@@ -447,3 +447,15 @@
 - STOKE 式窗口 MCMC 试点（0 收益）：`data/stoke_pilot_wb1700.py` 30 道最长题 ×8 进程 ×30s（wall 121.1s），3,815,439 次迭代、0 等长合法接受、0 缩短；随机构造不保语义，现最佳程序下几乎全非法/掉目标，需配 e-graph 等式保持变换。
 - gc 慢冷（0 收益）：`data/camp-gc-gap1-wb1700`（24 道 gap=1 题，种子1700抽样 × gc 240s ×24 线程 ×1 rep，seed 170001，base 124,194，mode mix）：13 R + 11 V、0 非法、0 胜（275.2s）。
 - 当前：本地验证最佳 **124,194**（未提交，无 ref），Kaggle 已确认 124,199，下一目标 **124,094**。
+
+
+## R24（2026-12-20 01:19–01:35，本地验证 124,193，未提交）
+
+- 起点/目标：本地验证 124,194（sha `e54faa13...`，未提交）；目标 124,094；origin/main `acbd5e0` 无新提交；issue #1 open standing、无新外部派活。
+- 公开前沿 0 胜：`data/pull_wb1730/`（17:10–17:19 UTC 新输出）对 124,194 逐题回放 0 胜（公开整份 124,200）。
+- 新目标发现：`data/watch/hints_all.csv`（pawekonrad/yashashmathur01 提示表）有 106 道 hint<cur 题、差值合计 171；取前 30 差值题（`data/ids_wb1730_pk.txt`）跑 gc。
+- 本地 gc `data/camp-gc-pk-wb1730`（30 题 ×300s ×30 线程 ×1 rep，seed 173001，base 124,194，mode base）：21 R + 9 V、0 非法，1 胜 `scored_0826` 186→185（329.8s）。
+- 双校验：`frontier.py submissions/local-verified-124194/candidate.csv --patch data/camp-gc-pk-wb1730/patch.csv --out data/round-wb1730` → 1W/0L merged=124193 changed=1 sha256 `0673c2c65b9fff41941bfdee62a9ef3848bc0801f810fe50cdd4de736f3d0c67`；`verify.py` valid=true rows=1000 total=124193 n_failures=0。
+- 备份：`submissions/local-verified-124193/candidate.csv`（同 sha）；未提交 Kaggle（无 ref）。回滚：`submissions/local-verified-124194/candidate.csv`。
+- 附加实验 0 收益：① 单指令删除窥孔 `data/peephole_wb1730.py` 124,194 次测试 0 胜；② 重复值复制传播改名 `data/dupreg_wb1730.py` 0 候选；③ 尾部窗口重合成束搜索 `data/tailbeam_wb1730.py`（2–8 条尾窗口、beam64、深度≤4，3031 窗口）0 胜（87.9s）。
+- 当前：本地验证最佳 **124,193**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。

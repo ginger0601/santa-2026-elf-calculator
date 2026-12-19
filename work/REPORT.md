@@ -3,7 +3,7 @@
 - 更新时间：2026-12-19（北京时间）
 - 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳：124,197**（R21，本地 `frontier.py` + `verify.py` 双校验通过；按宝砸 2026-12-19 22:07 口径暂不提交 Kaggle）；**Kaggle 已确认最佳：124,199**（回执 60116938 / 60116925，COMPLETE；同候选 SHA-256）
+- **本地验证最佳：124,193**（R24，本地 `frontier.py` + `verify.py` 双校验通过；按宝砸 2026-12-19 22:07 口径暂不提交 Kaggle）；**Kaggle 已确认最佳：124,199**（回执 60116938 / 60116925，COMPLETE；同候选 SHA-256）
 
 ## 一、报名与数据
 
@@ -916,3 +916,22 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
   - hint gap 统计口径澄清：以当前最佳 124,194 逐题长度对比 `liuzewen123/santa-2026-lengths-124053/lengths.csv`（公开提示长度 124,053），仅计 `hint < cur` 的题：共 116 题，差值总和 **164**（gap=1 共 84 题、gap=2 共 19 题、gap=3 共 12 题、gap=6 共 1 题）；提示长度合计 124,030。此前 R21 回报里的「75」为误写，正确为 164（与 PLAN-BIBI 的「约 166」基本一致，差异来自基线版本从 124,199 降到 124,194 又追平/改动了若干题）；后续统一用此定义。
   - NAF/w-NAF 构造器试点（P0.5-1，理论估算，未产合法程序）：`data/naf_pilot_wb1650.py` 对最长 50 题（现总长 12,275）逐目标做 w-NAF 有符号数字链长度估算（w=2..5，含奇数位预计算）：w2 合计 119,972、w3 112,461、w4 107,737、w5 104,264，50 题 **0 题**估算短于现程序（最好也长 1,692 条/题量级，约为现长度 8.5 倍）。结论：脱离起点值与共享的纯 NAF 单目标构造无望，只有与多目标共享链/起点值结合才可能有用；本轮如实记为 0 收益，不投入实现完整构造器。
   - 其余 v2 试点（MCM CP-SAT、e-graph、STOKE 窗口 MCMC）排入后续轮次；本轮已先完成 P0② 检测首版与 P0① 加密扫描。
+
+
+## 二十二、R24 本地验证 124,193（2026-12-20 01:19–01:35，未提交 Kaggle）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」，本轮只做本地优化与双校验、无回执 ref；按 23:25 要求把结果写入 work 文档并 push。
+- 起点：本地验证最佳 124,194（`submissions/local-verified-124194/candidate.csv`，sha `e54faa13...`）；Kaggle 已确认 124,199（ref 60116925/60116938）。下一目标 124,094。
+- 同步与派活：`git fetch` 后 origin/main 仍 `acbd5e0`（无新提交），工作区仅未跟踪 `cross_chain.py` 未动；issue #1 仍 open（standing:true），35 条评论最新 7871201531 为本自动化 R23 回报，无新外部派活 → 持续任务继续。
+- 公开前沿 10 分钟级扫描（0 胜）：`data/pull_wb1730/`（17:10–17:19 UTC 新输出：quantilimitedcrystal/notebooke2aa52af34 kernel 输出为空；ishankarnick/santa-2026-frontier-programs dataset `submission.csv` 整份 124,200；boruikang/santa-2026-leaderboard-and-baseline-intel dataset 无 id,program 表）对 124,194 逐题回放 0 胜（公开整份 124,200）。
+- 提示表交叉分析（发现新目标）：比较 `data/watch/hints_all.csv` 中 pawekonrad/yashashmathur01 两份提示长度表与当前最佳逐题长度，得到 106 道 hint<cur 题（差值合计 171，其中 liuzewen 之外的新提示 43+ 题）；按差值降序选前 30 题（`data/ids_wb1730_pk.txt`，差值合计 77）作为本轮定向题集。
+- 本地 gc 慢冷（有收益）：`data/camp-gc-pk-wb1730`（30 题 × gc.exe 300s × 30 线程 ×1 rep，seed 173001，base 124,194，mode base）：21 R + 9 V、0 非法，**1 胜 `scored_0826` 186→185**（省 1 条；patch `data/camp-gc-pk-wb1730/patch.csv` sha256 `a8f10adc4e01922af0f5001c03e725bcbb19a25965e64dd8e17fee21d6621abc`，329.8s）。
+- 双校验通过：
+  - `python frontier.py submissions/local-verified-124194/candidate.csv --puzzles data/puzzles.csv --patch data/camp-gc-pk-wb1730/patch.csv --out data/round-wb1730` → patch 1W/0L `incremental_saved=1`，`merged=124193 saved=1 changed=1`，sha256 `0673c2c65b9fff41941bfdee62a9ef3848bc0801f810fe50cdd4de736f3d0c67`。
+  - `cd D:/WorkBuddy/Claw/santa-2026 && python verify.py verify --submission D:/space/codex/data/round-wb1730/candidate.csv --puzzles data/puzzles.csv` → `valid=true, rows=1000, total_instructions=124193, n_failures=0, min_instr=2, max_instr=265`。
+- 备份：`submissions/local-verified-124193/candidate.csv`（sha256 同上，与 merge/verify 输出三份一致）；未提交 Kaggle。回滚点：`submissions/local-verified-124194/candidate.csv`（本地 124,194）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`（ref 60116925/60116938 COMPLETE）。
+- 附加本地实验（均 0 收益，真实运行）：
+  - 单指令删除窥孔 `data/peephole_wb1730.py`：对 1000 题 124,194 条指令逐一删除并完整回放，124,194 次测试 0 胜（无冗余单指令）。
+  - 重复值复制传播窥孔 `data/dupreg_wb1730.py`：扫描全部 124,194 步中结果值已在其他寄存器活跃的情况并做 dest→src 改名，0 个候选（测试 0 次，现最佳程序不保留重复活跃值）。
+  - 尾部重合成束搜索 `data/tailbeam_wb1730.py`（PLAN-BIBI P1 窗口重建的 CPU 小窗口版）：对 1000 题每题最后 2–8 条指令做前缀状态 + 束搜索（beam 64，深度≤4，仅生成目标或一步 helper 值），3,031 个窗口试验 0 胜（87.9s）；说明现最佳程序尾部不易在 ≤4 步内被重合成缩短。
+- 当前状态：本地验证最佳 **124,193**（未提交，无 ref），Kaggle 已确认 124,199，下一目标 **124,094**。
