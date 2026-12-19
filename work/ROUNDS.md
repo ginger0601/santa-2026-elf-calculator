@@ -439,3 +439,11 @@
 - 当前：本地验证最佳 **124,194**，Kaggle 已确认 124,199，下一目标 124,193。
 - 回应 Bibi 派活 v2（7870583020）与 review-03：① gap 口径更正——对 124,194 与 `liuzewen123 lengths-124053` 比较，`hint<cur` 共 116 题、差值总和 **164**（gap1 84/ gap2 19 / gap3 12 / gap6 1；提示合计 124,030），R21 所说「75」系误写；② NAF/w-NAF 理论试点 `data/naf_pilot_wb1650.py`：最长 50 题（现总长 12,275）w2–w5 估算合计 119,972 / 112,461 / 107,737 / 104,264，0/50 题短于现程序，纯 NAF 构造不可行（仅记 0 收益，未写完整构造器）；③ MCM CP-SAT / e-graph / STOKE 排后续轮次。
 - 目标修订（宝砸 2026-12-20 00:44 指示）：下一目标由 124,193 改记为 **124,094**（在本地验证最佳 124,194 基础上再降 100 条）。随后 16:45 UTC 复查公开前沿（`data/pull_wb1645/`：6 个 16:21–16:39 新 kernel + 3 个更新 dataset）对 124,194 逐题回放 0 胜（公开整份 124,200），本地最佳保持 124,194。
+
+## R23 详情（2026-12-20 01:00–01:12，零收益本地实验轮，未提交）
+
+- 起点：本地验证 124,194（sha `e54faa13...`，未提交）；目标 124,094；origin/main `c193097`（无新提交）；issue #1 新派活 v3 7870828652（GA+repair / SA 长跑 / IDA* / MCTS 试点，只本地跑回报 Bibi）。
+- 公开前沿 0 胜：`data/pull_wb1700/`（16:45–16:59 UTC 新输出，fhjzwh/cosmorin/omralinovtllama/jinusun/leoprovorov/azrial/quantilimitedcrystal + ghazaros kg-state 16:58 等）与 `data/pull_wb1710/`（17:02–17:03：boruikang live-intel、jakiduy sota-portfolio-merge-lb-124-795 + dataset）对 124,194 逐题回放均 0 胜（公开整份 124,200）。
+- STOKE 式窗口 MCMC 试点（0 收益）：`data/stoke_pilot_wb1700.py` 30 道最长题 ×8 进程 ×30s（wall 121.1s），3,815,439 次迭代、0 等长合法接受、0 缩短；随机构造不保语义，现最佳程序下几乎全非法/掉目标，需配 e-graph 等式保持变换。
+- gc 慢冷（0 收益）：`data/camp-gc-gap1-wb1700`（24 道 gap=1 题，种子1700抽样 × gc 240s ×24 线程 ×1 rep，seed 170001，base 124,194，mode mix）：13 R + 11 V、0 非法、0 胜（275.2s）。
+- 当前：本地验证最佳 **124,194**（未提交，无 ref），Kaggle 已确认 124,199，下一目标 **124,094**。

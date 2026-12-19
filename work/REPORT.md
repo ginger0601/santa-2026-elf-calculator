@@ -901,6 +901,17 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 附加实验 2（本地慢冷，0 收益）：`data/camp-gc-gap2-wb1625`（32 道 `data/gap2_ids.txt` hint gap≥2 题 × gc 240s × 24 线程 × 1 rep，seed 162501，base 124,194，mode mix）：32 jobs，14 R + 18 V、0 非法、0 胜（515.0s）。
 - 当前状态：本地验证最佳 **124,194**（未提交，无 ref）；Kaggle 已确认最佳 124,199；下一目标按宝砸 2026-12-20 00:44 指示修订为 **124,094**（−100 条，非逐次 +1 的 124,193）。
 - 16:45 UTC 复查公开前沿：`data/pull_wb1645/`（6 个 16:21–16:39 新 kernel + 3 个更新 dataset，ishankarnick frontier-programs 16:35、goodpjw2008 dag-lns 16:25、ghazaros kg-state 16:24 等）对 124,194 逐题回放 0 胜（公开整份 124,200）；本地最佳保持 124,194。
+
+## 二十一、R23（2026-12-20 01:00–01:12，零收益本地实验轮，未提交）
+
+- 起点/目标：本地验证最佳 124,194（`submissions/local-verified-124194/candidate.csv`，SHA-256 `e54faa13...`，未提交）；Kaggle 已确认 124,199；下一目标按宝砸 00:44 指示为 **124,094**。
+- 同步与派活：origin/main `c193097`（无新提交，工作区仅未跟踪 `cross_chain.py` 未动）；issue #1 新派活 v3 评论 7870828652（Bibi：GA+repair、SA 长跑、IDA* 窗口精确、MCTS 构造器试点；只本地跑回报 Bibi 不提交）。
+- 公开前沿两轮扫描（0 胜）：
+  - `data/pull_wb1700/`（16:45–16:59 UTC 新输出：fhjzwh / cosmorin world-1-public-exact-124-200、omralinovtllama dead-ends、jinusun register-wall-atlas、leoprovorov engine-race、azrial 124-220、quantilimitedcrystal；数据集 ghazaros kg-state 16:58、ishankarnick 16:53、leoprovorov ice-and-fire 16:45）→ 0 胜，公开整份 124,200。
+  - `data/pull_wb1710/`（17:02–17:03 UTC：boruikang live-intel-frontier-lb-124-200（kernel+dataset）、jakiduy sota-portfolio-merge-lb-124-795）→ 0 胜。
+- STOKE 式窗口 MCMC 试点（v3-4 / v2-4，0 收益）：新增 `data/stoke_pilot_wb1700.py`，30 道最长题 × 8 进程 × 30s（wall 121.1s），3,815,439 次变异迭代（10–30 步窗口内改 op/操作数/目标、交换、删步，模拟退火 cost=长度+500×未覆盖+非法重罚），结果 0 等长合法接受、0 缩短、0 改进（`data/stoke_pilot_wb1700.json`）。卡点：现最佳程序每步紧耦合，随机变异几乎必然破坏合法性/目标覆盖；STOKE 需配语义保持变换（如 e-graph 等式）才有意义，原样随机变异不可行。
+- gc 慢冷（0 收益）：`data/camp-gc-gap1-wb1700`（86 道 gap=1 题中按种子 1700 抽 24 题 × gc 240s × 24 线程 ×1 rep，seed 170001，base 124,194，mode mix）：13 R + 11 V、0 非法、0 胜（275.2s）。
+- 结论：零收益轮，未提交、无 ref；本地最佳保持 124,194，下一目标 124,094。
 - 响应 Bibi 派活 v2（评论 7870583020，2026-12-20 00:29）+ review-03 待澄清：
   - hint gap 统计口径澄清：以当前最佳 124,194 逐题长度对比 `liuzewen123/santa-2026-lengths-124053/lengths.csv`（公开提示长度 124,053），仅计 `hint < cur` 的题：共 116 题，差值总和 **164**（gap=1 共 84 题、gap=2 共 19 题、gap=3 共 12 题、gap=6 共 1 题）；提示长度合计 124,030。此前 R21 回报里的「75」为误写，正确为 164（与 PLAN-BIBI 的「约 166」基本一致，差异来自基线版本从 124,199 降到 124,194 又追平/改动了若干题）；后续统一用此定义。
   - NAF/w-NAF 构造器试点（P0.5-1，理论估算，未产合法程序）：`data/naf_pilot_wb1650.py` 对最长 50 题（现总长 12,275）逐目标做 w-NAF 有符号数字链长度估算（w=2..5，含奇数位预计算）：w2 合计 119,972、w3 112,461、w4 107,737、w5 104,264，50 题 **0 题**估算短于现程序（最好也长 1,692 条/题量级，约为现长度 8.5 倍）。结论：脱离起点值与共享的纯 NAF 单目标构造无望，只有与多目标共享链/起点值结合才可能有用；本轮如实记为 0 收益，不投入实现完整构造器。
