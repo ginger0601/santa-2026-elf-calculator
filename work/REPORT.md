@@ -3,7 +3,7 @@
 - 更新时间：2026-12-19（北京时间）
 - 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **当前最佳：124,200**（Kaggle 回执 60116440，COMPLETE）
+- **当前最佳：124,199**（Kaggle 回执 60116938 / 60116925，COMPLETE；同候选 SHA-256）
 
 ## 一、报名与数据
 
@@ -847,5 +847,15 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 
 ## 十六、当前最佳与下一步
 
-- 当前最佳：**124,200**（60116440，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302 → 124,219 → 124,218 → 124,215 → 124,213 → 124,212 → 124,211 → 124,210 → 124,209 → 124,207 → 124,200。
+## R20 详情（2026-12-19）
+
+- 起点：R19 当前最佳 124,200（ref 60116440，`submissions/submitted-124200/candidate.csv`，SHA-256 `1e227036...`）；本自动化工作基线为 R18 124,207（ref 60105045，`submissions/submitted-124207/candidate.csv`，SHA-256 `fadc7bd9...`）。
+- 公开前沿扫描：`data/pull_1349/`（重新拉取 09:26–13:47 UTC 更新的 25 kernel OK + 12 dataset OK）。逐题回放基线 124,207 得 6 题更短共省 8：`scored_0040` 161→160、`scored_0157` 140→139、`scored_0206` 141→139、`scored_0350` 50→48、`scored_0694` 140→139、`scored_0934` 133→132（patch `data/scan-1349/patch.csv` sha256 `f52bbfe1132df840c233be8085ba54fb30b97c118d7b497129b32ce390c4c211`）。其中 `scored_0694` 140→139 来自 `goodpjw2008/santa-2026-dag-lns-programs` `our_programs.csv` / `ozertuu/santa-2026-sota-portfolio-programs` `best_programs.csv`（公开整份 124,203），并行会话 R19 只取了 5 题（省 7），本批补齐第 6 题。
+- 复核：`frontier.py submissions/submitted-124207/candidate.csv --patch data/scan-1349/patch.csv --out data/round-1349` → `6W/0L`、`merged=124199 saved=8 changed=6`、sha256 `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134`；二次 `frontier.py` 全量回放同哈希 0 变化；独立 `verify.py` → `valid=true`、`rows=1000`、`total_instructions=124199`、`n_failures=0`。
+- 提交：本机 CLI ref **60116925**（2026-12-19 14:04:36 UTC，北京 22:04，当日剩 85 次），COMPLETE publicScore **124,199**；同一候选 sha `aa22c787...` 另由并行会话以 ref **60116938**（14:04:49 UTC，标注 R20 = R19 124,200 + `scored_0694` 140→139）同时提交，亦 COMPLETE 124,199（同分不重复计益）。备份 `submissions/submitted-124199/candidate.csv`。
+- 回滚点：回 R19 124,200 → `submissions/submitted-124200/candidate.csv`（ref 60116440，SHA-256 `1e227036...`）；回 R18 124,207 → `submissions/submitted-124207/candidate.csv`（ref 60105045）。
+
+## 十六、当前最佳与下一步
+
+- 当前最佳：**124,199**（60116938 / 60116925，COMPLETE）。R0 基线 1,490,379；历史版本 124,423 → 124,315 → 124,314 → 124,313 → 124,311 → 124,309 → 124,306 → 124,305 → 124,304 → 124,303 → 124,302 → 124,219 → 124,218 → 124,215 → 124,213 → 124,212 → 124,211 → 124,210 → 124,209 → 124,207 → 124,200 → 124,199。
 - 下一步：继续按 `work/PER_PUZZLE_PROTOCOL.md` 逐题优化 1000 道计分题（本地累计、逐题台账交 Muse 审查）；同时继续扫描新公开前沿。提交纪律不变：只在总分下降且全量回放通过时提交，保留 CSV 备份与回滚记录。

@@ -25,7 +25,8 @@
 | R16 | 2026-12-19 16:10 | 60101982 | 124,210，`submitted-124210/candidate.csv` | R15（124,211） | 124,210 | −1 | 1000/1000 通过，总长 124,210；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124210/candidate.csv` · `2c83cf8c47645b3485127c2eb799a3a8a62bb763c74dba5cc399495f138e435d` |
 | R17 | 2026-12-19 16:23 | 60102473 | 124,209，`submitted-124209/candidate.csv` | R16（124,210） | 124,209 | −1 | 1000/1000 通过，总长 124,209；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124209/candidate.csv` · `b9a8ef7705840214c2562a3beb286abb64f42e93a16fec3332ae8bcb91649c20` |
 | R18 | 2026-12-19 17:24 | 60105045 | 124,207，`submitted-124207/candidate.csv` | R17（124,209） | 124,207 | −2 | 1000/1000 通过，总长 124,207；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124207/candidate.csv` · `fadc7bd94bb911f96ca8260788d036f81e82aebffefe375f0f37d7d47ae6cb87` |
-| **R19（当前最佳）** | **2026-12-19 21:56** | **60116440** | **124,200，`submitted-124200/candidate.csv`** | **R18（124,207）** | **124,200** | **−7** | **1000/1000 通过，总长 124,200；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124200/candidate.csv` · `1e227036d2eca079d3a818b3f4b021439aa1faabbf78d566c0c1e16388e30681`** |
+| R20 | 2026-12-19 22:04 | 60116925 / 60116938 | 124,199，`submitted-124199/candidate.csv` | R19（124,200）/ 本自动化合并自 R18（124,207） | 124,199 | −1（对 R19；本批相对 124,207 省 8 条 6 题） | 1000/1000 通过，总长 124,199；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124199/candidate.csv` · `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134` |
+| **R20（当前最佳）** | **2026-12-19 22:04** | **60116938 / 60116925** | **124,199，`submitted-124199/candidate.csv`** | **R19（124,200）** | **124,199** | **−1** | **1000/1000 通过，总长 124,199；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124199/candidate.csv` · `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134`** |
 
 ## R1 详情（2026-12-19）
 
@@ -393,3 +394,11 @@
 - 提交：ref **60116440** COMPLETE **124,200**（13:56:05 UTC，北京 21:56；当日剩 86 次）；备份 `submissions/submitted-124200/candidate.csv`。
 - 回滚点：回 R18 124,207 → `submissions/submitted-124207/candidate.csv`（ref 60105045）。
 - 附加本地批：`data/camp-gc-gap2-02` 32 道 hint gap≥2 题 × gc 300s × 28 线程（seed 920001，base 124207，mode mix）15 R + 17 V、0 非法、0 胜（633.3s）。
+
+## R20 详情（2026-12-19）
+
+- 起点：R19 124,200（ref 60116440，`submissions/submitted-124200/candidate.csv`，SHA-256 `1e227036...`）；本自动化在 R18 124,207（ref 60105045）基础上扫描同一批公开前沿得 6 题更短（省 8），合并后与并行会话 R19 + `scored_0694` 结果收敛为同一份候选 sha256 `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134`。
+- 公开前沿：`data/pull_1349/`（09:26–13:47 UTC，25 kernel + 12 dataset OK）；6 题：`scored_0040` 161→160、`scored_0157` 140→139、`scored_0206` 141→139、`scored_0350` 50→48、`scored_0694` 140→139、`scored_0934` 133→132（patch sha `f52bbfe1...`）。
+- 复核：`frontier.py --patch data/scan-1349/patch.csv --out data/round-1349` → 6W/0L merged=124199 saved=8 changed=6 sha `aa22c787...`；二次 frontier 同哈希；verify.py valid=true rows=1000 total=124199 0 failures。
+- 提交：本自动化 ref **60116925**（14:04:36 UTC）、并行会话 ref **60116938**（14:04:49 UTC），均 COMPLETE **124,199**（同候选同哈希，不重复计益；当日剩 85 次）；备份 `submissions/submitted-124199/candidate.csv`。
+- 回滚点：回 R19 124,200 → `submissions/submitted-124200/candidate.csv`（ref 60116440）；回 R18 124,207 → `submissions/submitted-124207/candidate.csv`（ref 60105045）。
