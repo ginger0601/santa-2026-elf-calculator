@@ -986,3 +986,19 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
   - `verify.py verify --submission D:/space/codex/data/round-wb2020b/candidate.csv --puzzles data/puzzles.csv` → `valid=true, rows=1000, total_instructions=124187, n_failures=0, missing/extra/dup 均为空`。
 - 备份：`submissions/local-verified-124187/candidate.csv`（sha256 同 `ca56a7c7...`，merge/verify/备份三份一致）；按口径未提交 Kaggle（无 ref）。回滚点：`submissions/local-verified-124188/candidate.csv`（本地 124,188）、`submissions/local-verified-124191/candidate.csv`（本地 124,191）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`（ref 60116938 / 60116925 COMPLETE）。
 - 当前状态：本地验证最佳 **124,187**（未提交），Kaggle 已确认 124,199，下一目标保持 **124,094**（宝砸 00:44 修订）。后续继续：10 分钟级前沿扫描 + MCM-CP / e-graph / GA / MCTS 最小试点与 v4 三条线（神经引导合成 / LLL 整数关系 / 库学习）。
+
+
+## 二十六、R28 本地验证 124,186（2026-12-20 05:19–05:45，未提交 Kaggle；响应 Bibi 紧急派活 7872304255 / v4 7872328197）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」；按 23:25 要求每轮结果（含零收益实验）写入 work 文档并 push，issue #1 简短回报供 Muse 监督。
+- 起点：本地验证最佳 124,187（`submissions/local-verified-124187/candidate.csv`，sha `ca56a7c7...`）；Kaggle 已确认 124,199（ref 60116925/60116938 COMPLETE）。下一目标 124,094。
+- 同步与派活：`git fetch` 后 origin/main 仍 `8d769d4`（无新提交），工作区仅未跟踪 `cross_chain.py` 未动；issue #1 仍 open（standing:true），41 条评论最新 `7874272733` 为本自动化 R27 回报，无新外部派活 → 持续任务继续推进。
+- 公开前沿高频扫描（本轮收益）：`data/pull_wb2120/`（19:20–21:19 UTC 新 16 个 kernel 输出：farshidamira opprime、boruikang live-intel-lb-124-194、fhjzwh/cosmorin world-1-public-exact-124-194、katsudonchan 124-186 verified public lab、avazaku register-pressure-search、proamari drawn、omralinovtllama dead-ends-lb-124-194、dennis6886 public-merge、jinusun register-wall-atlas-124-194、prvsiyan santa-is-not-happy、ozertuu open-frontier-lb-124-194、sefacicek46 beam-dict/hyperwalk-pollard-rho-lb-124-194、goodpjw2008 gap-guided-gpu-rebuild-lb-124-194、ghazaros verified-merge + 6 个更新数据集：ishankarnick frontier-programs 21:19、boruikang intel 21:02、goodpjw2008 dag-lns 20:29、ozertuu sota-portfolio 20:29、sefacicek46 hyperwalk-programs 20:28、ghazaros kg-state 20:22），22 个下载目标全部 OK；27 份合法 id,program CSV 逐题回放 124,187 → 唯一收益 **`scored_0694` 139→138**（goodpjw2008 dag-lns `our_programs.csv` 及另 17 份完整整份候选同程序；patch `data/scan-wb2120/patch.csv` sha256 `db90b0e0593eb5857739daa0a8d3c119ab92d2df385109d458aed23de89e205c`）。katsudonchan kernel 标题已标 124,186，与本机逐题回放合并结果一致；公开整份 merge 档位 124,194。
+- 双校验通过：
+  - `python frontier.py submissions/local-verified-124187/candidate.csv --patch data/scan-wb2120/patch.csv --out data/merge-wb2120` → patch 1W/0L `incremental_saved=1`，`merged=124186 saved=1 changed=1`，sha256 `857269c152ffdcf54c698ccefae8c0ed5f798c1845bac9f3ef046bdfd7ad5a6a`。
+  - `cd D:/WorkBuddy/Claw/santa-2026 && python verify.py verify --submission D:/space/codex/data/merge-wb2120/candidate.csv --puzzles data/puzzles.csv` → `valid=true, rows=1000, total_instructions=124186, n_failures=0, missing/extra/dup 均为空, min_instr=2, max_instr=265`。
+- 备份：`submissions/local-verified-124186/candidate.csv`（sha256 同 `857269c1...`，merge/verify/备份三份一致）；按口径未提交 Kaggle（无 ref）。回滚点：`submissions/local-verified-124187/candidate.csv`（本地 124,187）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`（ref 60116938 / 60116925 COMPLETE）。
+- 提示表交叉更新：`data/watch/hints_all.csv` 四列提示对 124,186 得 105 道 hint<cur 题、差值合计 168（top：scored_0993 193→187、scored_0117 181→176、scored_0508 178→173、scored_0257 171→166、scored_0580 204→200…）；取差值最大 28 题（`data/ids_wb2120.txt` / `ids_wb2120_28.txt`）。
+- 附加本地 gc 慢冷（0 收益）：`data/camp-gc-hint-wb2120`（28 题 × gc.exe 240s × 28 线程 × 1 rep，seed 520001，base 124,186，mode mix）：21 R + 7 V、0 非法、0 胜、gain 0（274.7s，`summary.json`）。
+- 21:38 UTC 左右复查 Kaggle 最新 kernel/dataset 列表，无 21:19 UTC 之后的新输出（最近仍为 ishankarnick frontier-programs 21:19 / farshidamira 21:16）。
+- 当前状态：本地验证最佳 **124,186**（未提交），Kaggle 已确认 124,199，下一目标保持 **124,094**（宝砸 00:44 修订）。后续继续：10 分钟级前沿扫描 + MCM-CP / e-graph / GA / MCTS 最小试点与 v4 三条线（神经引导合成 / LLL 整数关系 / 库学习）。

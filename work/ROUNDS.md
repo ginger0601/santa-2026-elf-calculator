@@ -488,3 +488,13 @@
 - 双校验（最终）：`frontier.py submissions/local-verified-124188/candidate.csv --patch data/camp-gc-hint-wb2020/patch.csv --out data/round-wb2020b` → 1W/0L merged=124187 saved=1 changed=1 sha256 `ca56a7c73a69eb5554753b09126440144c1edfe0e476e0ac8bb2ac362494ae17`；二次 frontier 同哈希；`verify.py` valid=true rows=1000 total=124187 n_failures=0。
 - 备份：`submissions/local-verified-124187/candidate.csv`（同 sha）；未提交 Kaggle（无 ref）。回滚：`submissions/local-verified-124188/candidate.csv`、`submissions/local-verified-124191/candidate.csv`。
 - 当前：本地验证最佳 **124,187**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
+
+
+## R28（2026-12-20 05:19–05:45，本地验证 124,186，未提交）
+
+- 起点/目标：本地验证 124,187（sha `ca56a7c7...`，未提交）；目标 124,094；origin/main `8d769d4` 无新提交，仅未跟踪 `cross_chain.py` 未动；issue #1 open standing、41 条评论无新外部派活。
+- 公开前沿（收益）：`data/pull_wb2120/`（19:20–21:19 UTC 新 16 kernel + 6 dataset，22 个目标全部 OK；公开整份 merge 档位 124,194）27 份合法 CSV 对 124,187 逐题回放 → 唯一收益 `scored_0694` 139→138（goodpjw2008 dag-lns `our_programs.csv` 及另 17 份整份候选同程序）；patch sha `db90b0e0...`。
+- 双校验：`frontier.py submissions/local-verified-124187/candidate.csv --patch data/scan-wb2120/patch.csv --out data/merge-wb2120` → 1W/0L merged=124186 saved=1 changed=1 sha256 `857269c152ffdcf54c698ccefae8c0ed5f798c1845bac9f3ef046bdfd7ad5a6a`；`verify.py` valid=true rows=1000 total=124186 n_failures=0。备份 `submissions/local-verified-124186/candidate.csv`；未提交 Kaggle（无 ref）。回滚：`submissions/local-verified-124187/candidate.csv`。
+- 提示表更新：105 道 hint<cur 题、差值合计 168；定向 gc `data/camp-gc-hint-wb2120`（top28 题 ×240s ×28 线程 ×1 rep，seed 520001，base 124,186，mode mix）：21 R + 7 V、0 非法、0 胜（274.7s）。
+- 21:38 UTC 复查列表无更新输出。
+- 当前：本地验证最佳 **124,186**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
