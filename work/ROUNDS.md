@@ -539,3 +539,14 @@
 - 本地 gc 慢冷 `data/camp-gc-hint-wb1030`（提示差值 top28 题 ×300s ×28 线程 ×1 rep，seed 1030001，base 124,179，mode mix）：28 jobs/22 R + 6 V、0 非法、0 胜（335.8s）；提示表对 124,179 仍 105 道 hint<cur、差值和 159。
 - 未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124182/candidate.csv`。
 - 当前：本地验证最佳 **124,179**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
+
+
+## R33（2026-12-20 11:19–11:45，本地验证 124,177，未提交）
+
+- 起点/目标：本地验证 124,179（sha `1160961f...`，未提交）；目标 124,094；origin/main 快进 `b3c2679`→`627b25d`（PLAN-BIBI v5+daily、逐题算法组合 portfolio），未跟踪 `cross_chain.py` 未动；issue #1 open standing、49 评论，新派活 7879449746 / 7879494981 / 7879542755。
+- 公开前沿 `data/pull_wb1120/`（02:29–03:21 UTC 新 25 kernel + 6 dataset，31/31 OK；公开整份档位 124,185/124,186）：33 份合法 CSV 对 124,179 → 2 胜省 2：`scored_0287` 173→172、`scored_0341` 112→111（goodpjw2008 dag-lns our_programs.csv 等）；patch sha `6b82f976...`；frontier 2W/0L merged=124177 sha `f6acbe44...`；二次 frontier 同哈希；verify.py valid=true 1000 行 total=124177 0 失败。备份 `submissions/local-verified-124177/`。
+- 寄存器墙图谱：1000 题峰值活跃值最大 48；231 题顶满 48（register-bound），324 题 ≥44（`data/regwall_wb1125.json`）。
+- 光滑/Pollard-Rho 审计：26,898 目标中 100/1000/10000-光滑 3.07%/11.30%/22.94%；素余项 16,847、合数余项 3,881（Pollard 预算 3000：找到因子 3,868、失败 13）；111 题 1000-光滑占比 ≥50%（`data/smooth_pollard_wb1128.json`）。
+- GRASP 试点：30 道最长寄存器墙题 ×1.2s，991 次重启，0 题在 300 步内覆盖目标，0 胜（`data/grasp_pilot_wb1130.json`）。
+- 路由表初版 `work/PER_PUZZLE_ROUTING.md`：gc/triwalk 658、寄存器墙窗口/打包 231、光滑/Pollard 111。
+- 未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124179/candidate.csv`。当前本地验证最佳 **124,177**，Kaggle 已确认 124,199，下一目标 124,094。
