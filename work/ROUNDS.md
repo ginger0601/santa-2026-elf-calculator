@@ -713,3 +713,13 @@
 - CP-SAT 长预算（`joint_search.py`，18 道 top hint-gap 题 × 6 窗 × 45s、extra 200、factors 12、seed 4901，池 23,838，18 并行 176.7s）：108 窗 → INFEASIBLE 91 / UNKNOWN 17，**0 改善**（old_cost 4–38，中位 16，和 1,882）。
 - 双向两步逆向桥 `data/wb_r49/bidir2.py`（同 18 题，仅 8 题共 10 个独占成本 ≥7 窗）：F1 与两层逆向 `t=g op y`、`g=h op z` 求交，**0 桥 0 胜**（1.7s）。
 - 状态：备份 `submissions/local-verified-124165/candidate.csv`（sha `395a0b55...`）；回滚点 `submissions/local-verified-124166/candidate.csv`；按口径未提交 Kaggle（无 ref），Kaggle 已确认最佳仍 124,199。当前本地验证最佳 **124,165**，下一目标 124,094。
+
+
+## R50（2026-12-21 03:19–03:35，本地验证 124,165→124,164，未提交；公开前沿 −1（scored_0291 149→148）+ 三表刷新 + joint2 扩池 27,290 条 24 题 96 窗 0 改善）
+
+- 起点/目标：本地验证 124,165（`submissions/local-verified-124165/candidate.csv`，sha `395a0b55...`），目标 124,094；origin/main `220b41c`（R49，与本地 `4752752` 树相同），`git reset --keep origin/main` 对齐；issue #1 open standing，无新评论。
+- 公开前沿 `data/pull_wb0320/`（18:20–19:16 UTC，33 新 kernel + 14 dataset；33 份合法 id,program CSV）：唯一收益 **`scored_0291` 149→148（−1）**（alexchilton rudolph_programs.csv、goodpjw2008 our_programs.csv 等 23 份同程序）；patch `data/scan-wb0320/patch.csv` sha `ba3b2eac...`；附加扫 program-pool `best.csv` / `cuts.csv` prog0/prog1（740×2）与 JSON 池均 0 更短。
+- 双校验：`frontier.py`（124,165 + patch）→ 1W/0L merged=124164 saved=1 changed=1 sha `9e73c367139f568ad9aba188d7e4a8f7bb9b40fc0f532e6276cab6d2131fd9d7`；二次 frontier 同哈希；`verify.py` valid=true 1000 行 total=124164 0 失败；仅 0291 变化（peak 39→44，ops +56/-48/*44//1 → +41/-61/*45//1）。
+- 三表刷新（`data/refresh_tables_wb124164.py` → `data/regwall_wb124164.json`）：**237 题 peak=48 / 330 题 ≥44**（124,165 为 237/329）；路由 237/111/652；ROUTING、TIER1、LEDGER 头部更新。
+- joint2 扩池：`data/wb_r50/pool_new.json` 27,290 条（原 23,838 + 新公开 3,452 去重，sha `0e419909...`）；`run_joint.py` 24 题（18 gap + 6 长 + 0291/0150）×4 窗×16s×extra120×factors6×seed5011，24 并行 67.5s → 96 窗 INFEASIBLE 79 / UNKNOWN 17，**0 改善**（old_cost 中位 18 / 和 1,813）。
+- 状态：备份 `submissions/local-verified-124164/candidate.csv`（sha `9e73c367...`）；回滚点 `submissions/local-verified-124165/candidate.csv`；按口径未提交 Kaggle（无 ref），Kaggle 已确认最佳仍 124,199。当前本地验证最佳 **124,164**，下一目标 124,094。
