@@ -684,3 +684,12 @@
 - 公开前沿 `data/pull_wb2319/`（14:35–15:21 UTC 更新，4 kernel + 2 dataset；API dataset 连接重置后改用 kaggle CLI 下载成功）：3 份合法 id,program CSV 逐题回放 124,166 **0 胜**；boruikang 快照（top1 119,366、top100 123,645、silver cutoff 124,123、public baseline 124,175）不含程序。
 - 本地：gc `data/camp-gc-lzw-wb2319`（liuzewen-only 78 题前 28 题 ×300s ×28 线程 seed 231901 mix，base 124,166）→ 12R+16V、2 TIE/10 LONGER、0 非法、0 胜（338.5s）；`rewrite.py` 全 1000 题 0 saved（39s，171 同时测试 0 feasible）；`peephole2_wb2319` 1000 题 0 胜（4.6s）；`splice.py` pool 23,721 程序 → 22,960 donors/9,454,684 groups 0 improved；`joint_search` top15 union-gap 题 ×12 窗口×8s×extra160×factors8 seed2325 0 improved（84.6s，15/15 rc=0）。
 - 结论/状态：本地验证最佳保持 **124,166**（base 未变，无新候选）；按口径未提交 Kaggle（无 ref），Kaggle 已确认仍 124,199；零收益轮已写 REPORT/ROUNDS 并 push，issue #1 留一条简报，auto_state 更新。下轮：跨链 joint2 等长变体池落盘 + 7 步窗口释放；前沿高频扫描继续。
+
+
+## R47（2026-12-21 00:19–00:47，本地验证保持 124,166，未提交；公开前沿 8 CSV/23,721 程序 0 胜 + 7 步窗口 100 题 Triwalk 300 jobs 得 117 份等长变体 0 胜 0 个 8 步窗口 + 窗口密集 28 题 gc 0 胜）
+
+- 起点/目标：本地验证 124,166（`submissions/local-verified-124166/candidate.csv`，sha `047bdf73...`），目标 124,094；origin/main 仍 `262b8ab`；issue #1 open standing，无新评论。
+- 公开前沿 `data/pull_wb0019/`（15:38–16:19 UTC 更新，alexchilton rudolph / boruikang live-intel / ghazaros verified-merge 与 program-pool·kg-state / ishankarnick frontier-programs / sharad9369 v213 forks；8 份合法 id,program CSV 逐题回放 124,166 **0 胜**；pool.json 23,721 条程序 **0 更短 0 非法**）。
+- Triwalk 等长变体采集 `data/tri_var_wb0025/`（100 道 7 步窗口题 ×3 seeds×30s，24 并行，300 jobs，391.4s）：85 题得 117 份合法等长变体（值集去重，落盘 `variants.json` sha `0d465102...`），0 严格更短；变体独占窗口重扫 cost≥8 共 **0 个**。
+- gc 慢冷 `data/camp-gc-win-wb0040`（窗口数前 28 题 ×300s ×28 线程 ×1rep seed 400001 mix）：19R+9V、6 TIE / 13 LONGER、0 非法、**0 胜**（334.1s）。
+- 状态：本地验证最佳保持 **124,166**（verify valid=true 1000 行 0 失败，base 未变）；按口径未提交 Kaggle（无 ref），Kaggle 已确认仍 124,199；零收益轮已写 REPORT/ROUNDS 并 push，issue #1 简报，auto_state 更新。下轮：117 份等长变体并池扩题 + 前沿扫描。
