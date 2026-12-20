@@ -1142,3 +1142,22 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
   - 结论：该公开工具箱以其公开 124,184 档位为目标，对本地 124,176 基线无严格变短收益（其余 15 个已编译二进制未跑全量，留待下轮按需挑选）。
 - 备份/回滚：新候选备份 `submissions/local-verified-124176/candidate.csv`（sha `5a7918e3...`）；按口径未提交 Kaggle（无 ref）。回滚点 `submissions/local-verified-124177/candidate.csv`（R33 本地 124,177）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`（ref 60116925/60116938 COMPLETE 124,199）。
 - 当前状态：本地验证最佳 **124,176**（未提交），Kaggle 已确认 124,199，下一目标 124,094。下轮：二档覆盖剩余 triwalk 超时 49 题 + 继续 10 分钟级前沿扫描 + 选跑其余 Atakan 优化器 / 新算法线。
+
+
+## 三十五、R37 本地验证保持 124,176（2026-12-20 14:20–15:00；Bibi 池外构造 GCF/LLL 真实 1000 题实测 + 路由/首档表刷新；未提交 Kaggle）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」；23:25「每轮结果（含零收益）写入 work 文档并 push 供 Muse 监督」。
+- 同步与派活：`git fetch origin` 后 origin/main 从 `c041aa2` 快进到 `7cfbc99`（Bibi 新构造：`solvers/bibi/gcf_pair_constructor.py`、`solvers/bibi/lll_relation_constructor.py`），工作区仅未跟踪 cross_chain.py（未动）。issue #1 仍 open（standing:true），新派活三条：`7881370863`（GCF 池外构造真实 1000 题实测）、`7881382654`（刷新路由表/首档表并确认 233/327 对 124,176 是否仍成立）、`7881569745`（LLL 整数关系构造器：先测 1000 题小系数关系普遍程度与系数分布，再只在命中题构造）。
+- 公开前沿 `data/pull_wb0638/`（06:00–06:38 UTC 更新，23 kernel + 5 dataset 全部下载/解包 OK）：25 份合法 id,program CSV 对 124,176 逐题回放 **0 胜**；`ghazarosbarseghyan91/santa-2026-program-pool` `pool.json` 23,721 条程序逐题检查 0 条短于当前最佳、0 非法。公开前沿本时段未超过 124,184 档位。
+- Bibi 任务① GCF 配对构造真实 1000 题（`data/bibi_test_wb0638.py gcf`，`data/bibi-wb0638/gcf_records.json`；驱动 `data/regbuild.py` 编译为合法 48 寄存器指令并逐题 `frontier.replay`）：
+  - 每题目标排序后相邻配对贪心覆盖（奇数末尾单独二进制构造），每对按半连分数 Q 链发射真实指令（乘/加/除，含 1=start0/start0），全部 1000 题编译成功、**1000/1000 回放合法**（0 超 4096、0 编译失败、0 非法）。
+  - 结果：GCF 总长 **473,920** vs 当前最佳 124,176（平均 473.9 vs 124.2；最短比值 1.0，最长 7.826×）；**0 胜**（严格变短）、7 等长（均为 2–6 步极小目标题）、993 更长；总降幅 0、最大单题降幅 0。
+- Bibi 任务② 路由表/首档表刷新（`data/refresh_tables_wb0638.py` → `data/regwall_wb0638.json`、`work/PER_PUZZLE_ROUTING.md`、`work/TIER1_RECORDS.md`）：
+  - 以 `submissions/local-verified-124176/candidate.csv` 重算全 1000 题 `frontier.peak_live`。**`scored_0829` 158→157 后 peak_live 由 41 跳到 48**，进入寄存器墙；其余 999 题 len/peak 不变。
+  - 故对 124,176 **233/327 不再成立**：更新为 **234 题 peak=48（register-bound）、328 题 ≥44**，max=48；相对 124,177 差异仅 scored_0829 一题（mismatch 1 条即该题，重算口径自洽）。路由统计：窗口合成/精确打包（寄存器墙）234、光滑数/Pollard-Rho 111、gc/triwalk+窗口改写 655；首档表当前长度/peak_live 列同步刷新（算法状态列保留首档原始记录，父版 124,177）。
+- Bibi 任务③ LLL 整数关系构造器（`data/bibi_test_wb0638.py lll-detect / lll-build`，`data/bibi-wb0638/lll_detect.json`、`lll_build.json`）：
+  - 探测器（真实 1000 题，按构造器同款 `[t]+built[-5:]` / `[t]+sorted(built)[:5]` 子集做 LLL，保留 |c|max≤64 且 c0≠0）：命中 **988/1000 题（98.8%）**，合格关系 **168,852 条**；系数 max|c| 分布（[2^k,2^(k+1)) 桶）：1→637、2→1,250、4→21,009、8→112,352、16→26,847、32→6,682、64→75；每题最小 max|c| 分布：1:240 题、2:137、3:226、4:251、5:95、6:20、7:7、8:5、9:1、10:3、11:2、12:1（小系数关系极普遍，但多为随机目标间大量短整数关系，构造成本远高于现最佳）。
+  - 构造（仅 988 道命中题，真实 48 寄存器编译+逐题 `frontier.replay`）：945 题成功编译并回放合法；43 题在简单线性分配器下寄存器需求 >48 未通过编译（0 题超 4096；平均步数 ~891 远大于 125.6，即便重分配也不可能变短）；902 题实际使用了关系，共采用 17,959 条关系。
+  - 结果：**0 胜**（严格变短）、2 等长（scored_0061 4=4、scored_0676 6=6，均未用关系）、其余更长；总降幅 0、最大单题降幅 0；平均 891.2 vs 当前 125.6。
+- 当前最佳复核：`python frontier.py submissions/local-verified-124176/candidate.csv` → cv=124176 sha256 `5a7918e3...`；`verify.py` → valid=true rows=1000 total_instructions=124176 failures=[] n_failures=0。无新候选、未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124176/candidate.csv`（未提交），Kaggle 已确认 124,199。下一目标 124,094。
+- 结论：Bibi 两条池外构造真实 1000 题均 0 胜，原因均是单题从 1 独立构造成本（~474/~891 步）远高于经多轮融合的现最佳（~124 步）；LLL 小系数关系虽普遍（988 题），但关系项构造+limit 约束下未带来任何严格变短。表刷新确认寄存器墙题数因 scored_0829 的 157 步程序峰值上升变为 234/328。

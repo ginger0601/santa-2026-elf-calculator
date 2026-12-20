@@ -1,9 +1,9 @@
-# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 124,177）
+# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 124,176）
 
-> 来源：`data/regwall_wb1125.json`（SSA 活跃值峰值寄存器压力全 1000 题，已按 Codex 二审修正：写目的节点前计入峰值，`frontier.peak_live` 全量交叉核对不一致数 0）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）+ `submissions/local-verified-124177/candidate.csv`。
+> 来源：`data/regwall_wb0638.json`（以 124,176 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-124176/candidate.csv`，SHA-256 `5a7918e3bd629b566c21d532b715bb0cee95da138db87c5feabd9ec6548e9117`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
 > 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；全部只本地跑、未提交 Kaggle。
 
-修正后统计：max peak_live=48；**233 题顶满 48（register-bound）**、**327 题 ≥44**；mismatch_vs_frontier=0（此前 231/324 系逆向扫描漏算写后即死结果，已修正）。
+刷新统计（基于 124,176）：max peak_live=48；**234 题顶满 48（register-bound）**、**328 题 ≥44**；mismatch_vs_frontier=0；相对 124,177 仅 `scored_0829` 变短（158→157，peak_live 41→48）。
 
 | id | len | peak_live | register_wall | smooth1000/goals | route |
 |---|---:|---:|---|---:|---|
@@ -835,7 +835,7 @@
 | scored_0826 | 185 | 48 | Y | 0/28 | 窗口合成/精确打包（寄存器墙） |
 | scored_0827 | 166 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
 | scored_0828 | 31 | 12 |  | 3/9 | gc/triwalk 长预算 + 窗口改写 |
-| scored_0829 | 158 | 41 |  | 0/30 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0829 | 157 | 48 | Y | 0/30 | 窗口合成/精确打包（寄存器墙） |
 | scored_0830 | 91 | 29 |  | 6/28 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0831 | 83 | 25 |  | 9/30 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0832 | 167 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
@@ -1008,4 +1008,4 @@
 | scored_0999 | 95 | 35 |  | 4/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_1000 | 218 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
 
-路由统计：共 1000 题；窗口合成/精确打包（寄存器墙，peak=48） 233 题；光滑数/Pollard-Rho（乘法侧，1000-光滑占比≥50%） 111 题；其余 656 题为 gc/triwalk 长预算 + 窗口改写。
+路由统计：共 1000 题；窗口合成/精确打包（寄存器墙，peak=48） 234 题；光滑数/Pollard-Rho（乘法侧，1000-光滑占比≥50%） 111 题；其余 655 题为 gc/triwalk 长预算 + 窗口改写。

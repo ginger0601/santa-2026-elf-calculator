@@ -586,3 +586,13 @@
 - 公开前沿 `data/pull_wb1318/`（05:00–05:20 UTC 新 6 kernel + 5 dataset 全部 OK，16 份合法 CSV）→ 唯一收益 **`scored_0829` 158→157**（goodpjw2008 dag-lns `our_programs.csv` 等 9 份同程序），patch sha `5732a345...`；frontier 1W/0L merged=124176 sha `5a7918e3...`；二次 frontier 同哈希 + verify.py valid=true 1000 行 total=124176 0 失败。追加 `data/pull_wb1332/`（3 个新 kernel，2 份 CSV）仅重复同一程序，0 新胜。
 - Atakan 优化器试点（Apache-2.0，goodpjw2008 数据集 `atakan_optimizers/`，RedPanda MinGW g++ 11.4 编译 17 个到 `data/atakan_bin/`，驱动 `data/atakan_run_wb1318.py`）：elf_multiplier_frontier（`8 4200 9 10 9 {salt} 1500`，16×4，82.7s）1000 等长 0 胜；elf_interface_closure（`90 26 7 {salt} 4150`，16×2，97.5s）1000 等长 0 胜；均 0 非法。
 - 备份 `submissions/local-verified-124176/candidate.csv`（sha `5a7918e3...`）；未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124177/candidate.csv`。当前本地验证最佳 **124,176**，Kaggle 已确认 124,199，下一目标 124,094。
+
+
+## R37（2026-12-20 14:20–15:00，零收益轮；本地验证保持 124,176，未提交；Bibi GCF/LLL 真实 1000 题实测 + 路由/首档表刷新）
+
+- 起点/目标：本地验证 124,176（sha `5a7918e3...`，未提交）；目标 124,094；origin/main 快进到 `7cfbc99`（Bibi 新增 GCF/LLL 构造器）；issue #1 open standing，新派活 `7881370863`/`7881382654`/`7881569745`。
+- 公开前沿 `data/pull_wb0638/`（06:00–06:38 UTC，23 kernel + 5 dataset 全 OK）：25 份合法 CSV + `pool.json` 23,721 程序对 124,176 均 0 胜。
+- GCF 配对构造真实 1000 题：全 1000 题编译并 replay 合法，总长 473,920 vs 124,176（均 473.9 vs 124.2），0 胜 / 7 等长 / 993 更长（`data/bibi-wb0638/gcf_records.json`）。
+- LLL 关系检测：988/1000 题命中（98.8%）、168,852 条 |c|max≤64 关系；构造 988 题中 945 题编译+回放合法（43 题寄存器压力 >48 未编译，0 超 4096），902 题用 17,959 条关系，0 胜 / 2 等长（0061、0676）/ 其余更长，平均 891.2 vs 125.6（`data/bibi-wb0638/lll_detect.json`、`lll_build.json`）。
+- 表刷新（基于 124,176 重算 peak_live）：`scored_0829` 157 步 peak_live 41→48 → **234 题 peak=48 / 328 题 ≥44**（原 233/327 不再成立）；`work/PER_PUZZLE_ROUTING.md`、`work/TIER1_RECORDS.md`、`data/regwall_wb0638.json` 已更新。
+- 当前最佳复核 frontier cv=124176 sha `5a7918e3...` + verify.py valid=true 1000 行 0 失败；无新候选、未提交 Kaggle（无 ref）。
