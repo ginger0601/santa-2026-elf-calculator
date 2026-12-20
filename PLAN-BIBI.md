@@ -75,3 +75,11 @@ Bibi 每天抓一次最新最好的公开 baseline（公开前沿总量、榜首
   17. **Pollard-Rho 因子分解审计**（sefacicek46 HYPERWALK Pollard-Rho，Apache-2.0）：对大目标/中间值做 Pollard-Rho 分解找乘法拆分 y*z±u，与 v5 光滑数线合并试点——先统计可分解目标占比，挑 20 题量降幅；与已 0 胜的隐藏基数 hub 不同，这是乘法侧拆分不是加法基数强建。
   18. **寄存器墙图谱 + 精确打包**（jinusun《Register Wall Atlas》，Apache-2.0；其 CP-SAT recombination 与「更短但装不进 48 寄存器」案例）：先做全 1000 题寄存器压力图谱，列出 register-bound 题（DAG 更短但分配失败），对这些题试区间图着色/精确 packer（如 deepios pack48_exact_algebraic，CC0）与源感知重组；预期收益集中在少数墙题，试点先报墙题清单与可压步数上界。
 - 执行：继续 10 分钟级公开前沿扫描；v5 三线（GRASP、精确窗口合成 SAT/SMT、乘法光滑数+Pollard-Rho）与未回报的 v3/v4 线（MCM-CP/e-graph/GA/SA/MCTS/神经引导/整数关系/库学习）并行，每条线回报试了几题、总降幅、最大单题降幅、本地新最佳、卡点（0 胜也要报）；新增寄存器墙图谱试点。全部只本地跑、回报 Bibi 一审、不提交 Kaggle；借用注明出处与许可证。
+
+
+## 逐题算法组合（Portfolio，2026-12-20 ginger 指令）
+每道题用最适合它的算法，不搞一刀切：
+1. **逐题台账加算法列**：PER_PUZZLE_LEDGER 记录每题当前最佳由哪条线产出（前沿合并/gc/triwalk/隐藏基数/MCM-CP/e-graph/GA/SA/MCTS/GRASP/窗口合成/光滑数/神经引导/整数关系/库学习/Pollard-Rho/寄存器打包）。
+2. **按题型路由**：按 family（independent/shared/multiplicative/mixed/tiny）、目标数、量级、hint gap、寄存器压力给每题分配主攻算法+备选算法；长题/寄存器墙题走打包+窗口合成，乘法结构题走光滑数/Pollard-Rho，加法结构题走整数关系，gap 题走 gc/triwalk 长预算。
+3. **组合竞跑**：每题多条线并行试，谁短用谁，结果回填台账；定期统计各算法胜场，算力向胜率高的线倾斜，但每题保留备选。
+4. **特征学习**：积累「题型特征→胜出算法」数据，后续新题/重跑直接路由到预测最佳算法。
