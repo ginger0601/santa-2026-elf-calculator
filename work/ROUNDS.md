@@ -693,3 +693,13 @@
 - Triwalk 等长变体采集 `data/tri_var_wb0025/`（100 道 7 步窗口题 ×3 seeds×30s，24 并行，300 jobs，391.4s）：85 题得 117 份合法等长变体（值集去重，落盘 `variants.json` sha `0d465102...`），0 严格更短；变体独占窗口重扫 cost≥8 共 **0 个**。
 - gc 慢冷 `data/camp-gc-win-wb0040`（窗口数前 28 题 ×300s ×28 线程 ×1rep seed 400001 mix）：19R+9V、6 TIE / 13 LONGER、0 非法、**0 胜**（334.1s）。
 - 状态：本地验证最佳保持 **124,166**（verify valid=true 1000 行 0 失败，base 未变）；按口径未提交 Kaggle（无 ref），Kaggle 已确认仍 124,199；零收益轮已写 REPORT/ROUNDS 并 push，issue #1 简报，auto_state 更新。下轮：117 份等长变体并池扩题 + 前沿扫描。
+
+
+## R48（2026-12-21 01:19–01:48，本地验证保持 124,166，未提交；差链审计 + 聚集题尾段试点 0 胜 + joint2 长/gap 146 题两档 0 胜 + 双向单值 54 窗 0 桥）
+
+- 起点/目标：本地验证 124,166（`submissions/local-verified-124166/candidate.csv`，sha `047bdf73...`），目标 124,094；origin/main `409760c`（仅新增 `solvers/bibi/difference_chain.py`）；`git fetch` github.com:443 超时，改用 GitHub API 读取；issue #1 open standing，新派活 `7890768304`（旧线停、三条新方法）与 `7890794160`（差链构造）。
+- 差链审计 `data/wb_r48/gap_audit.{json,csv}`（999 题）：median_rel≤0.01 仅 3 题、≤0.05 183、≤0.1 256；dc 值集估算总 1,167,915 vs 二进制并集 1,243,613（估省 75,698），889/999 题估优，但量级远高于当前总和。
+- 尾段试点（256 聚集题）：阶段 1 单替换试 1,114 次（224 题有候选）**0 胜**；阶段 2 允许一步生成间隔试 204,866 次 **0 胜**。
+- joint2 长+gap 146 题（池 23,838＝原 23,721 + Triwalk 117 变体）：档 A 1,168 窗（8×6s/extra160/f8/seed4801）**0 改善** 216.1s；档 B 50 题 200 窗（4×20s/extra240/f16/seed4811）**0 改善** 156.5s。
+- 双向单值试点（47 题、54 个 cost≥7 窗）：正向 F1 与逆向 `t=h op y` 求交 0 桥 **0 胜** 3.1s。
+- 状态：verify valid=true 1000 行 total=124166 0 失败；base 未变无新候选；未提交 Kaggle（无 ref），Kaggle 已确认仍 124,199；零收益已写 REPORT/ROUNDS 并 push，issue #1 简报，auto_state 更新。

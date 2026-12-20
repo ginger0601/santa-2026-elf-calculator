@@ -1301,3 +1301,17 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - Triwalk 等长变体采集 `data/tri_var_wb0025/`（`tri_var_wb0025.py`，`data/engines/tw.exe`，`windows.csv` 中 100 道含 7 步独占窗口题 × 3 seeds × 30s，24 并行，300 jobs，seed 250001–250003，base 124,166）：85 题产出 **117 份合法等长变体**（值集去重，每题最多留 3 份），**0 题严格更短**；逐份变体重扫 `tail_join.windows` 独占窗口，**cost≥8 窗口 0 个**（仅原 0373 为 8 步，已在基线）。变体落盘 `variants.json`（sha256 `0d4651023cea3c6c...`，365,687 字节）+ `variants_raw.jsonl` + `summary.json`（sha `32f5a344cc652ccb...`），391.4s。
 - gc 慢冷 `data/camp-gc-win-wb0040`（`run_gc_wb0040.py`，取 `windows.csv` 窗口数前 28 题，300s × 28 线程 × 1rep，seed 400001，base 124,166，mode mix）：28 jobs → **19 R + 9 V、6 TIE / 13 LONGER、0 非法、0 胜**（334.1s）。
 - 状态：base 未变，`verify.py verify` → valid=true、rows=1000、total_instructions=124166、n_failures=0、sha `047bdf73...`；无新候选、无需 frontier 合并；按口径未提交 Kaggle（无 ref），Kaggle 已确认仍 124,199。未改三表；文档 commit 后 push；issue #1 留简报；auto_state 更新。下轮：将 117 份等长变体并入 joint / cross-chain / tail_join 池扩题；前沿高频扫描继续。
+
+
+## 四十六、R48 本地验证保持 124,166（2026-12-21 01:19–01:48，未提交 Kaggle；差链目标间隔审计 + 聚集题尾段试点 0 胜 + joint2 长题/gap 题两档扫描 0 胜 + 双向单值小试点 0 桥）
+
+- 口径：宝砸「只本地跑、不提交 Kaggle」；零收益轮也写入 work 文档并 push 供 Muse 监督。起点本地验证 124,166（`submissions/local-verified-124166/candidate.csv`，sha `047bdf73...`），目标 124,094。`git fetch origin` 因 github.com:443 连接超时失败（R47 同因），改用 GitHub API 读取：origin/main 为 `409760c`（Bibi 新增 `solvers/bibi/difference_chain.py`，blob sha `9657b591...`，仅此一文件）；按 API 内容落盘并本地复刻该文件，无其他改动。issue #1 open standing，新增两条 Bibi 派活评论：`7890768304`（旧线全停；只做 joint2 跨链扩题/精确窗口 ILP-CP-SAT/双向 BFS 单值精确，每条先小试点量净值，0 胜换下一条）与 `7890794160`（创新构造 `difference_chain.py`：先审计真实 1000 题目标间隔分布，只对聚集型题试点尾段替换，回报分布/胜场/降幅）。
+- **差链目标间隔审计** `data/wb_r48/gap_audit.{json,csv}`（`audit_gaps.py`；999 题，1,000 题中仅 1 题目标数=1 无间隔）：median_rel = 中位 gap/target，≤0.001 仅 1 题（0863）、≤0.01 3 题、≤0.05 183 题、≤0.1 256 题、≤0.25 653 题。按 `difference_chain.py` 的值集估算（首目标二进制链 + 各间隔二进制链 + n−1 次加），dc_est 合计 1,167,915 vs 纯二进制并集 1,243,613（估省 75,698），889 题估优/7 题持平；但两者量级仍远高于当前 124,166 总和，故仅作构造审计，不直接当候选。
+- **差链尾段替换试点（聚集题 256 道，median_rel≤0.1）**：
+  - 阶段 1 `diff_tail_pilot.py`：若某目标可由「另一目标 ± 现有程序值集/初值中已有的间隔」一步改写，则替换该目标配方、删除不可达节点后重排回放。共试 1,114 次单替换、224 题有至少 1 个候选，**0 胜 0 省**（`diff_tail_audit.csv`）。
+  - 阶段 2 `diff_tail_pilot2.py`：间隔不在现有值集时允许用现有值一步算出间隔（新增 1 节点）再 `目标±间隔`，共试 204,866 次，**0 胜 0 省**（`diff_tail2_audit.csv`）。
+- **joint2 跨链扩题（池并入 R47 的 117 份 Triwalk 等长变体）**：`data/wb_r48/pool_plus_tri.json` 共 23,838 条程序（`pool.json` 23,721 + 117）。长题（当前 len≥220，60 题）∪ gap 题（`wb_gap_all_1438.txt` 117 题）∪ 变体题去重得 146 题：
+  - 档 A `data/joint_wb_r48a/`（`run_joint_a.py`，`joint_search.py`，windows 8 × 6s、extra 160、factors 8、seed 4801，24 并行，216.1s）：146 题 1,168 个窗口 → INFEASIBLE 753、UNKNOWN 411、BOUND 4，**0 改善**。
+  - 档 B `data/joint_wb_r48b/`（`run_joint_b.py`，50 题＝len≥240 的 34 题 + gap 题中另取 len 前 16 题，windows 4 × 20s、extra 240、factors 16、seed 4811，24 并行，156.5s）：200 个窗口 → INFEASIBLE 105、UNKNOWN 95，**0 改善**。
+- **双向单值精确小试点** `data/wb_r48/bidir_pilot.py`：47 题（len≥220 前 30 题 + 聚集前 20 题去重），仅取独占成本 ≥7 的窗口（`tail_join.windows`）共 54 个；正向由保留值集一步生成 `F1`，逆向按 `t = h op y`（y 为保留值）枚举候选桥 h 与 `F1` 求交，再重建配方重排回放。结果 **0 个桥命中、0 胜**（3.1s）。
+- 状态：base 未变，`verify.py verify` → valid=true、rows=1000、total_instructions=124166、n_failures=0、sha `047bdf73...`；无新候选、无需 frontier 合并；按口径未提交 Kaggle（无 ref），Kaggle 已确认仍 124,199。未改三表；文档 commit 后 push；issue #1 简报；auto_state 更新。下轮：按 Bibi 三条新方法继续（joint2 提高单窗预算/换种子并回报每题胜负、精确窗口 CP-SAT 扩大窗口步长、双向 BFS 单值扩大到多点桥），前沿扫描视带宽恢复再启。
