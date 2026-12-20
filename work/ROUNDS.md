@@ -508,3 +508,14 @@
 - 双校验：`frontier.py submissions/local-verified-124186/candidate.csv --patch data/scan-wb0738/patch.csv --out data/merge-wb0738` → 1W/0L merged=124185 saved=1 changed=1 sha256 `55f34f98da218f0e7e49cf5d84d3cb5301456e09af7e703e77017931dfef2338`；二次 merge 同哈希；`verify.py` valid=true rows=1000 total=124185 n_failures=0。备份 `submissions/local-verified-124185/candidate.csv`；未提交 Kaggle（无 ref）。回滚：`submissions/local-verified-124186/candidate.csv`。
 - 附加本地 gc `data/camp-gc-hint-wb0718`（top30 提示差值题 ×300s ×28 线程 ×1 rep，seed 718001，base 124,186，mode mix）：22 R + 8 V、0 非法、0 胜（600.6s）。
 - 当前：本地验证最佳 **124,185**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
+
+
+## R30（2026-12-20 08:23–08:47，零收益轮，本地最佳保持 124,185，未提交）
+
+- 起点/目标：本地验证 124,185（sha `55f34f98...`，未提交）；目标 124,094；origin/main `7929083` 无新提交，仅未跟踪 `cross_chain.py` 未动；issue #1 open standing、43 条评论无新外部派活。
+- 公开前沿 `data/pull_wb0825/`（00:23–00:30 UTC 新 14 kernel + 5 dataset，19 目标全部 OK）逐题回放 124,185 全部 0 胜；program-pool `pool.json` 23,721 条 0 胜 0 非法；`data/pull_wb0835_ishan/`（ishankarnick 00:31 更新）submission.csv 0 胜；00:40 UTC 复查无更新输出。
+- 本地 gc `data/camp-gc-hint-wb0825`（提示差值 top28 题 ×300s ×28 线程 ×1 rep，seed 825001，base 124,185，mode mix）：23 R + 5 V、0 非法、0 胜（335.9s）。
+- 本地 gc `data/camp-gc-hint2-wb0825`（余下 gap=1 提示题按长度 top28 ×300s ×28 线程 ×1 rep，seed 825151，base 124,185，mode mix）：21 R + 7 V、0 非法、0 胜（334.2s）。
+- 新试点 `data/peephole2_wb0825.py`（2→1 相邻指令穷举折叠）全 1000 题 14.7s 0 胜；`data/peephole3_wb0825.py`（3→2 相邻三指令穷举超优化 + 封闭式中间值枚举）全 1000 题 459.2s 0 胜。
+- 零收益：未产生新候选、未提交（无 ref）、未改验证产物；按宝砸 23:25 口径已写 work 文档并 push / 回帖简报供 Muse 监督。
+- 当前：本地验证最佳 **124,185**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。

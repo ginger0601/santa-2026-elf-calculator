@@ -1017,3 +1017,24 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 备份：`submissions/local-verified-124185/candidate.csv`（sha256 同 `55f34f98...`，merge/verify/备份三份一致）；按口径未提交 Kaggle（无 ref）。回滚点：`submissions/local-verified-124186/candidate.csv`（本地 124,186）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`（ref 60116938 / 60116925 COMPLETE）。
 - 附加本地 gc 慢冷（0 收益）：`data/camp-gc-hint-wb0718`（top30 提示差值题 `data/ids_wb2120.txt` × gc.exe 300s × 28 线程 × 1 rep，seed 718001，base 124,186，mode mix）：22 R + 8 V、0 非法、0 胜、gain 0（600.6s，`summary.json`）。
 - 当前状态：本地验证最佳 **124,185**（未提交），Kaggle 已确认 124,199，下一目标保持 **124,094**（宝砸 00:44 修订）。后续继续：10 分钟级前沿扫描 + 本地定向慢冷 + MCM-CP / e-graph / GA / MCTS 与 v4 三条线试点。
+
+
+## 二十八、R30 零收益轮（2026-12-20 08:23–08:47，未提交 Kaggle；持续响应 Bibi 紧急派活 7872304255 / v4 7872328197）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」；按 23:25 要求每轮结果（含零收益实验）写入 work 文档并 push，issue #1 简短回报供 Muse 监督。
+- 起点：本地验证最佳 **124,185**（`submissions/local-verified-124185/candidate.csv`，sha `55f34f98...`，未提交）；Kaggle 已确认 124,199（ref 60116925/60116938 COMPLETE）。下一目标 124,094。
+- 同步与派活：`git fetch` 后 origin/main 仍 `7929083`（无新提交），工作区仅未跟踪 `cross_chain.py` 未动；issue #1 仍 open（standing:true）、43 条评论最新 `7876790649` 为本自动化 R29 回报，无新外部派活（Bibi v4 派活 7872328197 已在 R25 响应）→ 持续任务继续推进。
+- 公开前沿扫描（0 胜）：`data/pull_wb0825/`（00:23–00:30 UTC 新 14 kernel + 5 dataset，共 19 个目标全部 OK）：
+  - kernel：omralinovtllama 20-dead-ends-measured-lb-124-193、avazaku elf-calc-register-pressure-search、jinusun lb-124-193 register-wall-atlas、cosmorin / fhjzwh world-1-public-exact-124-193、katsudonchan 124-185-santa-verified-public-lab、ghazaros error-chunk-merge 与 verified-merge、proamari drawn、boruikang live-intel-frontier-lb-124-193、lucifer19 x-ray、prvsiyan santa-is-not-happy、farshidamira opprime-six-public-programs、leoprovorov engine-race-triwalk-vs-value-set-lns；
+  - dataset：lucifer19/elf-calculator-x-ray-programs、ghazaros/santa-2026-program-pool、boruikang/leaderboard-and-baseline-intel、ishankarnick/frontier-programs、ghazaros/kg-state。
+  - 逐题回放基线 124,185：公开整份候选（含 katsudonchan 标注 124,185、omralinov/boruikang/proamari/lucifer19/prvsiyan 等 124,193 档）全部 0 胜；`program-pool/pool.json` 23,721 条程序 0 胜、0 非法；lucifer19 xray 历次 anchor/patch CSV 全部 0 胜（`data/scan-wb0825b/log` 无收益）。
+  - 追加复查：ishankarnick/santa-2026-frontier-programs 00:31 UTC 更新，重新下载到 `data/pull_wb0835_ishan/`，`submission.csv` n=1000 对 124,185 仍 0 胜；约 00:40 UTC 复查 Kaggle kernel/dataset 列表，00:31 UTC 之后无新公开输出。
+- 本地 gc 慢冷两批（0 胜）：
+  - `data/camp-gc-hint-wb0825`：提示差值 top28 题（`data/ids_wb0825.txt`，含 gap6 的 scored_0993 193→187、gap5 的 0508/0257/0117、gap4 的 0580/0494/0204 等）× gc.exe 300s × 28 线程 × 1 rep，seed 825001，base 124,185，mode mix → 28 jobs、23 R + 5 V、0 非法、0 胜、gain 0（335.9s，`summary.json`）。
+  - `data/camp-gc-hint2-wb0825`：余下 77 道 gap=1 提示题中最长的 28 题（`data/ids_wb0825b.txt` × gc.exe 300s × 28 线程 × 1 rep，seed 825151，base 124,185，mode mix）→ 28 jobs、21 R + 7 V、0 非法、0 胜、gain 0（334.2s）。
+  - 提示表对照：`data/watch/hints_all.csv` 四列提示对 124,185 仍有 105 道 hint<cur、差值合计 168。
+- 新算法试点（STOKE 式穷举窗口超优化，0 收益）：
+  - `data/peephole2_wb0825.py`：相邻两指令 2→1 穷举折叠（前一步结果在窗口后死亡/仅被下一步使用，且后一步结果可从窗口前寄存器态一步导出；贪心迭代 + frontier.replay 校验）→ 全 1000 题 14.7s，**0 胜**（`data/peephole2-wb0825/summary.json`）。
+  - `data/peephole3_wb0825.py`：相邻三指令 3→2 穷举折叠（封闭式枚举新中间值 h，再做一步可达性判定与寄存器分配，贪心 + replay 校验）→ 全 1000 题 459.2s，**0 胜**（`data/peephole3-wb0825/summary.json`）。
+  - 结论：现最佳程序在相邻 2→1 与 3→2 窗口上已是局部不可压缩（与 rewrite.py 单值删除/一换二 0 收益一致）；随机变异（STOKE MCMC）与穷举微窗均无效，需跨窗口共享值池重排/更强构造器。
+- 当前状态：本地验证最佳 **124,185** 保持（无候选变化，未重新提交、验证结果沿用 R29：frontier 1W/0L + verify.py valid=true 1000 行 0 失败）；Kaggle 已确认 124,199；下一目标保持 **124,094**（宝砸 00:44 修订）。回滚点 `submissions/local-verified-124185/candidate.csv`。
