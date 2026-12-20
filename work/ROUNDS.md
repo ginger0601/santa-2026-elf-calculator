@@ -570,3 +570,11 @@
 - 其它修复：`phase_summarize` 列表推导变量名 bug 修复；triwalk 空输出改记 `timeout`（原误记 error）。
 - 未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124177/candidate.csv`。文档 commit 见本轮推送；issue #1 回帖回报首档覆盖/胜场/虚拟最佳与方法试点负结果。
 - 当前：本地验证最佳 **124,177**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
+
+## R35（2026-12-20 12:50–13:05，零收益轮，本地验证保持 124,177，未提交）
+
+- 起点/目标：本地验证 124,177（sha `f6acbe44...`，未提交）；目标 124,094；origin/main 仍 `3802c37`、工作区干净；issue #1 open standing、55 评论、无新外部派活（最新 `7880723183` 为本自动化 R34 回报）。
+- 公开前沿 3 批全 0 胜：`data/pull_wb1250/`（4 kernel OK + 1 permission FAIL；3 dataset OK，7 份 CSV + `pool.json` 23,721 程序 + tuncaymamedov lengths（0 题 hint<cur，12 题其记录反而比本地长 1））；`data/pull_wb1250b/`（cosmorin 2 kernel）；`data/pull_wb1250c/`（ishankarnick frontier-programs 04:58:45 更新 + jakiduy sota-portfolio-merge-lb-124-795）。
+- 三档二档 triwalk（`data/tier2_tri_wb1250.py`，`data/tier2-wb1250/records_triwalk.jsonl`）：首档 3s 超时的 86 题 ×45s、seed 125000+题号、30 线程、wall 136s → 37 等长 / 49 仍超时，0 胜 0 非法。
+- gc 慢冷 `data/next-015-wb1250`：hints_all 对 124,177 有 104 题 hint<cur（和 166），取 top24 差值题 ×300s ×24 线程 seed 125001（previous=engines/7，donor=v221）→ 24 jobs / 20 replayed / 0W-17L / 0 非法，merged=124177 saved=0（319s）。
+- 未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124177/candidate.csv`。当前本地验证最佳 **124,177**，Kaggle 已确认 124,199，下一目标 124,094。

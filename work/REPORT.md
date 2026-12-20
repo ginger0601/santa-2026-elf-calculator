@@ -1110,3 +1110,17 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - Bibi 四条新候选线小目标试点（`data/newlines_pilot_wb1218.py` → `data/newlines_pilot_wb1218.json`，0 严格变短）：Re-Pair 全量 14,666 规则（无宏指令，理论省 62,431 不可兑现）；Knuth/Dijkstra 20 题（16 可算、4 跳过 max_target>2000，树成本为上界）；整数复杂度 DP `{+,*}` 50 题（16 可算，算子受限仅上界）；最优加法链 Schönhage 下界 50 题（中位亏空 183 步，界过松）。
 - 备份/回滚：仍以 `submissions/local-verified-124177/candidate.csv` 为当前（无新候选）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`。按口径未提交 Kaggle（无 ref）。
 - 当前状态：本地验证最佳 **124,177**（未提交），Kaggle 已确认 124,199；下一目标 124,094。下轮：首档完成 → 按三档协议挑每题前 1/3 进第二档加预算，同时继续 10 分钟级公开前沿扫描与 0870/多 hub 联合试点。
+
+## 三十三、R35 三档二档 triwalk 超时题 + 提示差值题 gc 慢冷（2026-12-20 12:50–13:05，零收益轮，本地保持 124,177，未提交 Kaggle）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」；23:25 每轮（含零收益轮）结果写入 work 文档并 push 供 Muse 监督。
+- 开始：本地验证最佳 **124,177**（`submissions/local-verified-124177/candidate.csv`，sha `f6acbe4499bc9277ac6b0f0b2ad1ccb634b5a86c3908bb54093c1b7d7f0739ac`，未提交）；Kaggle 已确认 124,199（ref 60116925/60116938，R20）。目标 124,094。
+- 同步与派活：`git fetch` 后 origin/main 仍 `3802c37`、工作区干净；issue #1 仍 open（standing:true）、55 条评论，最新 `7880723183` 为本自动化 R34 回报，无新外部派活 → 持续任务推进。
+- 公开前沿扫描（3 批，均 0 胜）：
+  - `data/pull_wb1250/`（04:48–04:52 UTC）：kernel 4 OK（cosmorin 124-185-korean-public-verified-lab-x-glm-5-4、navneetprabhat beam-dictionary-explained、boruikang live-intel-frontier-lb-124-185、leoprovorov engine-race-triwalk-vs-value-set-lns）+ 1 FAIL（leoprovorov/cut-regrow-value-set-search，Permission denied）；dataset 3 OK（leoprovorov ice-and-fire-programs、tuncaymamedov lengths、ghazarosbarseghyan91 program-pool）。7 份合法 id,program CSV 对 124,177 逐题回放 0 胜；program-pool `pool.json` 23,721 条程序 0 更短 0 非法；`tuncaymamedov/lengths.csv` 无 hint<cur（0 题），另有 12 题其记录长度比本地当前各长 1（本地已领先）。
+  - `data/pull_wb1250b/`：cosmorin 新 2 kernel（reference 04:55:31、step 04:51:55）→ 0 胜。
+  - `data/pull_wb1250c/`：ishankarnick `santa-2026-frontier-programs` 04:58:45 更新 submission.csv + jakiduy `sota-portfolio-merge-lb-124-795` → 2 份 CSV 0 胜。
+- 三档全扫第二档（triwalk 超时题，`data/tier2_tri_wb1250.py` → `data/tier2-wb1250/records_triwalk.jsonl`）：首档 triwalk 3s 无输出的 **86 题** × 45s（tw.exe，cfg `--cap 1 --T 0.2 --rb 0.6 --deep 0.1`，seed 125000+题号，30 线程，wall 136s）：**37 等长（返回合法等长程序）/ 49 仍超时，0 胜、0 非法**。
+- 提示差值题 gc 慢冷（`data/next-015-wb1250`）：`data/watch/hints_all.csv` 三列提示对 124,177 有 104 题 hint<cur（差值和 166），取差值最大的 **24 题**（gap 6→2：0993/0508/0257/0117/0580/0494/0204/0876/0840/0725/0594/0448/0442/0400/0090/0965/0964/0944/0905/0859/0826/0788/0748/0729）× 300s ×24 线程，seed 125001，previous=`data/engines/7/submission.csv`，donor=`data/engines/v221/submission.csv`：24 jobs、20 replayed、**0W/17L**、0 非法，merged=124177 saved=0（319s）。
+- 结果：本轮 0 严格变短，无新候选；按口径未提交 Kaggle（无 ref）。备份/回滚点仍 `submissions/local-verified-124177/candidate.csv`；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`。
+- 当前状态：本地验证最佳 **124,177**（未提交），Kaggle 已确认 124,199，下一目标 124,094。下轮：二档继续覆盖其余算法（gc 等长题/45s 仍超时 49 题加预算）、保持 10 分钟级公开前沿扫描。
