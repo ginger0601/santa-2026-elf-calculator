@@ -519,3 +519,13 @@
 - 新试点 `data/peephole2_wb0825.py`（2→1 相邻指令穷举折叠）全 1000 题 14.7s 0 胜；`data/peephole3_wb0825.py`（3→2 相邻三指令穷举超优化 + 封闭式中间值枚举）全 1000 题 459.2s 0 胜。
 - 零收益：未产生新候选、未提交（无 ref）、未改验证产物；按宝砸 23:25 口径已写 work 文档并 push / 回帖简报供 Muse 监督。
 - 当前：本地验证最佳 **124,185**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
+
+
+## R31（2026-12-20 09:34–09:55，本地验证 124,182，未提交）
+
+- 起点/目标：本地验证 124,185（sha `55f34f98...`，未提交）；目标 124,094；origin/main `a4e5e6d` 无新提交，仅未跟踪 `cross_chain.py` 未动；issue #1 open standing、44 条评论无新外部派活（最新 `7877680196` 为自身 R30 简报）。
+- 公开前沿第一段 `data/pull_wb0935/`（01:03–01:35 UTC，14 kernel + 8 dataset，除 georgymamarin 404 外全部 OK）：26 份合法 CSV 对 124,185 → 2 胜省 2：`scored_0085` 85→84、`scored_0206` 139→138（ghazaros kg-state best.csv 等多份同程序）；frontier 2W/0L merged=124183 sha `3bf4b0dd...`；二次 frontier 同哈希；verify.py valid=true 1000 行 total=124183 0 失败。备份 `submissions/local-verified-124183/`。
+- 公开前沿第二段 `data/pull_wb0945/`（01:38–01:43 UTC，3 kernel + ishankarnick frontier-programs / goodpjw2008 dag-lns-programs 更新）：8 份合法 CSV 对 124,183 → 1 胜省 1：`scored_0739` 135→134（goodpjw2008 gap-guided-gpu-rebuild-lb-124-190 submission.csv 与 dag-lns 01:43 our_programs.csv 同程序）；frontier 1W/0L merged=124182 sha `b3133023...`；二次 frontier 同哈希；verify.py valid=true 1000 行 total=124182 0 失败。备份 `submissions/local-verified-124182/`。
+- 01:43 UTC 复查：kernel 最新仍 01:40（cosmorin），dataset 仅 dag-lns 01:43 更新（已并扫），无更多新输出。
+- 未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124185/candidate.csv`、`submissions/local-verified-124183/candidate.csv`。
+- 当前：本地验证最佳 **124,182**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。

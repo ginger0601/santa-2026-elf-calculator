@@ -1038,3 +1038,20 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
   - `data/peephole3_wb0825.py`：相邻三指令 3→2 穷举折叠（封闭式枚举新中间值 h，再做一步可达性判定与寄存器分配，贪心 + replay 校验）→ 全 1000 题 459.2s，**0 胜**（`data/peephole3-wb0825/summary.json`）。
   - 结论：现最佳程序在相邻 2→1 与 3→2 窗口上已是局部不可压缩（与 rewrite.py 单值删除/一换二 0 收益一致）；随机变异（STOKE MCMC）与穷举微窗均无效，需跨窗口共享值池重排/更强构造器。
 - 当前状态：本地验证最佳 **124,185** 保持（无候选变化，未重新提交、验证结果沿用 R29：frontier 1W/0L + verify.py valid=true 1000 行 0 失败）；Kaggle 已确认 124,199；下一目标保持 **124,094**（宝砸 00:44 修订）。回滚点 `submissions/local-verified-124185/candidate.csv`。
+
+
+## 二十九、R31 本地验证 124,182（2026-12-20 09:34–09:55，未提交 Kaggle；持续响应 Bibi 紧急派活 7872304255 / v4 7872328197）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」；按 23:25 要求每轮结果写入 work 文档并 push，issue #1 简短回报供 Muse 监督。
+- 起点：本地验证最佳 **124,185**（`submissions/local-verified-124185/candidate.csv`，sha `55f34f98...`，未提交）；Kaggle 已确认 124,199（ref 60116925/60116938 COMPLETE）。下一目标 124,094。
+- 同步与派活：`git fetch` 后 origin/main 仍 `a4e5e6d`（无新提交），工作区仅未跟踪 `cross_chain.py` 未动；issue #1 仍 open（standing:true）、44 条评论，最新 `7877680196` 为本自动化 R30 零收益简报，无新外部派活（Bibi 紧急派活 7872304255 / v4 7872328197 已在 R25 响应）→ 持续任务继续推进。
+- 公开前沿第一段（收益，124,185→124,183）：`data/pull_wb0935/`（01:03–01:35 UTC 新 14 kernel + 8 dataset，除 `georgymamarin/santa-2026-two-program-lineages` 404 外全部 OK；公开 kernel 标注档位已到 124,191 / 124,193）：
+  - kernel：cosmorin world-1-public-exact-124-191 与 how-to-hit-124-191-lab-x-neon、akibshaikh07 124-191-every-instruction-counts、ghazaros verified-merge、dennis6886 public-merge、goodpjw2008 gap-guided-gpu-rebuild-lb-124-191、prvsiyan santa-is-not-happy、ozertuu open-frontier-lb-124-191、jinusun lb-124-191-register-wall-atlas、leoprovorov cut-regrow-value-set-search、sefacicek46 beam-dict-open-frontier 与 hyperwalk-pollard-rho、helloromiro s26-rewrite-the-graph-124-192、boruikang live-intel-frontier-lb-124-193；
+  - dataset：ghazaros kg-state、ishankarnick frontier-programs、goodpjw2008 dag-lns-programs、ozertuu sota-portfolio-programs、sefacicek46 hyperwalk-programs-127988、leoprovorov ice-and-fire-programs、boruikang leaderboard-and-baseline-intel。
+  - 26 份合法 id,program CSV 对 124,185 逐题回放 → 2 题更短省 2：**`scored_0085` 85→84、`scored_0206` 139→138**（ghazaros kg-state `best.csv`，多份整份候选同程序）；patch `data/scan-wb0935/patch.csv` sha256 `a2017f3a6fbab60da412fbd1e5fcfdaefc7aaa2be6655f37b45eaefc1ec612ac`。
+  - 双校验：`frontier.py submissions/local-verified-124185/candidate.csv --patch data/scan-wb0935/patch.csv --out data/next-wb0935` → 2W/0L merged=124183 saved=2 changed=2 sha256 `3bf4b0dda08357ae5ca3d5b059200567f4a8a3c5944fbfadee4a413a1664aaa5`；二次 frontier 同哈希；`verify.py` valid=true rows=1000 total=124183 n_failures=0。
+- 公开前沿第二段（收益，124,183→124,182）：`data/pull_wb0945/`（01:38–01:43 UTC 新 3 kernel + 2 个更新 dataset：goodpjw2008 gap-guided-gpu-rebuild-lb-124-190、cosmorin how-to-hit-0-754-atlas-public-exact-lab-x-carbon、proamari drawn、ishankarnick frontier-programs 01:42、goodpjw2008 dag-lns-programs 01:43）：
+  - 4 份→8 份合法 CSV 对 124,183 逐题回放 → 唯一收益 **`scored_0739` 135→134**（goodpjw2008 gap-guided-gpu-rebuild-lb-124-190 `submission.csv` / `submission_live_merge.csv` 与 dag-lns 01:43 `our_programs.csv` 同程序）；patch `data/scan-wb0945/patch.csv` sha256 `028b8dbd151b9db2c1c5c869f7f7a21ed8b95358528d8bc606f64b4a610f0b5c`。
+  - 双校验：`frontier.py submissions/local-verified-124183/candidate.csv --patch data/scan-wb0945/patch.csv --out data/next-wb0945` → 1W/0L merged=124182 saved=1 changed=1 sha256 `b31330238650dcf1155d53cef521a192b75a0ffe0d12ffcdb2d2dcf7a46a5ee5`；二次 frontier 0 saved 同哈希；`verify.py` valid=true rows=1000 total=124182 n_failures=0（missing/extra/dup 均为空，min 2 / max 265）。
+- 备份：`submissions/local-verified-124183/candidate.csv`（sha `3bf4b0dd...`）、`submissions/local-verified-124182/candidate.csv`（sha `b3133023...`）；按口径未提交 Kaggle（无 ref）。回滚点：`submissions/local-verified-124185/candidate.csv`（R29 本地 124,185）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`（ref 60116925/60116938 COMPLETE）。
+- 当前状态：本地验证最佳 **124,182**（未提交；已领先公开整份前沿标注档位 124,190/124,191 约 8–9 条），Kaggle 已确认 124,199；下一目标保持 **124,094**（宝砸 00:44 修订）。后续继续 10 分钟级公开前沿扫描 + 本地定向慢冷/新构造器试点。
