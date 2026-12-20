@@ -676,3 +676,11 @@
 - 跨链重建（`cross_chain.py` rebuild，同 base/pool，`data/xchain_wb2320`，170 题 ×2s×max-targets8×extra30×factors12，12 并行 281.5s）：7,679 行记录：7,027 INFEASIBLE / 652 UNKNOWN，**0 胜 0 patch 文件**。
 - Triwalk 长一点预算（`data/run_tri_wb2330.py`，`data/engines/tw.exe`，top 21 union-gap 题 ×4 seeds×45s，12 并行 315.4s，84 jobs）：全部运行结束，13 题吐等长变体（0992/0117/0508/0257/0494/0729/0581/0848/0781/0840/0725/0857/0815 各 TIE），**0 严格更短**（注：等长变体未落盘存档，仅 summary 记长度）。
 - 结论/状态：本地验证最佳保持 **124,166**（未产生新候选，无需重新双验；base 文件未变）；按口径未提交 Kaggle（无 ref），Kaggle 已确认仍 124,199；零收益轮不改三表、不在 issue 回帖。下轮思路：Codex 的「等长程序 7 步窗口释放 ≥8 步 + tail_join」流水线，或把 Triwalk 等长变体落盘做多样性池再交给 joint/tail 搜索。
+
+
+## R46（2026-12-20 23:18–23:40，本地验证保持 124,166，未提交；前沿刷新 0 胜 + lzw-only gc 0 胜 + rewrite 0 saved + peephole2 0 胜 + splice 0 improved + Top15 CP-SAT 联合加深 0 improved）
+
+- 起点/目标：本地验证 124,166（`submissions/local-verified-124166/candidate.csv`，sha `047bdf73...`），目标 124,094；origin/main 仍 `13bde3f`；issue #1 open standing，新派活 `7888634118`（DeepSeek 待命）、`7888660967`（Bibi 催活：优先 joint2 扩题/前沿/数学审计/二三档全扫，GPU 省用，每降一档回报）。
+- 公开前沿 `data/pull_wb2319/`（14:35–15:21 UTC 更新，4 kernel + 2 dataset；API dataset 连接重置后改用 kaggle CLI 下载成功）：3 份合法 id,program CSV 逐题回放 124,166 **0 胜**；boruikang 快照（top1 119,366、top100 123,645、silver cutoff 124,123、public baseline 124,175）不含程序。
+- 本地：gc `data/camp-gc-lzw-wb2319`（liuzewen-only 78 题前 28 题 ×300s ×28 线程 seed 231901 mix，base 124,166）→ 12R+16V、2 TIE/10 LONGER、0 非法、0 胜（338.5s）；`rewrite.py` 全 1000 题 0 saved（39s，171 同时测试 0 feasible）；`peephole2_wb2319` 1000 题 0 胜（4.6s）；`splice.py` pool 23,721 程序 → 22,960 donors/9,454,684 groups 0 improved；`joint_search` top15 union-gap 题 ×12 窗口×8s×extra160×factors8 seed2325 0 improved（84.6s，15/15 rc=0）。
+- 结论/状态：本地验证最佳保持 **124,166**（base 未变，无新候选）；按口径未提交 Kaggle（无 ref），Kaggle 已确认仍 124,199；零收益轮已写 REPORT/ROUNDS 并 push，issue #1 留一条简报，auto_state 更新。下轮：跨链 joint2 等长变体池落盘 + 7 步窗口释放；前沿高频扫描继续。

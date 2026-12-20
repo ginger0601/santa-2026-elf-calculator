@@ -1280,3 +1280,15 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 跨链重建（`cross_chain.py` rebuild，pool 同上，`data/xchain_wb2320`，170 题 ×2s×max-targets8×extra30×factors12，12 并行 281.5s）：7,679 行，7,027 INFEASIBLE / 652 UNKNOWN，**0 胜**。
 - Triwalk（`data/run_tri_wb2330.py`，`tw.exe`，top 21 union-gap 题 ×4 seeds×45s，12 并行 315.4s，84 jobs）：13 题吐等长变体（各 TIE），**0 严格更短**；等长变体未存档（仅 summary 记长度）。
 - 状态：本地验证最佳保持 **124,166**（base 未变，无新候选）；未提交 Kaggle（无 ref）；三表不改；零收益不在 issue 回帖，auto_state 记 last_round。下轮：Codex 7 步窗口等长释放流水线 / Triwalk 等长变体落盘做多样性池。
+
+
+## 四十四、R46 本地验证保持 124,166（2026-12-20 23:18–23:40，未提交 Kaggle；前沿刷新 + lzw-only gc + rewrite/peephole/splice + Top15 CP-SAT 联合加深 全 0 胜）
+
+- 口径：宝砸 22:07 / 23:40「只本地跑、不提交 Kaggle」；零收益轮也写入 work 文档并 push 供 Muse 监督。起点本地验证 124,166（`submissions/local-verified-124166/candidate.csv`，sha `047bdf73...`），目标 124,094。`git fetch` 后 origin/main 仍 `13bde3f`，工作区无未提交改动；issue #1 open standing，新派活评论 `7888634118`（DeepSeek 待命、执行仍由 WorkBuddy）与 `7888660967`（Bibi 催活：优先 Codex 跨链 joint2 扩题、前沿合并、数学先 50 题审计、逐题二三档全扫；GPU 省用；每降一档回报）。
+- 公开前沿 `data/pull_wb2319/`（14:35–15:21 UTC 更新；API 下载 dataset 被连接重置后改用 `python -m kaggle` CLI 成功）：kernel 4 个（alexchilton `rudolph-the-red-nosed-register-allocator` 15:01、boruikang `live-intel-frontier-lb-124-175` 15:03、banany338 `124-424-explained-triwalk-anneal` 15:10、akashkushwaha1092 15:21）、dataset 2 个（ishankarnick `frontier-programs` 15:09、boruikang `leaderboard-and-baseline-intel` 15:02）。3 份合法 id,program CSV（ishankarnick / rudolph / boruikang 各 1000 行）逐题回放 124,166 **0 胜**；boruikang 快照 JSON 仅分析数据（top1 119,366 / top100 123,645 / silver cutoff 124,123 / public baseline 124,175），不含程序。
+- 本地 gc 慢冷 `data/camp-gc-lzw-wb2319`（`run_gc_wb2319.py`，DSH 审计的 liuzewen-only 78 题 / gap 121 中前 28 题，300s × 28 线程 × 1rep，seed 231901，base 124,166，mode mix）：28 jobs → **12 R + 16 V、2 TIE / 10 LONGER、0 非法、0 胜（saved=0）**，338.5s。
+- `rewrite.py` 全 1000 题（base 124,166）：39s，steps=124,166、helpers=97,268、new_values=22,843,492、useful_pairs=673,690、simultaneous_tests=171、feasible=0、**saved=0**。
+- 相邻折叠窥孔 `data/peephole2_wb2319.py`（2→1，base 124,166）：1000 题 4.6s，**0 胜 0 省**（`data/peephole2-wb2319/`）。
+- 子树嫁接 `splice.py`（base 124,166，pool `data/engines/pool.json` 23,721 条程序）：22,960 donors / 9,454,684 groups，**improved 0**。
+- CP-SAT 窗口联合加深（`joint_search.py` + `data/run_joint_wb2325.py`，pool `data/codex0870/general.json` sha `795f76c3...`，seed 2325）：top 15 union-gap 题（0992/0993/0117/0508/0257/0580/0494/0204/0729/0581/0848/0781/0840/0400/0594）× 12 窗口 × 8s × extra160 × factors8，15 并行 84.6s，15/15 rc=0，**0 improved**（`data/joint_wb2325/`）。
+- 状态：base 未变，无新候选、无需重验；按口径未提交 Kaggle（无 ref），Kaggle 已确认仍 124,199。未改三表；文档 commit 后 push。当前本地验证最佳 **124,166**，下一目标 124,094；下轮按 Bibi 催活继续跨链 joint2 扩题（等长变体池落盘 + 7 步窗口释放）与高频前沿扫描。
