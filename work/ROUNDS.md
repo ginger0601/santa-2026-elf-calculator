@@ -632,3 +632,14 @@
 - 公开前沿 `data/pull_wb1835/`（10:26–10:33 UTC 数据集刷新，4/4 OK，dag-lns 404）：7 份合法 CSV 得唯一收益 **`scored_0154` 143→141（−2）**（ishankarnick frontier-programs `submission.csv`、ozertuu sota-portfolio `best_programs.csv`、sefacicek46 hyperwalk `best_programs.csv` 同程序）；patch sha `6faea267...`；`frontier.py` → 1W/0L merged=124168 saved=2 changed=1 sha `26565620...`；二次 frontier 同哈希；`verify.py` valid=true 1000 行 total=124168 0 失败；`scored_0154` bound 30 / gap 111 / peak_live 40。
 - 本地 gc 慢冷 `data/camp-gc-hint-wb1825`（hints_all 对 124,170：103 题 hint<cur 和 164；差值前 28 题 ×300s ×1rep ×24 线程 seed 182501 mode mix）：28 jobs → 22R+6V、6 TIE / 16 LONGER、0 非法、0 胜（600.5s）。
 - 备份 `submissions/local-verified-124168/candidate.csv`；按口径未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124170/candidate.csv`。当前本地验证最佳 **124,168**，Kaggle 已确认 124,199，下一目标 124,094。
+
+
+## R42（2026-12-20 19:19–20:16，本地验证保持 124,168，未提交；公开前沿 0 胜 + 池外审计/试点 9 项 0 胜 + Bos-Coster 0 胜 + 首个 Kaggle GPU kernel 0 胜 / 0.67h 额度）
+
+- 起点/目标：本地验证 124,168（sha `26565620...`，未提交）；目标 124,094；origin/main 快进 `7fa8edb`（Bibi bos_coster solver），工作区仅未跟踪 `branch_join.py`、`focus_search.py` 未动；issue #1 open standing、69 评论，新派活 `7885502843`（池外局部构造 9 项）、`7885515250`（Kaggle GPU，仅算力不提交）、`7885739369`（Bos-Coster 数学线）。
+- 公开前沿 `data/pull_wb1119/`（10:33–11:07 UTC，17 kernel + 6 dataset 23/23 OK，29 份合法 CSV）+ `data/pull_wb1145/`（11:06–11:43 UTC，6 kernel + 3 dataset 全 OK，8 份合法 CSV，含 katsudonchan 124-168 lab）：对 124,168 均 **0 胜**；本地 gc `data/camp-gc-hint-wb1935`（top28 hint-gap ×300s ×1rep ×24 线程 seed 193501 mix）：22R+6V、5 TIE/17 LONGER、0 非法、**0 胜**（601s）。
+- 审计 (1)(2)(3) 全 1000 题：死代码可删 0；重复造值 0 / 重复操作数对 0；wall peak_live=48 共 236 题（≥44 329），墙题重复造值 0 → 三项理论上限均 0。
+- 试点 (4)–(9) 全 0 胜：MFFC 逆向分解 21,024 尾根/14,328 锥≥2，直推找到 3 例但回放 0 通过；k=5 live-out 窗口 9,791 扫/646 合格/570 搜/97,543 节点，0 桥接 0 改写；Knuth 100 题 3,053 目标、393 正 slack（和 30,245，max 223）仅下界；聚类 993 题有共享簇（1,000 簇/9,594 共享步），重排 150 题得 96 等长变体；拼接 97 题 387 变体、136,680 切点 → 6,198 合法拼接/295 新等长变体（均 0 更短）。
+- Bos-Coster：全目标 bc 总长 391,227 vs 124,168（0 题更短）；4 目标子集 61/1000 理论短于依赖锥并集（bc 144,456 vs 锥 63,308），实际落地 0 胜 0 降幅。
+- Kaggle GPU 私有 kernel `jiangyunsheng0601/santa-2026-wb-gpu-01`（2×Tesla T4，无私提交）：阶段1 PRho 全 1000 题 2,529 锥/3,374 命中/450 重构 0 胜（441s）；阶段2 POLARIS-GPU 6 题×240s×2 chains×2 卡同步，0 胜（721.5s）；阶段3 triwalk 4 题×300s（kernel 内 CPU），0 缩短、scored_0876 得 1 等长 V 变体（1200.1s）；总 2,398.4s，GPU 额度 0.67h used / 29.33h remaining；输出 `data/gpu-run-wb01/`，patch 空。
+- 当前状态：本地验证最佳保持 **124,168**（frontier saved=0 同哈希 + verify valid=true 1000 行 0 失败），Kaggle 已确认 124,199，下一目标 124,094。下轮：继续高频前沿扫描 + 利用 295 条拼接变体/0876 V 变体跑 triwalk + GPU 加大预算。

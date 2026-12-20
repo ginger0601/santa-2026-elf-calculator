@@ -1214,3 +1214,27 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 本地 gc 慢冷 `data/camp-gc-hint-wb1825`：hints_all 对 124,170 重算 103 题 hint<cur（差值和 164）；取差值前 28 题（`data/ids_wb1825.txt`）×300s ×1rep ×24 线程，seed 182501，mode mix：28 jobs → 22R+6V、6 TIE / 16 LONGER、0 非法、**0 胜**（600.5s）。
 - 备份/回滚：新候选 `submissions/local-verified-124168/candidate.csv`（sha `26565620...`）；回滚点 `submissions/local-verified-124170/candidate.csv`；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`。按口径未提交 Kaggle（无 ref）。
 - 当前状态：本地验证最佳 **124,168**（未提交），Kaggle 已确认 124,199，下一目标 124,094。下轮：继续高频公开前沿扫描（本轮收益来自 10:26–10:33 UTC 数据集刷新）+ gc 换题集/配置。
+
+
+## 四十、R42 本地验证保持 124,168（2026-12-20 19:19–20:16，未提交 Kaggle；公开前沿两轮 0 胜 + 池外审计/试点 9 项 0 胜 + Bos-Coster 数学线 0 胜 + 首个 Kaggle GPU 私有 kernel 实跑 0 胜、耗额度 0.67h）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」；23:25「每轮结果（含零收益）写入 work 文档并 push 供 Muse 监督」；2026-12-20 11:05 UTC Bibi 新派活：评论 `7885502843`（池外局部构造 9 项）、`7885515250`（Kaggle 免费 GPU 额度；不提交比赛）、`7885739369`（Bos-Coster/Yao 数学线目标子集尾段试点）。
+- 起始/同步：本地验证最佳 **124,168**（`submissions/local-verified-124168/candidate.csv`，sha `26565620a104145174a3e4579ec1fbd1c11ef8a60d2b251c6b9349398c32e734`，未提交）；Kaggle 已确认 124,199（refs 60116925/60116938）。`git fetch origin` 快进 `7fa8edb`（Bibi `solvers/bibi/bos_coster_sequence.py` 数学 line）；工作区仅未跟踪 `branch_join.py`、`focus_search.py` 未动。
+- 公开前沿两轮全 0 胜：`data/pull_wb1119/`（10:33–11:07 UTC：17 kernel + 6 dataset，23/23 OK；29 份合法 CSV）与 `data/pull_wb1145/`（11:06–11:43 UTC：6 kernel + 3 dataset 全 OK，含 `katsudonchan/124-168-santa-verified-public-lab`、ishankarnick frontier-programs、ghazaros error-chunk-merge/program-pool/kg-state；8 份合法 CSV）逐题回放 124,168 均 **0 胜**（公开整份 124,168–124,175 与本地同分/更长；本机逐题仍全部不劣）。
+- 本地 gc 慢冷 `data/camp-gc-hint-wb1935`（hints_all 对 124,168：103 题 hint<cur、差值和 164；取差值前 28 题 `data/ids_wb1935.txt` ×300s ×1rep ×24 线程 seed 193501 mode mix）：28 jobs → 22R+6V、5 TIE / 17 LONGER、0 非法、**0 胜**（601.0s）。
+- Bibi 池外批次审计（脚本 `data/bibi_audit_wb01.py` / `data/pilot4b_wb01.py`，结果 `data/bibi-audit-wb01.json`、`data/pilot4b_wb01.json`；基准 124,168）：
+  - (1) 死代码/切片审计全量 1000 题：逐条尝试删 1 条指令并回放（贪心到不动点）**0 条可删**（16.6s），静态死代码 0 —— 全部程序不可再约。
+  - (2) DAG 共享重复计算审计全量：124,168 条指令里重复造值 **0**（每条指令都产出唯一新值；重复同操作数对 **0**），CSE 理论上限 0。
+  - (3) 满 48 寄存器墙题重造值审计：按 `frontier.peak_live`（含 dest）peak=48 共 **236 题**、≥44 共 329 题（44:19 / 45:26 / 46:21 / 47:27 / 48:236）；236 墙题重复造值 **0** —— 寄存器重分配/重物化理论上限 0。
+  - (4) 逆向分解单目标尾段（因子/邻近拆分）试点：朴素去锥因共享消费者失败（26,888 题例 26,876 失败），改用 MFFC 独占锥：尾根 21,024、MFFC≥2 锥 14,328、去锥模拟失败 51、末态寄存器 1-op 直推（+/−/*//）找到 3 例（+2/−1）、经完整回放校验 **0 胜**（0 降幅）。
+  - (5)+(6) 枚举式窗口超优化 live-out 约束穷举 + 值集交集/MITM 段级桥接（k=5 滑窗，入口字母表 ≤8，DFS 深度≤4、节点上限 6000）：最长 40 题共扫描 9,791 窗口，唯一变化 live-out 且唯一输出 646 个，实际搜索 570 窗口、97,543 节点；2-op/3-op 桥接找到 0，合法改写 **0 胜**（39.2s；字母表受限故非完全穷举）。
+  - (7) Knuth 最轻推导/超图 Dijkstra 单值审计：最长 100 题共 3,053 个目标；相对整程序长度的正 slack 目标 393 个、slack 和 30,245、最大 223（仅下界审计，未产生可落地改写）**0 胜**（3.2s）。
+  - (8) 目标聚类共享前缀：1000 题中 993 题存在共享前缀簇（1,000 簇、簇共享步合计 9,594）；确定性簇优先拓扑重排试点 150 题 → 96 条合法等长变体、**0 更短**（0.8s）。
+  - (9) 等长变体确定性拼接切点扫描：97 题有公开等长异构变体（387 条），全切点扫描 136,680 次、合法拼接 6,198 次、新增去重等长变体 295 条；按构造等长 **0 胜**（5.6s），新变体池可供下轮 triwalk/拼接。
+- Bos-Coster 数学线 `solvers/bibi/bos_coster_sequence.py` 真实 1000 题试点（`data/bibi-boscoster-wb01.py`，`data/bibi-boscoster-wb01.json`）：全目标 Bos-Coster 构造总步数 391,227 vs 当前 124,168（0/1000 题更短；从 1/2 起步的加法链与题目任意起始值代数无关，实测远长于现解）；目标子集（4 个最大目标）尾段：61/1000 题 bc_cost < 该子集当前依赖锥并集（子集合计 bc 144,456 vs 锥 63,308），但因共享前缀/起始值需额外重建、实际可落地改写 **0 胜 / 0 降幅**。
+- 首个 Kaggle GPU 私有 kernel（Bibi `7885515250`）：推送 `jiangyunsheng0601/santa-2026-wb-gpu-01`（v1，`is_private=true`、`enable_gpu=true`、`enable_internet=false`、`competition_sources=["santa-2026"]`，源码包 `data/gpu-kernel-wb01/`，生成器 `data/make_gpu_kernel_wb01.py`；引擎复用公开开源代码并署名：POLARIS `gpu_prho_surgeon.cu` / `polaris_gpu.cu` / `gpjw_engine_ts.hpp`（Apache-2.0）与 goodpjw2008 `triwalk.cpp`）；分配硬件 **2× Tesla T4（compute 7.5）**，nvcc 编译 prho 16.1s、polaris 13.5s、g++ 编译 triwalk OK。
+  - 阶段 1 PRho 精确锥手术（全 1000 题，mffc 5–20，internal=1，GPU0，512MB Bloom）：2,529 锥、3,374 GPU 命中、450 次精确重构、**0 胜**（441.0s）。
+  - 阶段 2 POLARIS-GPU（Horner-3 + D2 + hubs）：6 道最高 hint-gap 题（0993/0257/0508/0117/0204/0494），2 进程分占 2×T4、每进程 2 chains ×240s/题，seed 9001/9002：每题保持等长（193/171/178/181/191/199），每进程 GPU 调用 934–1,289、接受 100–752、drop 15–87、minJ 0.61–0.76、**0 胜**（721.5s）。
+  - 阶段 3 triwalk CPU 长预算（kernel 内 4 进程并发，0580/0400/0090/0876 ×300s，seed 20261220–23，cap1 T0.2 rb0.6 deep0.1）：**0 缩短**；scored_0876 吐出 1 条等长 `V` 变体（185 步，存 `data/gpu-run-wb01/tri_scored_0876.out`）；耗时 1200.1s。
+  - kernel 总墙钟 2,398.4s（≈40.0min）；Kaggle GPU 额度：运行前 used 0.00h / remaining 30.00h → 运行后 **used 0.67h / remaining 29.33h**（refresh 2026-12-26T00:00:00Z）；输出已下载 `data/gpu-run-wb01/`（`summary.json`、`patch.csv` 仅表头、各日志/变体）；**0 收益、候选未变**、未提交 Kaggle（无 ref）。
+- 结论/状态：本地验证最佳保持 **124,168**（双校验复核 frontier saved=0 changed=0 sha `26565620...` + verify valid=true 1000 行 0 失败）；Kaggle 已确认 124,199；下一目标 124,094。GPU 管线已跑通（编译+双卡+输出回传），下轮可加大 GPU 预算（更长 polaris/更多题、triwalk 改用 GPU 版或解决 CPU 配额 1 核瓶颈）。
