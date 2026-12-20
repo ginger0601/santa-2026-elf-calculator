@@ -1,9 +1,9 @@
-# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 124,164）
+# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 124,161）
 
-> 来源：`data/regwall_wb124163.json`（以 124,164 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-124163/candidate.csv`，SHA-256 `81acfa1ac1eab0bf510e47d1c0f91db97b197e387897539aae1f261bfaa456be`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
+> 来源：`data/regwall_wb124161.json`（以 124,161 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-124161/candidate.csv`，SHA-256 `bf63064b082c0c68314289f8a52da69923c9df0d4b170ee23b3e8a30bce5ac64`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
 > 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；全部只本地跑、未提交 Kaggle。
 
-刷新统计（基于 124,164）：max peak_live=48；**237 题顶满 48（register-bound）**、**330 题 ≥44**；与 124164 快照相比变化题：scored_0764 180→179（peak 48→48），逐题明细见 `data/regwall_wb124163.json`。
+刷新统计（基于 124,161）：max peak_live=48；**236 题顶满 48（register-bound）**、**330 题 ≥44**；与 124163 快照相比变化题：scored_0293 175→174（peak 48→45）、scored_0451 104→103（peak 31→30），逐题明细见 `data/regwall_wb124161.json`。
 
 | id | len | peak_live | register_wall | smooth1000/goals | route |
 |---|---:|---:|---|---:|---|
@@ -299,7 +299,7 @@
 | scored_0290 | 130 | 33 |  | 5/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0291 | 148 | 44 |  | 4/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0292 | 46 | 20 |  | 0/10 | gc/triwalk 长预算 + 窗口改写 |
-| scored_0293 | 175 | 48 | Y | 1/32 | 窗口合成/精确打包（寄存器墙） |
+| scored_0293 | 174 | 45 |  | 1/32 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0294 | 135 | 36 |  | 2/30 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0295 | 105 | 36 |  | 0/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0296 | 37 | 14 |  | 5/11 | gc/triwalk 长预算 + 窗口改写 |
@@ -457,7 +457,7 @@
 | scored_0448 | 193 | 48 | Y | 0/28 | 窗口合成/精确打包（寄存器墙） |
 | scored_0449 | 84 | 25 |  | 11/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0450 | 256 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
-| scored_0451 | 104 | 31 |  | 6/31 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0451 | 103 | 30 |  | 6/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0452 | 190 | 48 | Y | 0/28 | 窗口合成/精确打包（寄存器墙） |
 | scored_0453 | 106 | 38 |  | 2/32 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0454 | 194 | 46 |  | 0/28 | gc/triwalk 长预算 + 窗口改写 |
@@ -1008,4 +1008,4 @@
 | scored_0999 | 95 | 35 |  | 4/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_1000 | 218 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
 
-路由统计：共 1000 题；窗口合成/精确打包（寄存器墙，peak=48） 237 题；光滑数/Pollard-Rho（乘法侧，1000-光滑占比≥50%） 111 题；其余 652 题为 gc/triwalk 长预算 + 窗口改写。
+路由统计：共 1000 题；窗口合成/精确打包（寄存器墙，peak=48） 236 题；光滑数/Pollard-Rho（乘法侧，1000-光滑占比≥50%） 111 题；其余 653 题为 gc/triwalk 长预算 + 窗口改写。
