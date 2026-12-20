@@ -1175,3 +1175,16 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 备份/回滚：新候选备份 `submissions/local-verified-124174/candidate.csv`（sha `4d3f9280...`）；按口径未提交 Kaggle（无 ref）。回滚点 `submissions/local-verified-124176/candidate.csv`（R36 本地 124,176）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`（ref 60116925/60116938 COMPLETE 124,199）。
 - 当前状态：本地验证最佳 **124,174**（未提交），Kaggle 已确认 124,199，下一目标 124,094。下轮：继续高频公开前沿扫描（本轮唯一收益源 −2）+ 剩余 Atakan/triwalk 超时 41 题换配置。
 
+
+## 三十七、R39 本地验证 124,172（2026-12-20 16:18–16:40，未提交 Kaggle；公开前沿 −2 + gc 提示差题慢冷 0 胜）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」；23:25「每轮结果（含零收益）写入 work 文档并 push 供 Muse 监督」。
+- 起始：本地验证最佳 **124,174**（`submissions/local-verified-124174/candidate.csv`，sha `4d3f9280...`，未提交）；Kaggle 已确认 124,199（ref 60116925/60116938）。目标 124,094。
+- 同步与派活：`git fetch origin` 后 origin/main 仍 `c6574c1`、工作区干净；issue #1 open（standing:true）、62 条评论，最新 `7882706554` 为本自动化 R38 回报，无新外部派活 → 持续任务推进。
+- 公开前沿扫描（收益，124,174→124,172）：先 `pull_latest.py kernels/datasets` 列出 08:17 UTC 前更新项，再拉取 `data/pull_wb1618/`（07:23–08:17 UTC 更新的 18 个 kernel 输出 + 9 个 dataset，27/27 全部 OK）。逐题回放 124,174：2 题更短省 2 —— **`scored_0291` 150→149（−1）**、**`scored_0544` 161→160（−1）**（georgymamarin `santa-2026-two-program-lineages` `best_programs.csv`，goodpjw2008 dag-lns `our_programs.csv`、ozertuu sota-portfolio `best_programs.csv`、sefacicek46 hyperwalk `best_programs.csv`、ghazaros verified-merge/error-chunk-merge、boruikang live-intel、farshidamira opprime-six 等多份同程序）；patch `data/scan-wb1618/patch.csv` sha256 `b77751db87b5e2e6142abd270ffe8585d2b360e8b7468185916040f8c1650c9b`；`pool.json` 23,721 程序逐题检查 0 更短 0 非法。
+- 双校验：`frontier.py submissions/local-verified-124174/candidate.csv --patch data/scan-wb1618/patch.csv --out submissions/local-verified-124172` → 2W/0L merged=124172 saved=2 changed=2，candidate sha256 `55b6ecc6b2b317d6d1b1fc2559ec76f4fa30d92d3d4a9b44770a3b915e963ae9`；二次 `frontier.py submissions/local-verified-124172/candidate.csv` → saved=0 changed=0 同哈希；`verify.py verify --submission .../local-verified-124172/candidate.csv --puzzles data/puzzles.csv` → valid=true rows=1000 total_instructions=124172 n_failures=0 failures=[] missing/extra/dup 均空（min 2 / max 265）。
+- 逐题差异：`scored_0291` 150→149（bound 31/gap 118/peak_live 39）；`scored_0544` 161→160（bound 30/gap 130/peak_live 48）；其余 998 题等长。明细 `submissions/local-verified-124172/audit.csv`。
+- 本地 gc 慢冷 `data/camp-gc-hint-wb1618`（按 hints_all 对 124,172 重算：103 题 hint<cur、差值和 164，其中 gap1 69/gap2 19/gap3+ 15；取差值前 28 题 `data/ids_wb1618.txt` ×300s ×1rep ×28 线程，seed 161801，mode mix，previous=engines/7）：28 jobs → 22R+6V、0 非法、0 胜（335.4s）。
+- 备份/回滚：新候选备份 `submissions/local-verified-124172/candidate.csv`（sha `55b6ecc6...`）；按口径未提交 Kaggle（无 ref）。回滚点 `submissions/local-verified-124174/candidate.csv`（R38 本地 124,174）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`（ref 60116925/60116938 COMPLETE 124,199）。
+- 当前状态：本地验证最佳 **124,172**（未提交），Kaggle 已确认 124,199，下一目标 124,094。下轮：继续高频公开前沿扫描（本轮收益 2 题）+ 未尝试自动队列 gc 慢冷 + 提示差值题换种子/换配置。
+

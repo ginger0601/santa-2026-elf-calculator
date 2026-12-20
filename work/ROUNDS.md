@@ -606,3 +606,11 @@
 - Atakan 余下 8 个 ms 型优化器全 1000 题（base 124,174，400ms/job，12 jobs × batch 4）：block_rebuild / interface_relay / joint_interfaces / outside_alias / cumulative_sets / product_distance / reverse_bridges / tail_rollout 全部 1000 等长 0 胜 0 非法（`data/atakan-wb1520/`）。
 - 备份 `submissions/local-verified-124174/candidate.csv`；按口径未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124176/candidate.csv`。当前本地验证最佳 **124,174**，Kaggle 已确认 124,199，下一目标 124,094。
 
+
+## R39（2026-12-20 16:18–16:40，本地验证 124,172，未提交；公开前沿 −2 + gc 提示差题慢冷 0 胜）
+
+- 起点/目标：本地验证 124,174（sha `4d3f9280...`，未提交）；目标 124,094；origin/main 仍 `c6574c1`、工作区干净；issue #1 open standing、62 评论、无新外部派活（最新 `7882706554` 为本自动化 R38 回报）。
+- 公开前沿 `data/pull_wb1618/`（07:23–08:17 UTC，18 kernel + 9 dataset，27/27 OK）：逐题回放 124,174 得 2 题更短省 2 —— **`scored_0291` 150→149**、**`scored_0544` 161→160**（georgymamarin two-program-lineages `best_programs.csv` 等 10+ 份同程序，goodpjw2008 dag-lns、ozertuu sota-portfolio、sefacicek46 hyperwalk 等）；patch sha `b77751db...`；`frontier.py` → 2W/0L merged=124172 saved=2 changed=2 sha `55b6ecc6...`；二次 frontier 同哈希；`verify.py` valid=true 1000 行 total=124172 0 失败；`pool.json` 23,721 程序 0 胜。
+- 本地 gc 慢冷 `data/camp-gc-hint-wb1618`（hints_all 对 124,172：103 题 hint<cur 和 164；差值前 28 题 ×300s ×1rep ×28 线程 seed 161801 mode mix）：28 jobs → 22R+6V、0 非法、0 胜（335.4s）。
+- 备份 `submissions/local-verified-124172/candidate.csv`；按口径未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124174/candidate.csv`。当前本地验证最佳 **124,172**，Kaggle 已确认 124,199，下一目标 124,094。
+
