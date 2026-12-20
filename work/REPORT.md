@@ -1268,3 +1268,15 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 追加实跑（均 0 胜，无候选变化）：
   - 公开前沿 `data/pull_wb2230/`（`pull_wb2230.py` → `scan_wb2230.py`，13:22–14:18 UTC 更新）：kernel 6 个（alexchilton `rudolph-the-red-nosed-register-allocator` 14:09、boruikang live-intel 14:03、akibshaikh07 13:48、hazard1919 playbook 13:35、ghazaros verified-merge 13:23 / error-chunk-merge 13:35）、dataset 6 个（ishankarnick frontier-programs 14:18、alexchilton rudolph-programs 14:07、boruikang intel 14:03、georgymamarin two-program-lineages 13:36、ghazaros program-pool 13:34、kg-state 13:22）；10 份合法 id,program CSV 逐题回放 124,166 **0 胜**；`pool.json`（结构为 pid→程序列表）23,721 条程序 **0 更短 0 非法**。
   - 本地 gc 慢冷 `data/camp-gc-hint-wb2230`（`run_gc_wb2230.py`，hints_all 对 124,166 得 102 题 hint<cur、差值和 162；差值前 28 题 ×300s ×28 线程 ×1rep seed 223001，base 124,166，mode mix）：28 jobs → 20R+8V、4 TIE / 16 LONGER、0 非法、**0 胜**（336.4s）。
+
+
+## 四十三、R45 本地验证保持 124,166（2026-12-20 22:44–23:05，未提交 Kaggle；公开刷新 + CP-SAT 窗口联合/跨链重建 + Triwalk 三线 0 胜）
+
+- 口径：只本地跑、不提交 Kaggle；零收益轮也如实记入 work 文档并 push 供 Muse 监督。起点 124,166（sha `047bdf73...`），目标 124,094。issue #1 open standing，无新派活评论。
+- 公开前沿 `data/pull_wb2255/`：alexchilton `rudolph-the-red-nosed-register-allocator`（14:33 UTC）、ishankarnick `frontier-programs`（14:35 UTC）；1 份合法 id,program CSV 逐题对 124,166 **0 胜**。
+- CP-SAT 窗口联合（`joint_search.py`，pool `data/codex0870/general.json` sha `795f76c3...`）：
+  - `data/joint_wb2305`：21 道 top union-gap 题 ×4 窗口×1.5s×extra80×factors2 → 0 improved；
+  - `data/joint_wb2310`：全 170 道 union hint-gap 题（hints_all+liuzewen 并集，gap 和 271）×8 窗口×3s×extra120×factors6，12 并行 175.0s → 1,360 窗口，967 INFEASIBLE / 390 UNKNOWN / 3 BOUND，**0 improved**。
+- 跨链重建（`cross_chain.py` rebuild，pool 同上，`data/xchain_wb2320`，170 题 ×2s×max-targets8×extra30×factors12，12 并行 281.5s）：7,679 行，7,027 INFEASIBLE / 652 UNKNOWN，**0 胜**。
+- Triwalk（`data/run_tri_wb2330.py`，`tw.exe`，top 21 union-gap 题 ×4 seeds×45s，12 并行 315.4s，84 jobs）：13 题吐等长变体（各 TIE），**0 严格更短**；等长变体未存档（仅 summary 记长度）。
+- 状态：本地验证最佳保持 **124,166**（base 未变，无新候选）；未提交 Kaggle（无 ref）；三表不改；零收益不在 issue 回帖，auto_state 记 last_round。下轮：Codex 7 步窗口等长释放流水线 / Triwalk 等长变体落盘做多样性池。
