@@ -614,3 +614,12 @@
 - 本地 gc 慢冷 `data/camp-gc-hint-wb1618`（hints_all 对 124,172：103 题 hint<cur 和 164；差值前 28 题 ×300s ×1rep ×28 线程 seed 161801 mode mix）：28 jobs → 22R+6V、0 非法、0 胜（335.4s）。
 - 备份 `submissions/local-verified-124172/candidate.csv`；按口径未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124174/candidate.csv`。当前本地验证最佳 **124,172**，Kaggle 已确认 124,199，下一目标 124,094。
 
+
+## R40（2026-12-20 17:18–17:55，本地验证 124,170，未提交；公开前沿 −2 + 三表刷新至 124,170 + gc 慢冷 0 胜）
+
+- 起点/目标：本地验证 124,172（sha `55b6ecc6...`，未提交）；目标 124,094；origin/main 快进至 `dbffc58`（Bibi review-05），工作区仅未跟踪 `cross_chain.py` 未动；issue #1 open standing、63 评论，最新 `7883395717` 为本自动化 R39 回报；review-05 定向任务（刷新三表并回报墙数）已完成。
+- 公开前沿 `data/pull_wb0919/`（08:17 UTC 后更新，46 kernel + 8 dataset；5 数据集另由 `pull_wb0919b/` 重拉 7 个 OK，共扫描 19+18 份合法 CSV）：逐题回放 124,172 得唯一收益 **`scored_0038` 136→134（−2）**（ishankarnick frontier-programs `submission.csv` 等 19 份同程序，katsudonchan `124-171` 日志同结论）；patch sha `252cf634...`；`frontier.py` → 1W/0L merged=124170 saved=2 changed=1 sha `8fcd8ac5...`；二次 frontier 同哈希；`verify.py` valid=true 1000 行 total=124170 0 失败；`pool.json` 23,721 程序 0 胜；长度表 0 题 hint<cur。
+- 三表刷新（基于 124,170）：全量重算 peak_live → **236 题 peak=48 / 329 题 ≥44**（124,176 时 234/328；0012 peak 47→48、0544 36→48 进墙，0038 46→44、0291 40→39 不改变墙数）；路由 236/111/653；`work/PER_PUZZLE_ROUTING.md`、`work/TIER1_RECORDS.md`、`work/PER_PUZZLE_LEDGER.md` 已刷新（快照 `data/regwall_wb0919.json`）。
+- 本地 gc 慢冷 `data/camp-gc-g1-wb0919`（hints_all 对 124,170：103 题 hint<cur 和 164；gap=1 题中按长度取 28 题 ×240s ×1rep ×28 线程 seed 91901 mode mix）：28 jobs → 26R+2V、1 TIE / 25 LONGER、0 非法、0 胜（284.5s）。
+- 备份 `submissions/local-verified-124170/candidate.csv`；按口径未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124172/candidate.csv`。当前本地验证最佳 **124,170**，Kaggle 已确认 124,199，下一目标 124,094。
+
