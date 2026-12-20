@@ -623,3 +623,12 @@
 - 本地 gc 慢冷 `data/camp-gc-g1-wb0919`（hints_all 对 124,170：103 题 hint<cur 和 164；gap=1 题中按长度取 28 题 ×240s ×1rep ×28 线程 seed 91901 mode mix）：28 jobs → 26R+2V、1 TIE / 25 LONGER、0 非法、0 胜（284.5s）。
 - 备份 `submissions/local-verified-124170/candidate.csv`；按口径未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124172/candidate.csv`。当前本地验证最佳 **124,170**，Kaggle 已确认 124,199，下一目标 124,094。
 
+
+
+## R41（2026-12-20 18:19–18:50，本地验证 124,168，未提交；公开前沿 −2 + gc 慢冷 0 胜）
+
+- 起点/目标：本地验证 124,170（sha `8fcd8ac5...`，未提交）；目标 124,094；origin/main 仍 `83409d9`，工作区仅未跟踪 `branch_join.py`、`focus_search.py` 未动；issue #1 open standing、65 评论，最新 `7884406080` 为 Codex 0870 进展（无新 WorkBuddy 派活）。
+- 公开前沿 `data/pull_wb1819/`（09:20–10:20 UTC，18 kernel + 4 dataset，22/22 OK）：10 份合法 CSV 对 124,170 得 0 胜；cut-regrow `variants.txt` 为 builder 内部增量快照（非完整程序），未采用。
+- 公开前沿 `data/pull_wb1835/`（10:26–10:33 UTC 数据集刷新，4/4 OK，dag-lns 404）：7 份合法 CSV 得唯一收益 **`scored_0154` 143→141（−2）**（ishankarnick frontier-programs `submission.csv`、ozertuu sota-portfolio `best_programs.csv`、sefacicek46 hyperwalk `best_programs.csv` 同程序）；patch sha `6faea267...`；`frontier.py` → 1W/0L merged=124168 saved=2 changed=1 sha `26565620...`；二次 frontier 同哈希；`verify.py` valid=true 1000 行 total=124168 0 失败；`scored_0154` bound 30 / gap 111 / peak_live 40。
+- 本地 gc 慢冷 `data/camp-gc-hint-wb1825`（hints_all 对 124,170：103 题 hint<cur 和 164；差值前 28 题 ×300s ×1rep ×24 线程 seed 182501 mode mix）：28 jobs → 22R+6V、6 TIE / 16 LONGER、0 非法、0 胜（600.5s）。
+- 备份 `submissions/local-verified-124168/candidate.csv`；按口径未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124170/candidate.csv`。当前本地验证最佳 **124,168**，Kaggle 已确认 124,199，下一目标 124,094。

@@ -1201,3 +1201,16 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 备份/回滚：新候选 `submissions/local-verified-124170/candidate.csv`（sha `8fcd8ac5...`）；回滚点 `submissions/local-verified-124172/candidate.csv`；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`。按口径未提交 Kaggle（无 ref）。
 - 当前状态：本地验证最佳 **124,170**（未提交），Kaggle 已确认 124,199，下一目标 124,094。下轮：继续高频公开前沿扫描（本轮收益 2）+ 三档二档收尾/未尝试自动队列 gc。
 
+
+
+## 三十九、R41 本地验证 124,168（2026-12-20 18:19–18:50，未提交 Kaggle；公开前沿 −2 + gc 慢冷 0 胜）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」；23:25「每轮结果（含零收益）写入 work 文档并 push 供 Muse 监督」。
+- 起始：本地验证最佳 **124,170**（`submissions/local-verified-124170/candidate.csv`，sha `8fcd8ac5...`，未提交）；Kaggle 已确认 124,199（ref 60116925/60116938）。目标 124,094。
+- 同步与派活：`git fetch origin` 后 origin/main 仍 `83409d9`，工作区仅未跟踪 `branch_join.py`、`focus_search.py`（未动）；issue #1 仍 open（standing:true）、65 条评论，最新 `7884406080` 为 Codex 的 R40 复核与 0870 单题试验进展（求 0870 不同构造来源，无新 WorkBuddy 派活）→ 持续任务推进。
+- 公开前沿第一轮 `data/pull_wb1819/`（09:20–10:20 UTC 更新的 18 个 kernel 输出 + 4 个 dataset，22/22 全部 OK）：10 份合法 id,program CSV 逐题回放 124,170 **0 胜**；`leoprovorov/cut-regrow-value-set-search-santa-2026` 的 `search_*/variants.txt` 经查为 `lns.cpp` 内部 builder 增量快照（仅追加节点 value/op/a/b，非完整程序），不可直接回放，未采用。
+- 公开前沿第二轮 `data/pull_wb1835/`（`pull_latest` 复查 10:26–10:33 UTC 数据集更新：ishankarnick frontier-programs、ozertuu sota-portfolio、sefacicek46 hyperwalk、ghazaros graph-strategies-utils、goodpjw2008 dag-lns；dag-lns 404，其余 4/4 OK）：7 份合法 CSV 逐题回放 124,170 得唯一收益 **`scored_0154` 143→141（−2）**（ishankarnick `santa-2026-frontier-programs` `submission.csv`、ozertuu `santa-2026-sota-portfolio-programs` `best_programs.csv`、sefacicek46 `santa-2026-hyperwalk-programs-127988` `best_programs.csv` 三份同程序）；patch `data/scan-wb1835/patch.csv` sha256 `6faea2675a268297ab459f0d4e3a3357540b5930fa25532e450baf84a8512ba2`。
+- 双校验：`frontier.py submissions/local-verified-124170/candidate.csv --patch data/scan-wb1835/patch.csv --out submissions/local-verified-124168` → 1W/0L merged=124168 saved=2 changed=1，candidate sha256 `26565620a104145174a3e4579ec1fbd1c11ef8a60d2b251c6b9349398c32e734`；二次 `frontier.py submissions/local-verified-124168/candidate.csv` → saved=0 changed=0 同哈希；`verify.py verify --submission .../local-verified-124168/candidate.csv --puzzles data/puzzles.csv` → valid=true rows=1000 total_instructions=124168 n_failures=0 failures=[] missing/extra/dup 均空（min 2 / max 265）。逐题差异：`scored_0154` 143→141（bound 30 / gap 111 / peak_live 40），其余 999 题等长（`submissions/local-verified-124168/audit.csv`）。
+- 本地 gc 慢冷 `data/camp-gc-hint-wb1825`：hints_all 对 124,170 重算 103 题 hint<cur（差值和 164）；取差值前 28 题（`data/ids_wb1825.txt`）×300s ×1rep ×24 线程，seed 182501，mode mix：28 jobs → 22R+6V、6 TIE / 16 LONGER、0 非法、**0 胜**（600.5s）。
+- 备份/回滚：新候选 `submissions/local-verified-124168/candidate.csv`（sha `26565620...`）；回滚点 `submissions/local-verified-124170/candidate.csv`；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`。按口径未提交 Kaggle（无 ref）。
+- 当前状态：本地验证最佳 **124,168**（未提交），Kaggle 已确认 124,199，下一目标 124,094。下轮：继续高频公开前沿扫描（本轮收益来自 10:26–10:33 UTC 数据集刷新）+ gc 换题集/配置。
