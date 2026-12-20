@@ -703,3 +703,13 @@
 - joint2 长+gap 146 题（池 23,838＝原 23,721 + Triwalk 117 变体）：档 A 1,168 窗（8×6s/extra160/f8/seed4801）**0 改善** 216.1s；档 B 50 题 200 窗（4×20s/extra240/f16/seed4811）**0 改善** 156.5s。
 - 双向单值试点（47 题、54 个 cost≥7 窗）：正向 F1 与逆向 `t=h op y` 求交 0 桥 **0 胜** 3.1s。
 - 状态：verify valid=true 1000 行 total=124166 0 失败；base 未变无新候选；未提交 Kaggle（无 ref），Kaggle 已确认仍 124,199；零收益已写 REPORT/ROUNDS 并 push，issue #1 简报，auto_state 更新。
+
+
+## R49（2026-12-21 02:19–02:45，本地验证 124,166→124,165，未提交；公开前沿 −1（scored_0150 154→153）+ 三表刷新 + CP-SAT 长预算 18 题 108 窗 0 胜 + 双向两步逆向桥 0 胜）
+
+- 起点/目标：本地验证 124,166（`submissions/local-verified-124166/candidate.csv`，sha `047bdf73...`），目标 124,094；origin/main `939b8f8`（与本地 `50968af` 树相同），`git reset --keep origin/main` 对齐；issue #1 open standing，无新评论。
+- 公开前沿 `data/pull_wb0221/`（12 kernel + 10 dataset 全下载，25 份合法 id,program CSV）：唯一收益 **`scored_0150` 154→153（−1）**（goodpjw2008 dag-lns `our_programs.csv`、ozertuu / sefacicek46 / viktorbarbarich best_programs 等 12 份同程序）；patch sha `6615784b...`；`frontier.py` → 1W/0L merged=124165 saved=1 changed=1 sha `395a0b55...`；二次 frontier 同哈希；`verify.py` valid=true 1000 行 total=124165 0 失败；仅 0150 变化（peak 46→48，ops 变），其余 999 题不变。
+- 三表刷新（`data/refresh_tables_wb124165.py` → `data/regwall_wb124165.json`）：**237 题 peak=48 / 329 题 ≥44**（124,166 为 236/329）；路由 237/111/652；ROUTING、TIER1、LEDGER 头部更新。
+- CP-SAT 长预算（`joint_search.py`，18 道 top hint-gap 题 × 6 窗 × 45s、extra 200、factors 12、seed 4901，池 23,838，18 并行 176.7s）：108 窗 → INFEASIBLE 91 / UNKNOWN 17，**0 改善**（old_cost 4–38，中位 16，和 1,882）。
+- 双向两步逆向桥 `data/wb_r49/bidir2.py`（同 18 题，仅 8 题共 10 个独占成本 ≥7 窗）：F1 与两层逆向 `t=g op y`、`g=h op z` 求交，**0 桥 0 胜**（1.7s）。
+- 状态：备份 `submissions/local-verified-124165/candidate.csv`（sha `395a0b55...`）；回滚点 `submissions/local-verified-124166/candidate.csv`；按口径未提交 Kaggle（无 ref），Kaggle 已确认最佳仍 124,199。当前本地验证最佳 **124,165**，下一目标 124,094。

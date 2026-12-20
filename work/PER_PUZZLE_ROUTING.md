@@ -1,9 +1,9 @@
-# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 124,166）
+# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 124,165）
 
-> 来源：`data/regwall_wb124166.json`（以 124,166 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-124166/candidate.csv`，SHA-256 `047bdf7366352f9ea7cdf2d6ab62d33fb8da739beea11a74297fafb24e80e89e`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
+> 来源：`data/regwall_wb124165.json`（以 124,165 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-124165/candidate.csv`，SHA-256 `395a0b55e8c4a6f82617c05c4d1f31fbf444273b9fc9f5531c2548fec67000f7`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
 > 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；全部只本地跑、未提交 Kaggle。
 
-刷新统计（基于 124,166）：max peak_live=48；**236 题顶满 48（register-bound）**、**329 题 ≥44**；与 124170 快照相比变化题：scored_0154 143→141（peak 36→40）、scored_0373 193→192（peak 48→46）、scored_0870 187→186（peak 47→48），逐题明细见 `data/regwall_wb124166.json`。
+刷新统计（基于 124,165）：max peak_live=48；**237 题顶满 48（register-bound）**、**329 题 ≥44**；与 124166 快照相比变化题：scored_0150 154→153（peak 46→48），逐题明细见 `data/regwall_wb124165.json`。
 
 | id | len | peak_live | register_wall | smooth1000/goals | route |
 |---|---:|---:|---|---:|---|
@@ -156,7 +156,7 @@
 | scored_0147 | 87 | 30 |  | 16/32 | 光滑数/Pollard-Rho（乘法侧） |
 | scored_0148 | 156 | 43 |  | 1/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0149 | 16 | 7 |  | 6/6 | 光滑数/Pollard-Rho（乘法侧） |
-| scored_0150 | 154 | 46 |  | 1/29 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0150 | 153 | 48 | Y | 1/29 | 窗口合成/精确打包（寄存器墙） |
 | scored_0151 | 26 | 11 |  | 9/10 | 光滑数/Pollard-Rho（乘法侧） |
 | scored_0152 | 103 | 33 |  | 6/32 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0153 | 91 | 30 |  | 3/28 | gc/triwalk 长预算 + 窗口改写 |
@@ -1008,4 +1008,4 @@
 | scored_0999 | 95 | 35 |  | 4/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_1000 | 218 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
 
-路由统计：共 1000 题；窗口合成/精确打包（寄存器墙，peak=48） 236 题；光滑数/Pollard-Rho（乘法侧，1000-光滑占比≥50%） 111 题；其余 653 题为 gc/triwalk 长预算 + 窗口改写。
+路由统计：共 1000 题；窗口合成/精确打包（寄存器墙，peak=48） 237 题；光滑数/Pollard-Rho（乘法侧，1000-光滑占比≥50%） 111 题；其余 652 题为 gc/triwalk 长预算 + 窗口改写。
