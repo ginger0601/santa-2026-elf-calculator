@@ -56,3 +56,22 @@ Bibi 每天抓一次最新最好的公开 baseline（公开前沿总量、榜首
 12. **整数关系 / 格约化 LLL**：对目标集找小系数整数关系，揭示隐藏线性结构（与隐藏基数检测互补：基数是乘法结构，整数关系是加法结构）。
 13. **库学习**（AbstractBeam）：从现有最佳程序中挖掘反复出现的子结构，抽成新「宏指令」加入搜索空间，缩短构造路径。
 执行：新增试点排在现有试点之后滚动进行；每条线 0 胜就换下一条，不停机等待。
+
+## 文献补充 v5（2026-12-20 03:25 一小时汇总后开线，ginger：试不出来就一直找）
+汇总口径：本地最佳 124,192（R25，commit 0518bb4，公开前沿 scored_0658 158→157，frontier+verify 双校验）；Kaggle 已确认 124,199（R20，未新提交）。隐藏基数强制 hub 17 题 0 胜（obj 均 ≥ 现行长度），gc radix 批次 0 胜；MCM-CP/e-graph/GA/SA/MCTS/神经引导/整数关系/库学习截至 03:25 尚无回报。无结构性降幅，按常设规则开 v5，不停机、不等每日 10:08。只本地跑、结果返回 Bibi、不提交 Kaggle。
+
+14. **GRASP 随机贪心构造 + 目标排序搜索**（Feo & Resende 1989）：下一步候选按「覆盖新目标数/离目标距离」打分，受限候选表（RCL）前 k 随机选，多起点+局部搜索；同时对目标构建顺序做排列搜索（交换/插入邻域+退火）。试点 50 题（长题优先），每题多起点与当前最佳比。来源：https://mauricio.resende.info/doc/sgrasp.pdf
+15. **精确窗口合成（SAT/SMT/CEGIS 式）**，区别于已 0 胜的 STOKE 随机 MCMC：问求解器「k 步内能否从 live-in 值集得到 live-out 值集」，k 从现窗口长度-1 往下试，UNSAT 证明窗口压不动，SAT 直接给更短窗口。先挑 live-in/live-out 各 ≤6 个值、窗口 8–14 步，用 CP-SAT/Z3 编码（值域剪枝、除法整除、减法严格大于）；试点 20 个窗口，回报 SAT/UNSAT/超时分布与实际降幅。来源：https://www.cs.cornell.edu/courses/cs6120/2025sp/blog/super-optimization/
+16. **乘法结构：光滑数/因子基指数向量构造**：目标分解到小素数因子基，写成指数向量，共享建因子基幂与乘积枢纽再拼目标；与整数关系（加法侧）互补。先统计 1000 题目标光滑度分布，挑光滑占比高的 20 题试点（因子基幂表+指数向量贪心/ILP 选枢纽）；光滑占比整体低则快速记 0 转下一条。来源：https://abstractopedia.org/domain-specific/smooth_number/
+
+执行：v5 三条按序开试点，与未回报的 v3/v4 线（MCM-CP/e-graph/GA/SA/MCTS/神经引导/整数关系/库学习）并行，不得串行等待；公开前沿高频扫描与 gc 长预算不停机。每条线回报：试了几题、总降幅、最大单题降幅、本地新最佳、阻塞（含 0 胜也要报）；借用注明来源/许可。队列纪律：一条 0 胜降优先级转下一条，队列空则 Bibi 补 v6。
+
+## 每日 baseline（2026-12-20 10:08，Bibi 抓取）
+- 我们当前：本地验证最佳 **124,182**（R31，commit 6029f81，frontier+verify 双校验，未提交、无回执）；Kaggle 已确认 **124,199**（R20 回执）。目标 124,094，差 88。提交口径不变：只本地跑、结果返回 Bibi、不提交 Kaggle。
+- 公开前沿：WorkBuddy R31 扫描（01:03–01:43 UTC）公开 kernel 标注档位 124,190/124,191，本地已领先约 8–9 条；公开搜索核实 sefacicek46《Beam-Dict Open Frontier | LB 124,191》与《HYPERWALK Pollard-Rho | LB 124,194》、boruikang《Live Intel & Frontier》均为 Apache-2.0。榜首量级仍按 ginger 口径约 11 万（今日无榜单直读，未独立核实）。
+- GitHub 开源：Howdysuper/santa-2026-elf-calculator 最新 commit 仍 2026-11-26、1234567890206h/santa-2026-tools 仍 2026-12-07，今日无新更新，不重复派已融部分。
+- 已试点无收益、不要重复：隐藏基数强制 hub 17 题 0 胜；peephole 2→1 / 3→2 全 1000 题 0 胜（R30）；gc hint 批次多轮 0 胜；program-pool 23,721 条 0 胜。
+- 今日新融入分析：
+  17. **Pollard-Rho 因子分解审计**（sefacicek46 HYPERWALK Pollard-Rho，Apache-2.0）：对大目标/中间值做 Pollard-Rho 分解找乘法拆分 y*z±u，与 v5 光滑数线合并试点——先统计可分解目标占比，挑 20 题量降幅；与已 0 胜的隐藏基数 hub 不同，这是乘法侧拆分不是加法基数强建。
+  18. **寄存器墙图谱 + 精确打包**（jinusun《Register Wall Atlas》，Apache-2.0；其 CP-SAT recombination 与「更短但装不进 48 寄存器」案例）：先做全 1000 题寄存器压力图谱，列出 register-bound 题（DAG 更短但分配失败），对这些题试区间图着色/精确 packer（如 deepios pack48_exact_algebraic，CC0）与源感知重组；预期收益集中在少数墙题，试点先报墙题清单与可压步数上界。
+- 执行：继续 10 分钟级公开前沿扫描；v5 三线（GRASP、精确窗口合成 SAT/SMT、乘法光滑数+Pollard-Rho）与未回报的 v3/v4 线（MCM-CP/e-graph/GA/SA/MCTS/神经引导/整数关系/库学习）并行，每条线回报试了几题、总降幅、最大单题降幅、本地新最佳、卡点（0 胜也要报）；新增寄存器墙图谱试点。全部只本地跑、回报 Bibi 一审、不提交 Kaggle；借用注明出处与许可证。
