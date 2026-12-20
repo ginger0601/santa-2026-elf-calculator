@@ -596,3 +596,13 @@
 - LLL 关系检测：988/1000 题命中（98.8%）、168,852 条 |c|max≤64 关系；构造 988 题中 945 题编译+回放合法（43 题寄存器压力 >48 未编译，0 超 4096），902 题用 17,959 条关系，0 胜 / 2 等长（0061、0676）/ 其余更长，平均 891.2 vs 125.6（`data/bibi-wb0638/lll_detect.json`、`lll_build.json`）。
 - 表刷新（基于 124,176 重算 peak_live）：`scored_0829` 157 步 peak_live 41→48 → **234 题 peak=48 / 328 题 ≥44**（原 233/327 不再成立）；`work/PER_PUZZLE_ROUTING.md`、`work/TIER1_RECORDS.md`、`data/regwall_wb0638.json` 已更新。
 - 当前最佳复核 frontier cv=124176 sha `5a7918e3...` + verify.py valid=true 1000 行 0 失败；无新候选、未提交 Kaggle（无 ref）。
+
+
+## R38（2026-12-20 15:19–15:40，本地验证 124,174，未提交；公开前沿 −2 + triwalk 二档加预算 0 胜 + Atakan 8 个全量 0 胜）
+
+- 起点/目标：本地验证 124,176（sha `5a7918e3...`，未提交）；目标 124,094；origin/main 仍 `c3f1191`、工作区干净；issue #1 open standing、61 评论、无新外部派活（最新 `7882130973` 为本自动化 R37 回报）。
+- 公开前沿 `data/pull_wb1520/`（06:38–07:18 UTC，14 kernel + 8 dataset 全 OK）：29 份合法 CSV 逐题回放 124,176，唯一收益 **`scored_0012` 168→166（−2）**（goodpjw2008 dag-lns `our_programs.csv` 等 14 份同程序）；patch sha `cae9d8cf...`；`frontier.py` → 1W/0L merged=124174 saved=2 changed=1 sha `4d3f9280...`；二次 frontier 同哈希；`verify.py` valid=true 1000 行 total=124174 0 失败；`pool.json` 23,721 程序 0 胜。
+- triwalk 二档加预算 `data/tier2_tri_wb1520.py`（上轮 45s 超时 49 题 ×120s ×25 线程，seed 152000+题号）：8 等长 / 41 仍超时，0 胜 0 非法（4m02s）。
+- Atakan 余下 8 个 ms 型优化器全 1000 题（base 124,174，400ms/job，12 jobs × batch 4）：block_rebuild / interface_relay / joint_interfaces / outside_alias / cumulative_sets / product_distance / reverse_bridges / tail_rollout 全部 1000 等长 0 胜 0 非法（`data/atakan-wb1520/`）。
+- 备份 `submissions/local-verified-124174/candidate.csv`；按口径未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124176/candidate.csv`。当前本地验证最佳 **124,174**，Kaggle 已确认 124,199，下一目标 124,094。
+
