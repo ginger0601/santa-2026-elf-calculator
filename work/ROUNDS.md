@@ -550,3 +550,23 @@
 - GRASP 试点：30 道最长寄存器墙题 ×1.2s，991 次重启，0 题在 300 步内覆盖目标，0 胜（`data/grasp_pilot_wb1130.json`）。
 - 路由表初版 `work/PER_PUZZLE_ROUTING.md`：gc/triwalk 658、寄存器墙窗口/打包 231、光滑/Pollard 111。
 - 未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124179/candidate.csv`。当前本地验证最佳 **124,177**，Kaggle 已确认 124,199，下一目标 124,094。
+
+
+## R34（2026-12-20 12:40–13:05，零收益轮，本地验证保持 124,177，未提交）
+
+- 起点/目标：本地验证 124,177（sha `f6acbe44...`，未提交）；目标 124,094；origin/main 快进 `b47fa66`→`db3a0d9`（`b47fa66` Codex 二审 R33 + cross_chain/PLAN 落地；`db3a0d9` review-04 一审 R27–R33）。issue #1 open standing、54 评论；新派活 `7879824421`（三档全扫协议）、`7879861416`/`7879936493`/`7880067335`（Codex 二审：寄存器统计修正、0870 新方法试点、首档覆盖/胜场回报）。
+- 公开前沿 `data/pull_wb1248/`（03:21–04:45 UTC，22 kernel + 6 dataset 拉取；`data/pull_wb1248/unz/` 解包）：23 份 kernel CSV + 11 份 dataset CSV 对 124,177 逐题回放 **0 胜**；program pool JSON 无新程序。
+- 三档全扫首档（`data/fullscan_tier1_wb1218.py`，父版 124,177，预算 3s/题/算法，1000 题 × 8 算法，全部真实运行，`data/tier1-wb1218/`）：
+  - `gc` 1000 题：301 等长 + 632 更长 + 67 值集（批耗时 267.3s，30 线程）；0 胜。
+  - `triwalk` 1000 题（30 线程，~105s）：914 等长 + 86 超时（3s 内无输出）；0 胜。
+  - `grasp` 1000 题：5 等长 + 4 更长 + 991 无解；0 胜。
+  - `cpsat_cg` 1000 题（16 进程，~150s）：1000 等长；0 胜。
+  - `radix_hub`：17 道隐藏基数缺失题强制 hub，17 等长或更长、983 不适用；0 胜。
+  - `rewrite` 1000 题 1000 等长；`splice` 1000 题 1000 等长；`peephole2` 1000 题 1000 等长；均 0 胜。
+  - 汇总 `data/tier1-wb1218/summary.json`：虚拟最佳总量 **124,177**（= 父版，joint_saved=0）；各算法独赢/并列胜场均 0。逐题表 `work/TIER1_RECORDS.md`（1000 行 × 8 算法状态/长度）。
+- 寄存器墙统计修正（Codex 二审 `7879936493`）：`data/regwall_wb1125.py` 在删目的节点前计入峰值，`frontier.peak_live` 全量交叉核对不一致数 **0**；修正后 **233 题 peak_live=48**、**327 题 ≥44**（原误报 231/324，漏 119 题各 1）。`work/PER_PUZZLE_ROUTING.md` 已按修正数据重生成（寄存器墙 233、光滑数 111、gc/triwalk 656）。
+- 0870 新方法试点（Codex `7880067335`，负结果）：`data/pilot_0870_wb1218.py` + `pilot_0870_ext_wb1218.py`：父版 187 步，锚点 `467406345672` 依赖 5 目标、独占 13 节点，保留值 S0 178 个；从 S0 一步正推得到 38,411 个候选 hub；其中仅 8 个能在 1–2 步内触达任一受影响目标，单 hub 最多覆盖 **2/5** 目标；单 hub 上界评估 0 个达到 <13 新节点（`data/pilot_0870_wb1218.json`、`data/pilot_0870_ext_wb1218.json`）。结论：单 hub 替换锚点链无法在 12 步内命中；下一步需允许 2 个以上共享 hub 联合覆盖，或换 0373/0251/0527/0729/0992 中边界更宽的题。
+- Bibi 四条候选线小目标试点（`data/newlines_pilot_wb1218.py` → `data/newlines_pilot_wb1218.json`，均无严格变短）：① Re-Pair 文法压缩 1000 题 14,666 条规则，但 Santa ISA 无宏指令，节省上界 62,431 仅为理论值不可兑现；② Knuth 最轻推导/超图 Dijkstra 选 20 道小目标题，16 题计算成功（4 题 max_target>2000 跳过），每目标树成本不含共享，仅上界，0 胜；③ 整数复杂度 DP（限制 `{+,*}`）50 题仅 16 题可算，算子集残缺仅作上界，0 胜；④ 最优加法链 l(n) Schönhage 下界 50 题中位亏空 183 步（忽略共享与起始值），界太松，0 胜。
+- 其它修复：`phase_summarize` 列表推导变量名 bug 修复；triwalk 空输出改记 `timeout`（原误记 error）。
+- 未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124177/candidate.csv`。文档 commit 见本轮推送；issue #1 回帖回报首档覆盖/胜场/虚拟最佳与方法试点负结果。
+- 当前：本地验证最佳 **124,177**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。

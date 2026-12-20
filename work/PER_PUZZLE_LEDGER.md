@@ -1,4 +1,5 @@
-# Santa 2026 逐题优化台账（C1 + C2 + C3 批次）
+> 当前最佳（本地验证，未提交 Kaggle）：**124,177**（`submissions/local-verified-124177/candidate.csv`，SHA-256 `f6acbe4499bc9277ac6b0f0b2ad1ccb634b5a86c3908bb54093c1b7d7f0739ac`；frontier 2W/0L + verify valid=true 1000 行 0 失败）。Kaggle 已确认最佳仍 124,199（ref 60116925/60116938，R20；按宝砸口径只本地跑、不提交）。
+> 逐题最新台账：`work/TIER1_RECORDS.md`（三档全扫首档 1000 题 × 8 算法，基于 124,177；首档 0 胜、虚拟最佳 124,177）与 `work/PER_PUZZLE_ROUTING.md`（寄存器墙修正 233 题 peak=48 / 327 题 ≥44）。本文件下方为 C1–C3 批次（124,209 时点）历史台账。
 
 > 当前最佳（Kaggle 已确认）：**124,209**（ref 60102473，COMPLETE，R17；`submissions/submitted-124209/candidate.csv`，SHA-256 `b9a8ef7705840214c2562a3beb286abb64f42e93a16fec3332ae8bcb91649c20`；frontier 1W/0L + verify valid=true 1000 行 0 失败）。
 > 历史折线：124,213 → 124,212（R14 `scored_0059` 123→122，公开） → 124,211（R15 `scored_0238` 129→128，公开） → 124,210（R16 `scored_0733` 86→85，公开 124,213 前沿） → **124,209**（R17 `scored_0757` 118→117，**本地 gc 长预算慢冷**）。
