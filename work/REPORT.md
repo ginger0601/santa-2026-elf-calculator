@@ -1055,3 +1055,19 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
   - 双校验：`frontier.py submissions/local-verified-124183/candidate.csv --patch data/scan-wb0945/patch.csv --out data/next-wb0945` → 1W/0L merged=124182 saved=1 changed=1 sha256 `b31330238650dcf1155d53cef521a192b75a0ffe0d12ffcdb2d2dcf7a46a5ee5`；二次 frontier 0 saved 同哈希；`verify.py` valid=true rows=1000 total=124182 n_failures=0（missing/extra/dup 均为空，min 2 / max 265）。
 - 备份：`submissions/local-verified-124183/candidate.csv`（sha `3bf4b0dd...`）、`submissions/local-verified-124182/candidate.csv`（sha `b3133023...`）；按口径未提交 Kaggle（无 ref）。回滚点：`submissions/local-verified-124185/candidate.csv`（R29 本地 124,185）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`（ref 60116925/60116938 COMPLETE）。
 - 当前状态：本地验证最佳 **124,182**（未提交；已领先公开整份前沿标注档位 124,190/124,191 约 8–9 条），Kaggle 已确认 124,199；下一目标保持 **124,094**（宝砸 00:44 修订）。后续继续 10 分钟级公开前沿扫描 + 本地定向慢冷/新构造器试点。
+
+
+## 三十、R32 本地验证 124,179（2026-12-20 10:28–10:52，未提交 Kaggle；持续响应 Bibi 紧急派活 7872304255 / v4 7872328197）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」；按 23:25 要求每轮结果写入 work 文档并 push，issue #1 简短回报供 Muse 监督。
+- 起点：本地验证最佳 **124,182**（`submissions/local-verified-124182/candidate.csv`，sha `b3133023...`，未提交）；Kaggle 已确认 124,199（ref 60116925/60116938 COMPLETE）。下一目标 124,094。
+- 同步与派活：`git fetch` 后 origin/main 仍 `6029f81`（无新提交），工作区仅未跟踪 `cross_chain.py` 未动；issue #1 仍 open（standing:true）、45 条评论，最新 `7878467598` 为本自动化 R31 回报，无新外部派活 → 持续任务继续推进。
+- 公开前沿扫描（收益，124,182→124,179）：`data/pull_wb1030/`（01:43 UTC 之后至 02:29 UTC 新 35 kernel + 7 dataset，全部 42 个目标 OK；公开整份标注档位已到 124,188/124,189/124,190）：
+  - kernel 含 gamerdsinghvi triwalk-live-annealing-lb-124-188、goodpjw2008 gap-guided-gpu-rebuild-lb-124-188、leoprovorov engine-race-triwalk-vs-value-set-lns、sefacicek46 beam-dict-open-frontier / hyperwalk-pollard-rho、ozertuu open-frontier-lb-124-189、boruikang live-intel-frontier-lb-124-190、dennis6886 public-merge、farshidamira opprime-six、jinusun register-wall-atlas、prvsiyan santa-is-not-happy、akibshaikh07 124-190、omralinovtllama 20-dead-ends、ghazaros error-chunk-merge、avazaku register-pressure-search 及多份 cosmorin 124-190/124-191 系列；
+  - dataset 含 goodpjw2008 dag-lns-programs（02:11）、ozertuu sota-portfolio-programs（02:12）、sefacicek46 hyperwalk-programs-127988（02:14）、ishankarnick frontier-programs（02:18）、leoprovorov ice-and-fire-programs（02:27）、boruikang leaderboard-and-baseline-intel（02:02）、ghazaros program-pool（01:57）。
+  - 30 份合法 id,program CSV 对 124,182 逐题回放 → 3 题更短省 3：**`scored_0229` 132→131**（goodpjw2008 dag-lns `our_programs.csv` 等多份同程序）、**`scored_0290` 131→130**（ozertuu sota-portfolio `best_programs.csv`）、**`scored_0673` 152→151**（goodpjw2008 gap-guided-gpu-rebuild-lb-124-188 `submission.csv`）；patch `data/scan-wb1030/patch.csv` sha256 `729ecf2a8dece7d4535dbd23962f648cb8b037c1627b2e39965c1b807bd4ea0b`。
+  - program-pool `pool.json` 23,721 条程序对 124,182 0 胜 0 非法。
+  - 双校验：`frontier.py submissions/local-verified-124182/candidate.csv --patch data/scan-wb1030/patch.csv --out data/next-wb1030` → 3W/0L merged=124179 saved=3 changed=3 sha256 `1160961f5bd29029116184275d14fd1f0beb573b6ec7f68a1e310f06b6307e31`；二次 frontier 同哈希；`verify.py` valid=true rows=1000 total=124179 n_failures=0（missing/extra/dup 均为空，min 2 / max 265）。
+- 本地 gc 慢冷 `data/camp-gc-hint-wb1030`（提示差值 top28 题 `data/ids_wb1030.txt`：0993 gap6、0508/0257 gap5、0580/0494/0204 gap4 等 × gc.exe 300s × 28 线程 × 1 rep，seed 1030001，base 124,179，mode mix）：28 jobs、22 R + 6 V、0 非法、0 胜（335.8s）。提示表对 124,179 仍 105 道 hint<cur、差值合计 159。
+- 备份：`submissions/local-verified-124179/candidate.csv`（sha `1160961f...`）；按口径未提交 Kaggle（无 ref）。回滚点：`submissions/local-verified-124182/candidate.csv`（R31 本地 124,182）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`（ref 60116925/60116938 COMPLETE）。
+- 当前状态：本地验证最佳 **124,179**（未提交；领先公开整份标注档位 124,188/124,190 约 9–11 条），Kaggle 已确认 124,199；下一目标保持 **124,094**（宝砸 00:44 修订）。后续继续 10 分钟级公开前沿扫描 + 本地定向慢冷/新构造器试点。

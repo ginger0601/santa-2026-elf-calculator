@@ -529,3 +529,13 @@
 - 01:43 UTC 复查：kernel 最新仍 01:40（cosmorin），dataset 仅 dag-lns 01:43 更新（已并扫），无更多新输出。
 - 未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124185/candidate.csv`、`submissions/local-verified-124183/candidate.csv`。
 - 当前：本地验证最佳 **124,182**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
+
+
+## R32（2026-12-20 10:28–10:52，本地验证 124,179，未提交）
+
+- 起点/目标：本地验证 124,182（sha `b3133023...`，未提交）；目标 124,094；origin/main `6029f81` 无新提交，仅未跟踪 `cross_chain.py` 未动；issue #1 open standing、45 条评论无新外部派活（最新 `7878467598` 为自身 R31 回报）。
+- 公开前沿 `data/pull_wb1030/`（01:43–02:29 UTC 新 35 kernel + 7 dataset，42 目标全部 OK；公开整份标注档位 124,188/124,189/124,190）：30 份合法 CSV 对 124,182 → 3 胜省 3：`scored_0229` 132→131（goodpjw2008 dag-lns our_programs.csv 等）、`scored_0290` 131→130（ozertuu sota-portfolio best_programs.csv）、`scored_0673` 152→151（goodpjw2008 gap-guided-gpu-rebuild-lb-124-188 submission.csv）；patch sha `729ecf2a...`；frontier 3W/0L merged=124179 sha `1160961f...`；二次 frontier 同哈希；verify.py valid=true 1000 行 total=124179 0 失败。备份 `submissions/local-verified-124179/`。
+- program-pool `pool.json` 23,721 条程序对 124,182 0 胜 0 非法。
+- 本地 gc 慢冷 `data/camp-gc-hint-wb1030`（提示差值 top28 题 ×300s ×28 线程 ×1 rep，seed 1030001，base 124,179，mode mix）：28 jobs/22 R + 6 V、0 非法、0 胜（335.8s）；提示表对 124,179 仍 105 道 hint<cur、差值和 159。
+- 未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124182/candidate.csv`。
+- 当前：本地验证最佳 **124,179**（未提交），Kaggle 已确认 124,199，下一目标 **124,094**。
