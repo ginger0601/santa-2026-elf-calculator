@@ -657,3 +657,12 @@
   5. Chebyshev 审计：测试 67,518 个值，13 次命中 / 10 题，全为低阶平凡值（1/2/3 与 T_2(2)=7），高阶复合 0 命中 → 关闭；**0 胜**。
   6. 共享网格-残差双层：网格点中位 295；步数均值 1,293.7（min 2 / max 2,916；总 1,293,689）；**1000/1000 编译并回放合法**，5 等长；**0 胜**。
 - 双校验/状态：`verify.py verify` → valid=true 1000 行 total=124168 0 失败；无新候选、`frontier.py` saved=0 同哈希 `26565620...`；按口径未提交 Kaggle（无 ref）；工作文档 commit + push 成功；issue #1 回帖；auto_state 已更新。本地验证最佳 **124,168**，Kaggle 已确认 124,199，下一目标 124,094。
+
+## R44（2026-12-20 22:18–22:35，本地验证 124,168→124,166，未提交；吸收 Codex 0870+0373 两题补丁 joint2 并独立双验、回填三表）
+
+- 起点/目标：R43 本地验证 124,168（`submissions/local-verified-124168/candidate.csv`，sha `26565620...`，未提交）；目标 124,094。`git fetch origin` 时 TLS 抖动、重试后 HEAD 已由 Codex 推至 `34c9b48`（0870 与 0373 各省一步，补齐 branch_join.py / focus_search.py / tail_join.py / tests）；工作区干净。issue #1 open standing，新派活为 Codex 评论 `7888115091`（0870 187→186，补丁 `data/codex0870/s33plus.csv`）与 `7888204129`（两题补丁 `data/codex0870/joint2.csv`，要求 WorkBuddy 独立双验、按最新最佳逐题合并并回填台账）。
+- 补丁核验：`data/codex0870/joint2.csv` n=2 / length=378 / sha `2e333c7275443ef67df719cb4c213c3969b2866f3db92c2dd63949395326af33`（与 Codex 声明一致）。
+- 双校验：`python frontier.py submissions/local-verified-124168/candidate.csv --patch data/codex0870/joint2.csv --out submissions/wb-verified-124166` → `2W/0L incremental_saved=2 merged=124166 saved=2 changed=2`，verified n=1000 cv=124166 sha `047bdf7366352f9ea7cdf2d6ab62d33fb8da739beea11a74297fafb24e80e89e`（与 `submissions/codex-joint-124166/candidate.csv` 字节相同）；`verify.py verify --submission ... --puzzles data/puzzles.csv` → valid=true rows=1000 total_instructions=124166 failures=[] n_failures=0、ID 完整无重复（min 2 / max 265）。
+- 改动两题（逐题对拍 124,168）：`scored_0870` 187→186（-1，peak_live 47→48）、`scored_0373` 193→192（-1，peak_live 48→46）；其余 998 题程序逐字节相同。注：program 单元格字符串长度反增（0870 2596→2651、0373 2736→2785 字符）系寄存器重编号后两位数寄存器位宽变化，指令数确各减 1。
+- 台账回填（`data/refresh_tables_wb124166.py` → `data/regwall_wb124166.json`）：按 124,166 全 1000 题重算 peak_live，**236 题 peak=48 / 329 题 ≥44**（与 124,170 快照持平；变更题相对 124,170 为 0154 143→141、0870 187→186、0373 193→192）；路由 236 / 111 / 653；`work/PER_PUZZLE_ROUTING.md`、`work/TIER1_RECORDS.md`、`work/PER_PUZZLE_LEDGER.md` 头部已刷新至 124,166。一级快照 `mismatch_vs_frontier=3` 即上述三题。
+- 备份/状态：`submissions/local-verified-124166/candidate.csv`（sha `047bdf73...`）、`submissions/wb-verified-124166/`；回滚点 `submissions/local-verified-124168/`；按宝砸口径未提交 Kaggle（无 ref），Kaggle 已确认仍 124,199。本地验证最佳 **124,166**，下一目标 124,094。
