@@ -578,3 +578,11 @@
 - 三档二档 triwalk（`data/tier2_tri_wb1250.py`，`data/tier2-wb1250/records_triwalk.jsonl`）：首档 3s 超时的 86 题 ×45s、seed 125000+题号、30 线程、wall 136s → 37 等长 / 49 仍超时，0 胜 0 非法。
 - gc 慢冷 `data/next-015-wb1250`：hints_all 对 124,177 有 104 题 hint<cur（和 166），取 top24 差值题 ×300s ×24 线程 seed 125001（previous=engines/7，donor=v221）→ 24 jobs / 20 replayed / 0W-17L / 0 非法，merged=124177 saved=0（319s）。
 - 未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124177/candidate.csv`。当前本地验证最佳 **124,177**，Kaggle 已确认 124,199，下一目标 124,094。
+
+
+## R36（2026-12-20 13:18–13:52，本地验证 124,176，未提交；前沿 1 胜 + Atakan 全量试点 0 胜）
+
+- 起点/目标：本地验证 124,177（sha `f6acbe44...`，未提交）；目标 124,094；origin/main 仍 `af2e720`、工作区干净；issue #1 open standing、56 评论、无新外部派活（最新 `7880877404` 为本自动化 R35 回报）。
+- 公开前沿 `data/pull_wb1318/`（05:00–05:20 UTC 新 6 kernel + 5 dataset 全部 OK，16 份合法 CSV）→ 唯一收益 **`scored_0829` 158→157**（goodpjw2008 dag-lns `our_programs.csv` 等 9 份同程序），patch sha `5732a345...`；frontier 1W/0L merged=124176 sha `5a7918e3...`；二次 frontier 同哈希 + verify.py valid=true 1000 行 total=124176 0 失败。追加 `data/pull_wb1332/`（3 个新 kernel，2 份 CSV）仅重复同一程序，0 新胜。
+- Atakan 优化器试点（Apache-2.0，goodpjw2008 数据集 `atakan_optimizers/`，RedPanda MinGW g++ 11.4 编译 17 个到 `data/atakan_bin/`，驱动 `data/atakan_run_wb1318.py`）：elf_multiplier_frontier（`8 4200 9 10 9 {salt} 1500`，16×4，82.7s）1000 等长 0 胜；elf_interface_closure（`90 26 7 {salt} 4150`，16×2，97.5s）1000 等长 0 胜；均 0 非法。
+- 备份 `submissions/local-verified-124176/candidate.csv`（sha `5a7918e3...`）；未提交 Kaggle（无 ref）；回滚点 `submissions/local-verified-124177/candidate.csv`。当前本地验证最佳 **124,176**，Kaggle 已确认 124,199，下一目标 124,094。

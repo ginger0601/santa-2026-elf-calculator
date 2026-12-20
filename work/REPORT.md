@@ -1124,3 +1124,21 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 提示差值题 gc 慢冷（`data/next-015-wb1250`）：`data/watch/hints_all.csv` 三列提示对 124,177 有 104 题 hint<cur（差值和 166），取差值最大的 **24 题**（gap 6→2：0993/0508/0257/0117/0580/0494/0204/0876/0840/0725/0594/0448/0442/0400/0090/0965/0964/0944/0905/0859/0826/0788/0748/0729）× 300s ×24 线程，seed 125001，previous=`data/engines/7/submission.csv`，donor=`data/engines/v221/submission.csv`：24 jobs、20 replayed、**0W/17L**、0 非法，merged=124177 saved=0（319s）。
 - 结果：本轮 0 严格变短，无新候选；按口径未提交 Kaggle（无 ref）。备份/回滚点仍 `submissions/local-verified-124177/candidate.csv`；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`。
 - 当前状态：本地验证最佳 **124,177**（未提交），Kaggle 已确认 124,199，下一目标 124,094。下轮：二档继续覆盖其余算法（gc 等长题/45s 仍超时 49 题加预算）、保持 10 分钟级公开前沿扫描。
+
+
+## 三十四、R36 本地验证 124,176（2026-12-20 13:18–13:52，未提交 Kaggle；公开前沿 + Atakan 优化器全量试点）
+
+- 口径：宝砸 2026-12-19 22:07 / 23:40「只本地跑、不提交 Kaggle」；23:25「每轮结果（含零收益）写入 work 文档并 push 供 Muse 监督」。
+- 起始：本地验证最佳 **124,177**（`submissions/local-verified-124177/candidate.csv`，sha `f6acbe4499bc9277ac6b0f0b2ad1ccb634b5a86c3908bb54093c1b7d7f0739ac`，未提交）；Kaggle 已确认 124,199（R20，ref 60116925/60116938）。目标 124,094。
+- 同步与派活：`git fetch origin` 后 origin/main 仍 `af2e720`，工作区干净；issue #1 仍 open（standing:true）、56 条评论，最新 `7880877404` 为本自动化 R35 回报，无新外部派活 → 持续任务推进。
+- 公开前沿扫描（收益，124,177→124,176）：`data/pull_wb1318/`（05:00–05:20 UTC 新 6 kernel + 5 dataset 全部下载 OK：dennis6886 public-merge、ozertuu open-frontier-lb-124-184、sefacicek46 beam-dict / hyperwalk-pollard-rho-lb-124-184、goodpjw2008 gap-guided-gpu-rebuild-lb-124-184、boruikang live-intel-frontier-lb-124-185；dataset：ishankarnick frontier-programs（05:16:36）、goodpjw2008 dag-lns-programs（05:12:54）、ozertuu sota-portfolio-programs、sefacicek46 hyperwalk-programs-127988、boruikang leaderboard-and-baseline-intel）：
+  - 16 份合法 id,program CSV 逐题回放 124,177 → 唯一收益 **`scored_0829` 158→157**（goodpjw2008 dag-lns `our_programs.csv`，ozertuu `best_programs.csv`、sefacicek46、boruikang、dennis6886 等 9 份文件同程序）；patch `data/scan-wb1318/patch.csv` sha256 `5732a34550aeb0c0128524d984286c0c479099765bd3d2cbcff80ac1e104c2f4`。
+  - 追加前沿 `data/pull_wb1332/`（05:20–05:27 UTC 新 3 kernel：prvsiyan/santa-is-not-happy、farshidamira/opprime-six-public-programs-in-1-place、cosmorin/santa-2026-world-1-public-exact-124-184，全部 OK，2 份合法 CSV）确认仅重复同一 `scored_0829` 程序，对 124,176 无新增收益。
+  - 双校验：`frontier.py submissions/local-verified-124177/candidate.csv --patch data/scan-wb1318/patch.csv --out data/next-wb1318` → 1W/0L merged=124176 saved=1 changed=1 sha256 `5a7918e3bd629b566c21d532b715bb0cee95da138db87c5feabd9ec6548e9117`；二次 `frontier.py data/next-wb1318/candidate.csv` 同哈希 0 变；`verify.py verify --submission D:/space/codex/data/next-wb1318/candidate.csv --puzzles data/puzzles.csv` → valid=true rows=1000 total=124176 n_failures=0（missing/extra/dup 均为空，min 2 / max 265）。
+- 新算法试点（Atakan Aldemir「Santa 2026 | Joint Recipes for Large Puzzles」公开优化器，Apache-2.0，来自 goodpjw2008 dag-lns-programs 数据集 `atakan_optimizers/`，仅本地编译使用并注明出处）：
+  - 工具链：用 `/d/Program Files/RedPanda-Cpp/mingw64/bin/g++.exe`（g++ 11.4.0）编译 17 个 optimizer 源码（elf_multiplier_frontier、elf_interface_closure、elf_shared_synthesis、elf_window、elf_whole_graph、elf_global_schedule、elf_congruence_generated、elf_cumulative_sets、elf_multiplier_lanes、elf_interface_relay、elf_joint_interfaces、elf_block_rebuild、elf_outside_alias、elf_product_distance、elf_reverse_bridges、elf_tail_rollout、elf_target_blocks）到 `data/atakan_bin/`（运行需 MinGW bin 在 PATH 提供 libstdc++-6.dll）；驱动 `data/atakan_run_wb1318.py`（编码/回放均走 frontier.replay，严格变短才计胜）。
+  - `elf_multiplier_frontier`（args `8 4200 9 10 9 {salt} 1500`，16 jobs × batch 4，wall 82.7s）：全 1000 题、1000 等长、0 胜、0 非法。
+  - `elf_interface_closure`（args `90 26 7 {salt} 4150`，16 jobs × batch 2，wall 97.5s）：全 1000 题、1000 等长、0 胜、0 非法。
+  - 结论：该公开工具箱以其公开 124,184 档位为目标，对本地 124,176 基线无严格变短收益（其余 15 个已编译二进制未跑全量，留待下轮按需挑选）。
+- 备份/回滚：新候选备份 `submissions/local-verified-124176/candidate.csv`（sha `5a7918e3...`）；按口径未提交 Kaggle（无 ref）。回滚点 `submissions/local-verified-124177/candidate.csv`（R33 本地 124,177）；Kaggle 回滚点 `submissions/submitted-124199/candidate.csv`（ref 60116925/60116938 COMPLETE 124,199）。
+- 当前状态：本地验证最佳 **124,176**（未提交），Kaggle 已确认 124,199，下一目标 124,094。下轮：二档覆盖剩余 triwalk 超时 49 题 + 继续 10 分钟级前沿扫描 + 选跑其余 Atakan 优化器 / 新算法线。
