@@ -97,13 +97,14 @@ def survivors(goals, reach, mask):
     return mask
 
 
-def rescued(h, pairs, goals, reach, allowed, uses):
+def rescued(h, pairs, goals, reach, allowed, uses, minimum=2):
+    """Return viable single deletions. Use minimum=1 for equal-cost swaps."""
     # h must first be built without using itself. Compute all possible
     # new outputs, including recovery of one pair using another pair.
     made = 0
     for a, b in pairs:
         made |= reach[a] & reach[b]
-    if made.bit_count() < 2:
+    if made.bit_count() < minimum:
         return 0
     links = list(pairs) + [(b, a) for a, b in pairs if a != b]
     for v in (h + h, h * h):
@@ -119,7 +120,7 @@ def rescued(h, pairs, goals, reach, allowed, uses):
     affected = 0
     for mask in changed.values():
         affected |= mask
-    if affected.bit_count() < 2:
+    if affected.bit_count() < minimum:
         return 0
     trial = reach.copy()
     trial[h] = made
