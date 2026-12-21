@@ -1522,3 +1522,13 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **扩池 joint2**：`data/wb_r66/pool.json` 32,280→35,561（+3,281：JSON 1,334 + CSV 1,947，sha `bada5774...`）；最长 24 题 × 4 窗 × 12s × extra140 × f8 × seed6601，24 并行 wall 179.2s，24/24 rc=0 `Improved 0`（`joint.log` sha `32b59312...`）。
 - **三表刷新**：wall 234（原 233）、>=44 327（原 326）、max 48、mismatch 1；变化 0660 长度 161→159、peak 42→48；路由 234/111/655。`work/REPORT.md` 六十二节 + `work/ROUNDS.md` R66 + 三表。
 - **五模块**：1 验证器：无代码改动，新候选双验通过 -2。2 后优化器：无改动（R64 停线）。3 构造器：无改动（R64 停线）。4 重组：前沿吸收 1 题 -2，joint2 0 胜。5 分析器：三表刷新至 124,142。
+
+## 六十三、R67 公开前沿轮询 + 扩池 joint2 长题搜索：本地验证 124,142→124,139（-3；2026-12-22 07:19–07:45，未提交 Kaggle）
+
+- **派活与口径**：`git fetch origin` 正常，origin/main `64fc6da`（R66）与本地一致，工作区干净；issue #1 open standing，无新评论（最新 `7927083864`；R66 在同机先行落盘但尚未回帖/更新 auto_state，本轮一并补齐）。按 Bibi `7918542884` 继续：前沿轮询为主力、只本地跑、未到 200 名线 123,967 不提交 Kaggle。本地验证最佳 124,142→**124,139**（较 R65 的 124,144 累计 -5），距线差 172；Kaggle 已确认最佳仍 124,199（ref 60116938 COMPLETE）。
+- **公开前沿 `data/wb_r67/`**（窗口 2026-12-21 22:19 UTC 后：16 kernel + 9 dataset，25/25 下载 OK）：49 份 >=1KB CSV、31 份合法 `id,program` 逐题回放父版 124,142，得 **3 题唯一更短**（均 `alexchilton/santa-2026-rudolph-programs/rudolph_programs.csv`，多份新公开 submission 同程序）：`scored_0860` 129→128、`scored_0878` 139→138、`scored_0900` 147→146，合计 **-3**；patch `data/wb_r67/patch.csv` sha `de5944a43637d479...`。
+- **双校验**：`frontier.py submissions/local-verified-124142/candidate.csv --patch data/wb_r67/patch.csv --out submissions/local-verified-124139` -> `3W/0L incremental_saved=3 merged=124139`，sha256 `2939c1c3a6bde1392a757c35d23eaffc3fb534102fbd9a32065170985217462e`；二次 `frontier.py submissions/local-verified-124139/candidate.csv --out data/wb_r67/recheck` -> saved=0 changed=0 同哈希；独立 `verify.py` valid=true、rows=1000、total_instructions=124139、failures=[]、n_failures=0、missing/extra/dup=[]、min_instr=2、max_instr=265。
+- **扩池 joint2**：`data/wb_r67/pool.json` 35,561→35,570（+9 去重，sha `3aeeb704...`）；最长 24 题 × 4 窗 × 12s × extra140 × f8 × seed6701，24 并行 wall 183.8s，24/24 rc=0 `Improved 0`（`joint.log` sha `99a782ce...`）。
+- **三表刷新**：`data/refresh_tables_wb124139.py` -> `data/regwall_wb124139.json`：max peak_live=48、wall 234（持平）、>=44 326、mismatch 3；变化 0860 129→128 峰 32→38、0878 139→138 峰 43→36、0900 147→146 峰 44→37；路由 234/111/655。`work/PER_PUZZLE_LEDGER.md` 头部同步至 124,139。
+- **五模块**：1 验证器：无代码改动，新候选 frontier+verify 双验通过 -3。2 后优化器：无改动（R64 停线）。3 构造器：无改动（R64 停线）。4 重组：公开前沿吸收 3 题 -3，joint2 0 胜。5 分析器：三表刷新至 124,139。
+- **状态**：本地验证最佳 **124,139**（`submissions/local-verified-124139/candidate.csv`），回滚 124,142（`a185ec1a...`）；未提交 Kaggle、无 submitted 备份。下轮继续高频公开前沿轮询 + 新池/换种子 joint2；长预算按 gap；helper/recipe 排后。
