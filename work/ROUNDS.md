@@ -829,3 +829,10 @@
 - 存量考古：`data/` 4,851 份 ≥1KB CSV / 2,162 份合法 id,program（9.49s）对照 124,154 仅命中本轮 7 题，历史存量 0 额外更短。gap 长预算：top-16 hint_gap 题（0993/0117/0508/0257/0580/0494/0204/0840/0400/0594/0725/0448/0876/0090/0442/0729）gc 150s/题×16 线程 seed6201 → 14 回放、0W/11L、0 改善。
 - 三表刷新：`data/regwall_wb124146.json` sha `6a6656b6...`，max=48、wall 234、≥44 326（原 328）、mismatch 7；路由 234/111/655；LEDGER/ROUTING/TIER1 刷至 124,146。五模块：验证器/后优化器/构造器无代码改动，重组 7 题 −8，分析器刷表+审计。
 - 记录：work/REPORT.md 五十八节 + work/ROUNDS.md R61/R62 + 三表；issue 评论待发；auto_state 更新（handled comments 7918542884、7918580641）。下轮继续前沿轮询 + 存量深挖，gap 长预算；helper/recipe 排后；0 胜换方法。
+
+## R63（2026-12-22 01:19–02:05，零收益；本地验证最佳保持 124,146，未提交 Kaggle；分析器重算 170 题/273 步，0993 整题重组 CP-SAT A/B 均 INFEASIBLE）
+
+- 派活与同步：`git fetch origin` 正常，origin/main `d5e83f2`（R62）与本地一致，工作区干净；issue #1 open standing，最新评论仍 `7919168305`，无新派活。按 Codex `7919015791` 与 PLAN.md（`cbb1e9c`）先重算分组再串行试点；只本地跑，未提交 Kaggle（本地最佳 124,146 sha `ec3473f2...`，回滚 124,154 `c9ad75e8...`；Kaggle 已确认 124,199）。
+- 分析器：`data/analyze_hints_wb124146.py` 重算四源提示（哈希 `2eb005e6259c`/`9ded99084231`/`ca9186a39eb3`/`7687c0dc4e49`）合并差额：**170 题/273 步**（差1 107、差2 38、差≥3 25；来源增量 98/158、78/108、5/7、0/0），`data/hints_merged_wb124146.json` sha `ea4431b8...`。差额≥2 共 **63 题/166 步**，名单与 PLAN 一致。`data/lowpeak_wb124146.py` 扫 wb_r61 池 32,280 程序：峰48 有等长低峰解 **36**、峰<48 **16**、峰48 无解 **11**（36/16/11 与 PLAN 同；48 题同取值集，0494/0536/0826 取值集不同），`data/lowpeak_r63.json` sha `ff39776a...`。`work/TIER1_RECORDS.md` 加 `merged_hint_gap` 列（1000 行），新增 `work/ANALYZER_R63.md`。
+- ④ 重组首题 0993：新增 `solvers/workbuddy/full_recombine.py`（sha `6ed4d82f...`）；人工回归 2 步正例 + 循环假解 INFEASIBLE 通过（`data/wb_r63_regress.json` sha `3554c37c...`）。0993（L=193，10 份合格程序/7 取值集/8 算式图）：A 2 程序/2 图/376 边 INFEASIBLE 0.077s；B 10 程序/8 图/458 边 INFEASIBLE 0.149s；CPU 0.062/0.172s；无超时/无排程失败。上界放宽到 L 复测 B 得 OPTIMAL 193，证明模型可回放父版且 ≤192 不可达（`data/wb_r63/scored_0993_recombine.json` sha `661e33e1...`）。两组零胜，按 PLAN 停该方向，不扩余题。
+- ②后优化/③构造/验证器：未改、未测。状态：本地最佳保持 124,146，回滚 124,154；提交 0 次、无新 backup。下轮：② 0117 等价替换+2→1 A/B（20s×8 上限），③ 0992 强制倒放回归，批次间合并新公开版本。
