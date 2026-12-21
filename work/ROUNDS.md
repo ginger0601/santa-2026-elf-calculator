@@ -742,3 +742,13 @@
 - 三表刷新：`data/refresh_tables_wb124161.py` → `data/regwall_wb124161.json`：**236 题 peak=48 / 330 题 ≥44**（原 237/330），路由 236/111/653；ROUTING、TIER1、LEDGER 头部更新。
 - joint2 扩池：`data/wb_r53/pool.json` 27,978 → **29,474 条**（+1,496 去重，sha b758ea1d...）；`data/wb_r53/run_joint.py` 24 题×4 窗×12s×extra120×factors6×seed5301，24 并行 52.6s → 96 窗 INFEASIBLE 82 / UNKNOWN 14，**0 改善**（old_cost 5–36、和 1,802）。
 - 状态：备份 `submissions/local-verified-124161/candidate.csv`（sha `bf63064b...`）；回滚点 `submissions/local-verified-124163/candidate.csv`（sha `81acfa1a...`）；未提交 Kaggle（无 ref）。当前本地验证最佳 **124,161**，下一目标 124,094。
+
+
+## R54（2026-12-21 08:24–08:40，本地验证 124,161→124,160，未提交；公开前沿 −1（scored_0353 135→134）+ 三表刷新 + joint2 扩池 30,088 条 25 题 100 窗 0 改善）
+
+- 起点/目标：本地验证 124,161（`submissions/local-verified-124161/candidate.csv`，sha `bf63064b...`），目标 124,094；`git fetch origin` 正常，origin/main `9f84e2f`（R53）与本地一致，工作区干净；issue #1 open standing，无新评论（最新 `7894845749`）。按口径只本地验证未提交 Kaggle（Kaggle 已确认最佳仍 124,199）。
+- 公开前沿 `data/pull_round54/`（窗口 2026-12-20 23:15 UTC 后；39 kernel + 10 dataset，49/49 下载成功）：40 份合法 `id,program` CSV 逐题回放 124,161，唯一收益 **`scored_0353` 135→134（−1）**（goodpjw2008 dag-lns-programs `our_programs.csv`）；patch `data/scan-wb54/patch.csv` n=1 length=134 sha `21ab0e8c...`；cuts.csv prog0/prog1 + pool.json 0 更短。
+- 双校验：`frontier.py`（124,161 + patch）→ 1W/0L merged=124160 saved=1 changed=1 sha `df3d8698acd711017ba1ef4e18688db122f666a222ff62294f56bfcaf26d79da`；二次 frontier `124160 saved=0 changed=0` 同哈希；`verify.py` valid=true rows=1000 total=124160 failures=[] n_failures=0。改动：0353 peak 40→44（−52/+48/*34//1 → −48/+48/*37//1）。
+- 三表刷新（`data/refresh_tables_wb124160.py` → `data/regwall_wb124160.json`）：**236 题 peak=48 / 331 题 ≥44**（原 236/330），路由 236/111/653；ROUTING、TIER1、LEDGER 头部更新。
+- joint2 扩池：`data/wb_r54/pool.json` 29,474 → **30,088 条**（+614 去重）；`data/wb_r54/run_joint.py` 25 题×4 窗×12s×extra120×factors6×seed5401，24 并行 46.8s → 100 窗 INFEASIBLE 83 / UNKNOWN 17，**0 改善**（old_cost 5–40、和 1,855）。
+- 状态：备份 `submissions/local-verified-124160/candidate.csv`（sha `df3d8698...`）；回滚点 `submissions/local-verified-124161/candidate.csv`（sha `bf63064b...`）；未提交 Kaggle（无 ref）。当前本地验证最佳 **124,160**，下一目标 124,094。
