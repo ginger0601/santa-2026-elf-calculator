@@ -1512,3 +1512,13 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **三表刷新**：`data/refresh_tables_wb124144.py` → `data/regwall_wb124144.json`：max peak_live=48、**233 题 peak=48（原 234）**、**326 题 ≥44（持平）**、mismatch 2（即本轮两题）；变化：0257 peak 48→45（长度 171→170）、0860 peak 42→32（130→129）；路由 **233/111/656**；`work/PER_PUZZLE_ROUTING.md`、`work/TIER1_RECORDS.md`（保留 merged_hint_gap 列）、`work/PER_PUZZLE_LEDGER.md` 头部刷新至 124,144。
 - **五模块**：1 验证器：无代码改动，新候选 frontier+verify 双验通过，总分 −2。2 后优化器：无改动（R64 已按停线停）。3 构造器：无改动（R64 已按停线停）。4 重组：公开前沿轮询 **2 题 −2**（0257/0860，alexchilton rudolph_programs）；l9_lineages 696 与 program-pool 23,733 程序 0 更短。5 分析器：刷新三表至 124,144（墙 233/近墙 326/路由 233/111/656）。
 - **状态与下一步**：本地验证最佳 **124,144**（`submissions/local-verified-124144/candidate.csv` sha `0e42d96c...`），回滚 124,146（`ec3473f2...`）；未提交 Kaggle（无 ref），未创建 `submissions/submitted-*` 备份。下轮：继续约 10 分钟级公开前沿轮询（公开整份已 124,152/124,153，单题仍可能有更短）+ 存量深挖，长预算按 gap；helper/recipe 仍排后；连续 0 胜换方法。
+
+## 六十二、R66 公开前沿轮询 + 扩池 joint2 长题搜索：本地验证 124,144→124,142（-2；2026-12-22 06:19–06:45，未提交 Kaggle）
+
+- **派活与口径**：`git fetch origin` 正常，origin/main `39bed35`（R65）与本地一致，工作区干净；issue #1 open standing，最新评论仍 `7927083864`（本机 R65 回报），无新派活。按 Bibi `7918542884` 继续：前沿轮询为主力、只本地跑、未到 200 名线 123,967 不提交 Kaggle。本地验证最佳 124,144→**124,142**，距线差 175；Kaggle 已确认最佳仍 124,199（ref 60116938 COMPLETE）。
+- **公开前沿 `data/wb_r66/`**（窗口 2026-12-21 20:20 UTC 后：21 kernel + 15 dataset；36 项 35 OK，1 项 dataset 404 为重复条目，同名已成功）：65 份 >=1KB CSV、37 份合法 `id,program` 逐题回放父版 124,144，得 **1 题更短**：`scored_0660` 161→159（-2，`goodpjw2008/santa-2026-dag-lns-programs/our_programs.csv`，多份新公开 submission 同程序）；patch `data/wb_r66/patch.csv` sha `768d5bd0e4f7d4da...`。新公开整份已到 124,150。
+- **双校验**：`frontier.py submissions/local-verified-124144/candidate.csv --patch data/wb_r66/patch.csv --out submissions/local-verified-124142` -> `1W/0L incremental_saved=2 merged=124142`，sha256 `a185ec1a323a675e3e99cd75004256eead6f74b2d488e37e50e44e4b7a58b533`；二次同哈希 saved=0；独立 `verify.py` valid=true、rows=1000、total_instructions=124142、failures=[]、n_failures=0。
+- **JSON 程序池 0 更短**：新 `program-pool/pool.json` 23,733 程序逐题回放 0 更短；`kg-state/kg.json` 为知识图谱非程序池。
+- **扩池 joint2**：`data/wb_r66/pool.json` 32,280→35,561（+3,281：JSON 1,334 + CSV 1,947，sha `bada5774...`）；最长 24 题 × 4 窗 × 12s × extra140 × f8 × seed6601，24 并行 wall 179.2s，24/24 rc=0 `Improved 0`（`joint.log` sha `32b59312...`）。
+- **三表刷新**：wall 234（原 233）、>=44 327（原 326）、max 48、mismatch 1；变化 0660 长度 161→159、peak 42→48；路由 234/111/655。`work/REPORT.md` 六十二节 + `work/ROUNDS.md` R66 + 三表。
+- **五模块**：1 验证器：无代码改动，新候选双验通过 -2。2 后优化器：无改动（R64 停线）。3 构造器：无改动（R64 停线）。4 重组：前沿吸收 1 题 -2，joint2 0 胜。5 分析器：三表刷新至 124,142。

@@ -854,3 +854,12 @@
 - 三表刷新至 124,144：wall 233（原 234）、≥44 326（持平）、max 48、mismatch 2；峰变 0257 48→45、0860 42→32；路由 233/111/656。
 - 记录：work/REPORT.md 六十一节 + work/ROUNDS.md R65 + 三表，commit/push；issue #1 评论（本机 R65）；auto_state.json 更新（handled_at、local_best、局部字段）。
 - 下次：继续高频公开前沿轮询（公开 124,152/153，逐题仍可能更短）+ 新下载程序入池扩 joint2/长题；长预算按 gap；helper/recipe 排后。
+
+## R66（2026-12-22 06:19–06:45，本地验证 124,144→124,142（-2），未提交 Kaggle；公开前沿轮询 + 扩池 joint2 长题搜索）
+
+- 派活与同步：`git fetch origin` 正常，origin/main `39bed35`（R65）与本地一致，工作区干净；issue #1 open standing，无新评论（最新 `7927083864`）。未提交 Kaggle（本地验证最佳 124,142，sha `a185ec1a...`；回滚 124,144 `0e42d96c...`；Kaggle 已确认 124,199，ref 60116938）。
+- 公开前沿 `data/wb_r66/`（窗口 2026-12-21 20:20 UTC 后，21 kernel+15 dataset，35/36 OK）：65 份 >=1KB CSV、37 份合法 `id,program`；1 题更短 `scored_0660` 161→159（-2，goodpjw2008 dag-lns our_programs.csv）；patch sha `768d5bd0...`。
+- 双校验：frontier 1W/0L merged=124142 sha `a185ec1a...` + recheck saved=0 同哈希 + verify.py valid=true rows=1000 total=124142 failures=0。
+- program-pool pool.json 23,733 程序 0 更短；扩池 wb_r66 32,280→35,561（+3,281）；joint2 最长 24 题 0 胜（wall 179.2s）。
+- 三表至 124,142：wall 234、>=44 327、max 48、mismatch 1；0660 peak 42→48；路由 234/111/655。
+- 记录：REPORT 六十二节 + ROUNDS R66 + 三表；下轮继续高频前沿轮询 + 新池/换种子 joint2。
