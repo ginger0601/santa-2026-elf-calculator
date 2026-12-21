@@ -816,3 +816,16 @@
 - Day1 审计：① 历史版本考古扫描 data/ 下 3,647 个 ≥50KB CSV（1,945 份合法 `id,program`，`data/wb_day1_r59/archaeology.json` sha `252a23f1...`，7.11s）对照 124,160 **0 更短**；② 30 长题（长度和 7,561）用 `splice.py` 对 30,088 程序池 862 个合法供体做 1–2 目标替换（`data/wb_day1_r59/splice30.json` sha `a83e5b1b...`）→ 0 更短掩码/程序，**命中率 0/30**（0.91s）；四项上限均 <10，不启动 helper/recipe 试点。
 - 五模块：验证器无改动（新行 frontier+verify 双验）；后优化器/构造器无改动；重组 +4 题 −4（版本考古合并），历史考古 0、长题拼接 0/30；分析器新增两审计并刷三表。
 - 状态：本地验证最佳 **124,156**（`submissions/local-verified-124156/candidate.csv`），回滚点 124,160；未提交 Kaggle（无 ref），数据 `data/wb_r59/`、`data/wb_day1_r59/`。下轮：继续高频公开前沿扫描 + 新程序入池扩 joint2/拼接。
+
+## R61（2026-12-21 17:20–17:31，同机并行会话；本地验证 124,156→124,154（−2），未提交 Kaggle）
+
+- 公开前沿 `data/wb_r61/`（窗口 2026-12-21 08:20 UTC 后，17 kernel + 7 dataset）对照 124,156：2 题更短 `scored_0274` 129→128、`scored_0408` 142→141（均 alexchilton rudolph_programs.csv）；patch `data/wb_r61/patch.csv` sha `bdd4da58...`；候选 `submissions/local-verified-124154/candidate.csv` sha `c9ad75e8...`。池 `data/wb_r61/pool.json` 110.6MB（sha `82563513...`）对最长 25 题 joint（4 窗×12s×extra120×f6×seed6101，24 并行 357.5s）0 改善。三表已刷新至 124,154（work 改动由并行会话留下，本轮 R62 保留并纳入 124,146 刷新）。
+
+## R62（2026-12-22 00:19–00:55，本地验证 124,154→124,146（−8），未提交 Kaggle；公开前沿轮询 + 存量考古 + gap 长预算）
+
+- 派活与同步：issue #1 新评论 `7918542884`（Bibi 继续：版本考古深挖存量+前沿轮询，helper/recipe 排后，长预算按 gap，分模块回报，0 胜停线换方法）与 `7918580641`（提交规则：到 200 名线 123,967 才提交 Kaggle，此前只本地）；`git fetch origin` 正常，origin/main `b30a402` 快进；保留并行会话未提交表格改动。只本地跑，未提交 Kaggle（本地最佳 124,146，sha `ec3473f2...`；Kaggle 已确认 124,199；距 123,967 差 179）。
+- 公开前沿 `data/wb_r62/`（窗口 2026-12-21 08:20 UTC 后，53 kernel+17 dataset，70/70 OK）：108 份 ≥1KB CSV、63 份合法 id,program；7 题更短（全部 alexchilton rudolph_programs.csv）：0040 159→158、0415 141→140、0468 143→142、0483 157→156、0608 136→135、0708 136→134、0839 159→158（−8）；patch sha `73441021...`。
+- 双校验：frontier 7W/0L merged=124146 changed=7 sha `ec3473f2...`；二次 frontier saved=0 same；verify.py valid=true 1000 rows total=124146 failures=[] min2 max265。
+- 存量考古：`data/` 4,851 份 ≥1KB CSV / 2,162 份合法 id,program（9.49s）对照 124,154 仅命中本轮 7 题，历史存量 0 额外更短。gap 长预算：top-16 hint_gap 题（0993/0117/0508/0257/0580/0494/0204/0840/0400/0594/0725/0448/0876/0090/0442/0729）gc 150s/题×16 线程 seed6201 → 14 回放、0W/11L、0 改善。
+- 三表刷新：`data/regwall_wb124146.json` sha `6a6656b6...`，max=48、wall 234、≥44 326（原 328）、mismatch 7；路由 234/111/655；LEDGER/ROUTING/TIER1 刷至 124,146。五模块：验证器/后优化器/构造器无代码改动，重组 7 题 −8，分析器刷表+审计。
+- 记录：work/REPORT.md 五十八节 + work/ROUNDS.md R61/R62 + 三表；issue 评论待发；auto_state 更新（handled comments 7918542884、7918580641）。下轮继续前沿轮询 + 存量深挖，gap 长预算；helper/recipe 排后；0 胜换方法。
