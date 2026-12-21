@@ -155,12 +155,14 @@ def build_q_graph(puzzle, qprog):
     return qmap, qvals
 
 
-def closure(puzzle, W, banned, pref_sources=()):
+def closure(puzzle, W, banned, pref_sources=(), allowed=None):
     """Forward closure from S over allowed values W\\banned. Returns (K, wit)."""
     start = puzzle["start"]
     S = set(start)
     limit = puzzle["limit"]
     producible = set(W) - set(banned) - S
+    if allowed is not None:
+        producible &= set(allowed)
     K = set(S)
     wit = {}
     queue = deque()
@@ -342,7 +344,7 @@ def affected_targets(puzzle, P, h):
 
 
 class Solver:
-    def __init__(self, puzzle, P0, Q, budget_s, seed=0):
+    def __init__(self, puzzle, P0, Q, budget_s, seed=0, restrict=False):
         self.p = puzzle
         self.start = set(puzzle["start"])
         self.T = set(puzzle["goal"])
@@ -382,6 +384,8 @@ class Solver:
                         stack.append(w)
             self.downstream[v] = len(seen & self.V0)
         self.endpoints = self.V0 | self.qvals | self.start
+        self.restrict = restrict
+        self.allowed = self.endpoints if restrict else None
         self.budget = budget_s
         self.deadline = None
         self.seed = seed
@@ -407,7 +411,7 @@ class Solver:
 
     def recompute(self, W, banned, pref=()):
         self.stats["closures"] += 1
-        return closure(self.p, W, banned, pref)
+        return closure(self.p, W, banned, pref, allowed=self.allowed)
 
     # ---------- Q tracing / advances ----------
     def q_needed_nodes(self, t, K, banned):
@@ -485,6 +489,8 @@ class Solver:
         banned = state["banned"]
         U = self.T - K
         R = (self.V0 - K) - banned
+        restrict = self.restrict
+        allowed = self.endpoints
         if f1_cache is None or f1_cache.get("K") != K:
             f1 = one_step_map(K, self.limit)
             f1_cache = {"K": K, "f1": f1}
@@ -546,19 +552,30 @@ class Solver:
             # one new value x in F1, a in K
             for a in K:
                 for x in formula_x(a):
-                    if x in W or x in banned or x in endpoints or x not in F1set:
+                    if restrict:
+                        if x in W or x in banned or x not in allowed or x in K:
+                            continue
+                    elif x in W or x in banned or x in endpoints or x not in F1set:
                         continue
                     addcand({x}, (base_pri[0], base_pri[1], 1, 0, x), ("inv1", y, x))
             # two new values a,x in F1 (a can equal x -> one distinct)
-            fvals = [v for v in F1 if v not in W and v not in banned and v not in endpoints]
+            if restrict:
+                fvals = [v for v in allowed if v not in W and v not in banned and v not in K and v not in self.start]
+            else:
+                fvals = [v for v in F1 if v not in W and v not in banned and v not in endpoints]
             fcap = 60000
             if len(fvals) > fcap:
                 fvals = fvals[:fcap]
             for a in fvals:
-                if a in W or a in banned or a in endpoints:
+                if a in W or a in banned:
+                    continue
+                if not restrict and a in endpoints:
                     continue
                 for x in formula_x(a):
-                    if x in W or x in banned or x in endpoints or x not in F1set:
+                    if restrict:
+                        if x in W or x in banned or x not in allowed or x in K:
+                            continue
+                    elif x in W or x in banned or x in endpoints or x not in F1set:
                         continue
                     if x == a:
                         addcand({a}, (base_pri[0], base_pri[1], 1, 4, a), ("inv1s", y, a))
@@ -569,7 +586,10 @@ class Solver:
                 missing_x = []
                 for a in sorted(K):
                     for x in formula_x(a):
-                        if x in W or x in banned or x in F1set or x in endpoints:
+                        if restrict:
+                            if x in W or x in banned or x in F1set or x not in allowed:
+                                continue
+                        elif x in W or x in banned or x in F1set or x in endpoints:
                             continue
                         if x in self.p0graph or x in self.qvals:
                             continue
@@ -613,7 +633,10 @@ class Solver:
                         for x2 in cands2:
                             if x2 == x or x2 == c:
                                 continue
-                            if x2 in W or x2 in banned or x2 in endpoints or x2 not in F1set:
+                            if restrict:
+                                if x2 in W or x2 in banned or x2 not in allowed or x in self.start:
+                                    continue
+                            elif x2 in W or x2 in banned or x2 in endpoints or x2 not in F1set:
                                 continue
                             addcand({x, x2}, (base_pri[0], base_pri[1], 2, 2, x, x2), ("inv2d", y, x, x2))
         if not candidates:
@@ -722,7 +745,12 @@ class Solver:
                     if key not in uniq_succ:
                         uniq_succ[key] = c
                 succ_list = sorted(uniq_succ.values(), key=lambda c: len(c["W"]))
-                for c in succ_list:
+                fresh = [c for c in succ_list if c["W"] not in seen_succ]
+                cap_complete = 8
+                if len(fresh) > cap_complete:
+                    self.stats["truncated_completion"] = self.stats.get("truncated_completion", 0) + len(fresh) - cap_complete
+                    fresh = fresh[:cap_complete]
+                for c in fresh:
                     if c["W"] in seen_succ:
                         continue
                     seen_succ.add(c["W"])
@@ -809,7 +837,7 @@ class Solver:
         for pname, prefs in pref_orders:
             if time.process_time() > self.deadline and results:
                 break
-            Kp, wit = closure(self.p, W, banned, prefs)
+            Kp, wit = closure(self.p, W, banned, prefs, allowed=self.allowed)
             if not (T <= Kp):
                 continue
             trace = self.trace_targets(T, Kp, wit)
@@ -821,8 +849,7 @@ class Solver:
             seen_traces.add(tkey)
             if len(trace) > L + 2:
                 self.comp_log.append({"pref": pname, "nodes": len(trace), "skipped": "too_long_for_L2"})
-                # if even the most permissive preference is too long, others will not be shorter
-                return results
+                continue
             base_graph = trace
             Wcur = set(W)
             nodes_try = [v for v in list(base_graph) if v not in T and v not in self.start]
@@ -841,7 +868,7 @@ class Solver:
                 if v not in graph_cur:
                     continue
                 tried += 1
-                Ktry, wittry = closure(self.p, Wcur - {v}, banned, prefs)
+                Ktry, wittry = closure(self.p, Wcur - {v}, banned, prefs, allowed=self.allowed)
                 if T <= Ktry:
                     tr2 = self.trace_targets(T, Ktry, wittry)
                     if tr2 is not None:
