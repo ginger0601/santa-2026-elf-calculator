@@ -843,3 +843,14 @@
 - ② 后优化器新增 `solvers/workbuddy/post_opt.py`（sha `00f2ea5a...`）；Q 规则：0117 idx0峰40、0257 idx24峰46、0508 idx0峰40、0204 idx0峰45、0494 idx25峰46、0580 idx0峰42、0442 idx27峰38（same_recipes），0400 idx26峰45（same_valueset）。8 题父版合计 1,490 步，20s/组/题 seed6201 8 并行：**A 0 胜 B 0 胜 8 平，总降幅 0**；A CPU 0.58s（audit 穷尽，直接 2→1 测试仅 1 次）；B CPU 38.19s（无截断），eq bits/去重/闭包 352，保留 246（106 超每题 32 上限截断），V1 图均 =L；第二 2→1 候选 31（近邻 12，非近邻跳过 19），去重评估 11 全 `arith_fail`，无短图/短程序；按 PLAN 两组零胜停该方向。数据 `data/wb_postopt_r64/`（results sha `9a61428a...`、summary sha `caef0890...`）。
 - ③ 构造器新增 `solvers/workbuddy/reverse_construct.py`（sha `2275a7be...`）；0992 强制倒放回归 **通过**（`data/construct_regress_r64.json` sha `7af23bd0...`：243 切点 bad=null、max|F∪{y}|=48、max|F'|=48、lb≤L 243/243、lb≤L−1 222、完整态 U=∅ F⊆S、重建 242 步回放合法且值序同父版）。4 题 A/B（0992 L242 / 0729 L259 / 0781 L227 / 0848 L234，bound=L−1，60s/组/题，seed6201，8 并行，初版启发上限：层 128 状态、池外配额 32、子节点 96、B y≤10/a≤12）：**0 胜、0 完成态、0 schedule_fail、总降幅 0**。A CPU 131.08s（0992 32.08s 深223；0729 41.95s 深245；0781 29.67s 深206；0848 27.38s 深222，均耗尽非超时）；B CPU 225.27s（0992 58.67s 深227；0781 51.97s 深207；0848 54.61s 深221；0729 60.02s 截断层213）。累计 A 扩展 112,869/转移 15,128,692/子截断 7,796,086/cap1 2,814/cap2 15,692/下界 46,563；B 扩展 96,678/转移 31,397,884/子截断 22,020,873/y 截断 2,895,361/池外保留 27,616/下界 131,744；接通父版状态 A11/B11。wall 61.33s；A+B CPU 356.35s ≤480s；按 PLAN 两组零胜停该方向。数据 `data/wb_construct_r64/`（results sha `b718d7bc...`、summary sha `620d475d...`）。
 - 五模块：验证器无改动（③回归回放复验）；后优化器试 8 题 0 胜停；构造器回归过、试 4 题 0 胜停；重组公开合并本轮未动（下次批次间做；④ R63 自研停在 0993）；分析器无重算（路由 234/111/655、峰48 234 题保持）。状态：本地最佳保持 124,146、无 patch/候选、0 提交、无新 backup。下轮：先合并期间新公开版本（严格更短+双校验），②③ 不再按旧启发扩题（除非改上限/换法二审）。
+
+
+## R65（2026-12-22 05:19–06:00，本地验证 124,146→124,144（−2），未提交 Kaggle；公开前沿轮询 + l9_lineages/program-pool 新形态程序池扫描）
+
+- 派活与同步：`git fetch origin` 正常，origin/main `962db62`（R64）与本地一致，工作区干净（保留同机并行会话遗留 `data/wb_r65`、`data/wb_r65b` 未动）；issue #1 open standing，无新评论（最新 `7922543184`）。按 Bibi `7918542884`：版本考古深挖存量 + 前沿轮询为主力，只本地跑，0 胜停线换方法。未提交 Kaggle（本地验证最佳 124,144，sha `0e42d96c...`；回滚 124,146 `ec3473f2...`；Kaggle 已确认 124,199，ref 60116938）。
+- 公开前沿 `data/wb_r65c/`（窗口 2026-12-21 20:20 UTC 后，20 kernel+12 dataset，32/32 OK）：56 份 ≥1KB CSV、37 份合法 `id,program`；**2 题更短**（均 alexchilton rudolph_programs.csv）：`scored_0257` 171→170、`scored_0860` 130→129（−2）；patch sha `b3f73625...`；二次前沿整份已 124,152。
+- 双校验：frontier 2W/0L merged=124144 sha `0e42d96c...` + 二次同哈希 saved=0 + verify.py valid=true rows=1000 total=124144 failures=0。
+- 新形态池：l9_lineages.json 232 题×3 臂 696 程序 0 更短；新 program-pool pool.json 23,733 程序 0 更短。
+- 三表刷新至 124,144：wall 233（原 234）、≥44 326（持平）、max 48、mismatch 2；峰变 0257 48→45、0860 42→32；路由 233/111/656。
+- 记录：work/REPORT.md 六十一节 + work/ROUNDS.md R65 + 三表，commit/push；issue #1 评论（本机 R65）；auto_state.json 更新（handled_at、local_best、局部字段）。
+- 下次：继续高频公开前沿轮询（公开 124,152/153，逐题仍可能更短）+ 新下载程序入池扩 joint2/长题；长预算按 gap；helper/recipe 排后。
