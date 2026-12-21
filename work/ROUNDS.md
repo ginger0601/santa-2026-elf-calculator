@@ -805,3 +805,14 @@
 - 正式 16 题 A/B/C（20 CPU s×2 seed×3 组，8 并发，wall 318s；summary sha `2b45bca4...`、results sha `502c030d...`）：L 合计 2,816；A 组 32 次 0 新程序（wall 合计 836.6s≈单线程 CPU）；B 组 CPU 643.2s，16/32 次产出 8 题程序，最短 L+1/L+2，排程失败 38，0 更短；C 组 CPU 643.1s，24/32 次产出 12 题程序，最短 L+1/L+2（0993=194=L+1），排程失败 98，0 更短；总降幅 0，B/A、C/A、C/B 均 0W/0T/0L/净省 0；有效 CPU≈2,122.9s（超 1,920 计划约 203s，含引擎启动，如实记）；未达扩批门槛。五模块：验证器/后优化器/重组无改动；构造器修路径重连（0 分变化，0993 过渡 195→194）；分析器新增审计。
 - Day1 审计（部分）：同值重复造总步数 0/1000 题（dup 分布 {0:1000}）；本地 30,088 公开程序池虚拟最佳差 0；hint 129 题有提示，现 100 题仍有更短提示，剩余 gap 160（top 0993 6、0508/0257/0117 5），29 题已达成（基线 102/162 兑现 2 步）；30 长题拼接命中率未定义/未测，留待下轮。上限均 <10 → 暂不启动 helper 合并/recipe 试点。
 - 状态：本地验证最佳保持 124,160（sha `df3d8698...`），回滚点 124,161（`bf63064b...`）；未提交 Kaggle（无 ref）；数据 `data/wb_path_r58/`。下轮：补 30 长题拼接审计 + 公开前沿多版本考古合并（主力降幅）。
+
+
+## R59（2026-12-21 15:19–15:35，本地验证 124,160→124,156（−4），未提交 Kaggle；公开前沿版本考古吸收 4 题 + Day1 剩余审计 30 长题拼接 0/30、历史 1,945 份 CSV 0 更短）
+
+- 同步：`git fetch origin` 正常，origin/main `47eccc0`（R58）与本地一致，工作区干净；issue #1 open standing，无新评论（最新仍 `7904159953`）。按 Bibi `7903209180` 队列第 3 项版本考古 + 补第 2 项审计；只本地验证，未提交 Kaggle（本地最佳父版 `submissions/local-verified-124160/candidate.csv` sha `df3d8698...`，Kaggle 已确认 124,199）。
+- 公开前沿 `data/wb_r59/`（窗口 2026-12-20 23:15 UTC 后：86 kernel + 13 dataset；84/86 kernel 非空、13/13 dataset zip OK；96 份 ≥1KB CSV、52 份合法 `id,program`）：逐题回放 124,160 得 **4 题唯一更短**：`scored_0040` 160→159、`scored_0384` 132→131、`scored_0408` 143→142、`scored_0973` 96→95（均来自 ghazaros kg-state `best.csv` 同程序），合计 −4；patch `data/wb_r59/patch.csv` sha `37cbdc4d...`。
+- 双校验：frontier `--patch` → `4W/0L saved=4 merged=124156 changed=4`；二次 frontier `saved=0 changed=0` 同哈希 `0f91271f45932127cf23ebadf7921f9eca171a0bacadc60e79d72e9ad141f692`；独立 verify.py → valid=true、rows=1000、total=124156、failures=[]、n_failures=0、min=2、max=265、ID 完整。
+- 三表刷新（`data/refresh_tables_wb124156.py`、`data/regwall_wb124156.json` sha `54f98dad...`）：peak=48 **234 题**（原 236）/ ≥44 **329 题**（原 331），max=48，mismatch 3；峰值变化 0040 48→36、0384 35→35、0408 48→35、0973 31→28；路由 234/111/655。
+- Day1 审计：① 历史版本考古扫描 data/ 下 3,647 个 ≥50KB CSV（1,945 份合法 `id,program`，`data/wb_day1_r59/archaeology.json` sha `252a23f1...`，7.11s）对照 124,160 **0 更短**；② 30 长题（长度和 7,561）用 `splice.py` 对 30,088 程序池 862 个合法供体做 1–2 目标替换（`data/wb_day1_r59/splice30.json` sha `a83e5b1b...`）→ 0 更短掩码/程序，**命中率 0/30**（0.91s）；四项上限均 <10，不启动 helper/recipe 试点。
+- 五模块：验证器无改动（新行 frontier+verify 双验）；后优化器/构造器无改动；重组 +4 题 −4（版本考古合并），历史考古 0、长题拼接 0/30；分析器新增两审计并刷三表。
+- 状态：本地验证最佳 **124,156**（`submissions/local-verified-124156/candidate.csv`），回滚点 124,160；未提交 Kaggle（无 ref），数据 `data/wb_r59/`、`data/wb_day1_r59/`。下轮：继续高频公开前沿扫描 + 新程序入池扩 joint2/拼接。
