@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳：124,106**（DSH R88 公开前沿 124,112 波次 9 题 −10 + R89 124,111 波次 0336 −1，共 10 题 −11，本地 `frontier.py` + `verify.py` 双校验通过；尚未提交）；**Kaggle 已确认最佳：124,117**（DSH R84 按 ginger `7955641193` 指令提交一次；回执 **60281983**，COMPLETE，publicScore 124,117；此前 124,199 回执 60116938/60116925）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳：124,007**（DSH R94 公开前沿 124,010 波次 **99 题 −99**，本地 `frontier.py` + `verify.py` 双校验通过；尚未提交）；**Kaggle 已确认最佳：124,117**（DSH R84 按 ginger `7955641193` 指令提交一次；回执 **60281983**，COMPLETE，publicScore 124,117；此前 124,199 回执 60116938/60116925）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1814,3 +1814,12 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 建议低成本下一步：① 把 CrossBeam 的 bottom-up 枚举框架（去 neural）改 DSL 做 CPU 小试点 <0.5 天；② 继续 own generator v2（3→2 swap/conflict 扩域）；神经训练需另行批准小预算。
 - 其他：katsudonchan 124-114 verified-public-lab（17:49）仅有验证日志、无 submission/program 输出，不构成候选；其余无新短解。
 - 状态：本地=Kaggle 124,106 / 124,117 不变；未再提交；距银牌 46、距 200 名 206。
+
+## 八十八、R94 公开前沿 124,010 波次：99 题 −99，本地 124,106→**124,007**（尚未提交；2026-12-23 01:54–02:07）
+
+- **前沿更新**：17:49–17:58 UTC 新 4 kernel + 2 dataset（`data/wb_r94/`）：`takuyakataiwa22fb055/santa-2026-124-011-steps-100-shorter-programs`、`gamerdsinghvi/santa-2026-triwalk-live-annealing-lb-124-010`、`katsudonchan/124-101-santa-verified-public-lab`、`ghazarosbarseghyan91/santa-2026-verified-merge`（无文件）；dataset ghazaros kg-state、ishankarnick frontier 刷新。共扫描 16 文件（实际拉取 4 kernel+2 dataset；ghazaros no files）。
+- **收益**：**99 题各省 1 步，共 −99**（`data/wb_r94/arch_new.json`；takuyakataiwa 标题“100 shorter programs”，其中 1 题未比 124,106 短；其余绝大多数来自 ishankarnick frontier submission，`scored_0672` 来自 gamerdsinghvi 124-010）。代表：0672 49→48、0183 265→264、0992 242→241、0729 259→258、0580 204→203、0581 237→236、0848 234→233、0790 193→192、0876 185→184、0251 191→190、0815 185→184、0725 194→193 等（全 99 题见 patch/arch）。
+- **双验**：patch `data/wb_r94/patch.csv`（n=99，length=20906）sha256 `dd46c54357b9325e941b7ef3f4be592ab84bc4ebf36e9dcb50029566601354c8`；`frontier.py 124106 --patch` → **99W/0L merged=124007 saved=99 changed=99**；recheck saved=0 changed=0 同哈希；独立 `verify.py` → **valid=true、rows=1000、total_instructions=124007、n_failures=0**。候选 `submissions/local-verified-124007/candidate.csv` sha256 `6a93b0e4ab3ffe6a563467f7c9fc43c880d18b0430e4207bf8e46b2e82a77a33`；已复制共享 `submissions/local-verified-124007/`（含 audit）。回滚 124,106。
+- **三表/hint（按 124,007 刷新）**：`data/regwall_wb124007.json`：max 48、**wall 235（+1）**、**≥44 327（+2）**、mismatch 21（99 题中 21 题峰值变化）；路由 **235/111/654**。四源 hint 差重算：hints_all 64/111、liuzewen 48/61、mfurkanyumsak 4/4、tuncay 0 → **合并 111 题 / 176 步**（较 124,106 的 162/257 降 51 题/81 步；差1 70、差2 28、差3 7、差4 2、差5 3、差6 1）；`data/hints_merged_wb124007.json`。三表/LEDGER 已重写。
+- **五板块**：① 验证器无代码改动；124007 三验通过。② 后优化器无改动。③ 构造器：own generator 首版 24 题 gate 0 胜未过（R92，不扩 1000）；本条仅公开合并。④ 重组：**99 题 −99**。⑤ 分析器：三表/hint 刷新；99 题变化明细入 regwall。
+- **状态**：**本地验证最佳 124,007（尚未再提交）**；**Kaggle 已确认最佳 124,117**（ref 60281983 COMPLETE；22:57 曾按 ginger 指令提交一次）。距银牌 124,060 差 **53**（严格低于需 **54**）、距 200 名 123,900 差 **107**（严格低于需 **108**）；距 <124,000 目标仅差 7 步。**未再提交**，请确认是否提交 124,007。数据 `data/wb_r94/`、`data/regwall_wb124007.json`、`data/hints_merged_wb124007.json`；scripts `solvers/dsh/list_r94.py`、`pull_r94.py`、`scan_arch_r94.py`、`refresh_round94.py`。

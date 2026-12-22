@@ -31,6 +31,7 @@
 | **R84（Kaggle 已确认最佳 · DSH）** | **2026-12-22 22:57** | **60281983** | **124,117，`submissions/submitted-124117/candidate.csv`** | **R82（124,118）** | **124,117** | **−1** | **1000/1000 通过，总长 124,117；frontier + recheck + verify 双回放通过** | **COMPLETE** | **`submissions/submitted-124117/candidate.csv` · `12a23471a62ac29ecfce4da84bd3cbbc2c093343abb24835ec94fca591bf493e`** |
 | **R88（本地验证新最佳，未再提交）** | **2026-12-23 00:25** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **124,107，`submissions/local-verified-124107/candidate.csv`** | **R84（124,117）** | **124,107（本地双校验）** | **−10** | **1000/1000 通过，总长 124,107；frontier+recheck+verify 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-124107/candidate.csv` · `77997f52cef1b957de78ebed75b50a82fc4f6b397796ab56076ab3b30d5d3bc1`** |
 | **R89（本地验证新最佳，未再提交）** | **2026-12-23 00:33** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **124,106，`submissions/local-verified-124106/candidate.csv`** | **R88（124,107）** | **124,106（本地双校验）** | **−1** | **1000/1000 通过，总长 124,106；frontier+recheck+verify 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-124106/candidate.csv` · `01305b88774ab795aa6632cad58f3cf9218c4abe5cadb443f584431d43ecc5b9`** |
+| **R94（本地验证新最佳，未再提交）** | **2026-12-23 02:07** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **124,007，`submissions/local-verified-124007/candidate.csv`** | **R89（124,106）** | **124,007（本地双校验）** | **−99** | **1000/1000 通过，总长 124,007；frontier+recheck+verify 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-124007/candidate.csv` · `6a93b0e4ab3ffe6a563467f7c9fc43c880d18b0430e4207bf8e46b2e82a77a33`** |
 
 ## R1 详情（2026-12-19）
 
@@ -1092,3 +1093,10 @@
 - 按 Bibi `7961493075`（待批准审计）先做桌面审计：`work/GENERATOR_AUDIT.md`。CrossBeam（Apache-2.0，PyTorch+合成数据训练，BUSTLE/Logic 域）、DreamCoder（MIT，OCaml wake-sleep，库学习）、AbstractBeam（torch2.2.1、LambdaBeam 列表域、许可未明）均无「可能比现有 beam/triwalk 更短」的前提证明；训练/适配成本高（本机 GPU 额度仅剩 3.65h，token ¥1.50/h）。**不试点**。
 - 建议低成本：CrossBeam bottom-up 枚举去 neural 的 CPU DSL 小试点（<0.5天）或继续 own generator v2（3→2 swap/conflict 扩域）；神经训练需另批预算。
 - katsudonchan 124-114 verified lab（17:49）无 submission 输出；无新短解。本地=Kaggle 124,106/124,117 不变。
+
+## R94（2026-12-23 01:54–02:07，DSH 接执行第 15 轮；**本地验证 124,106→124,007（99 题 −99，未再提交）**；公开前沿 124,010 波次）
+
+- 17:49–17:58 UTC 4 kernel + 2 dataset（takuyakataiwa 124-011 steps-100-shorter-programs、gamerdsinghvi triwalk-live-annealing-lb-124-010、katsudonchan 124-101 lab、ghazaros verified-merge 无文件；ghazaros kg-state、ishankarnick frontier 刷新）→ `data/wb_r94/`，**99 题 −99**（`arch_new.json`）。
+- 双验：patch `data/wb_r94/patch.csv` n=99 len=20906 sha `dd46c543...`；frontier 124106→**124007**（99W/0L saved=99 changed=99）；recheck 同哈希 saved=0；verify valid=true 1000 行 0 失败；candidate sha `6a93b0e4...`；共享 `submissions/local-verified-124007/` 已落盘；回滚 124,106。
+- 三表/hint：regwall max48 / wall 235（+1）/ ≥44 327（+2）/ mismatch 21 / 路由 235/111/654；hint 合并 **111 题/176 步**（原 162/257；hints_all 64/111、liuzewen 48/61、mfurkanyum 4/4、tuncay 0）；三表/LEDGER 刷至 124,007。
+- 状态：**本地验证 124,007（未再提交）**；Kaggle 已确认 124,117（ref 60281983 COMPLETE）；距银牌 53（严格需54）、距 200 名 107（严格需108）、距 <124000 还差 7。五板块：① 双验通过；② 无改动；③ own generator gate 0 未过；④ 前沿 −99；⑤ 三表/hint 刷新。数据 `data/wb_r94/`。
