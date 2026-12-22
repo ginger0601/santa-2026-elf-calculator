@@ -1,6 +1,8 @@
-> 当前最佳（本地验证，未提交 Kaggle）：**124,138**（`submissions/local-verified-124138/candidate.csv`，SHA-256 `35ec3163c937dec56174718f84bd76d01f391f89d4b11945ce875f8cca911af3`；R69 公开前沿吸收：`scored_0885` 144→143（峰 44→42），-1，goodpjw2008 dag-lns our_programs.csv 等多份新公开同程序，patch `data/wb_r69/patch.csv` sha `6152151d...`，frontier 1W/0L merged=124138 + recheck 同哈希 + verify valid=true 1000 行 0 失败；父版 124,139）。Kaggle 已确认最佳仍 124,199（ref 60116938，R20；按宝砸口径只本地跑，未到 200 名线 123,967 不提交）。
-> 逐题最新台账：`work/TIER1_RECORDS.md`（三档全扫首档 1000 题 × 8 算法，按 124,138 刷新；首档 0 胜，虚拟最佳 124,177 为首档运行父版时点）与 `work/PER_PUZZLE_ROUTING.md`（按 124,138 重算：**234 题 peak=48 / 325 题 >=44**；相对 124,139 变化 1 题：0885，144→143、峰 44→42）。本文件下方为 C1–C3 批次（124,209 时点）历史台账，仅作历史保留。
+> 当前最佳（本地验证，未提交 Kaggle）：**124,133**（`submissions/local-verified-124133/candidate.csv`，SHA-256 `44359366b2173b77dee18fdcbfac19a5497181091e15095509c22ba493e5ab15`；R71 公开前沿吸收 5 题 −5：`scored_0098` 174→173（峰 43→47）、`scored_0154` 141→140（峰 40→42）、`scored_0299` 88→87（峰 27→29）、`scored_0829` 157→156（峰 48→47）、`scored_0940` 112→111（峰 35→33），patch `data/wb_r71/patch.csv` sha `e06775de...`，frontier 5W/0L merged=124133 + recheck 同哈希 + verify valid=true 1000 行 0 失败；父版 124,138）。Kaggle 已确认最佳仍 124,199（ref 60116938，R20；按宝砸口径只本地跑，未到 200 名线 123,967 不提交）。
+> 逐题最新台账：`work/TIER1_RECORDS.md`（三档全扫首档 1000 题 × 8 算法，按 124,133 刷新；首档 0 胜，虚拟最佳 124,177 为首档运行父版时点）与 `work/PER_PUZZLE_ROUTING.md`（按 124,133 重算：**233 题 peak=48 / 326 题 >=44**；相对 124,138 变化 5 题：0098/0154/0299/0829/0940）。本文件下方为 C1–C3 批次（124,209 时点）历史台账，仅作历史保留。
 
+> R71（2026-12-22）：公开前沿轮询吸收 5 题 −5（124,138→124,133）；joint2 新池 36,431 最长 24 题 0 胜；三表刷新 wall 233/≥44 326。
+>
 > R70（2026-12-22）：构造器双点抵消首版 24 题 A/B 0 胜（0508 等长回归通过，父版 124,138 未变，逐题长度/峰值无变化，详见 work/REPORT.md 六十五节与 work/ROUNDS.md R70）。
 
 > 当前最佳（Kaggle 已确认）：**124,209**（ref 60102473，COMPLETE，R17；`submissions/submitted-124209/candidate.csv`，SHA-256 `b9a8ef7705840214c2562a3beb286abb64f42e93a16fec3332ae8bcb91649c20`；frontier 1W/0L + verify valid=true 1000 行 0 失败）。
