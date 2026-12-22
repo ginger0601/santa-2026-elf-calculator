@@ -1098,5 +1098,6 @@
 
 - 17:49–17:58 UTC 4 kernel + 2 dataset（takuyakataiwa 124-011 steps-100-shorter-programs、gamerdsinghvi triwalk-live-annealing-lb-124-010、katsudonchan 124-101 lab、ghazaros verified-merge 无文件；ghazaros kg-state、ishankarnick frontier 刷新）→ `data/wb_r94/`，**99 题 −99**（`arch_new.json`）。
 - 双验：patch `data/wb_r94/patch.csv` n=99 len=20906 sha `dd46c543...`；frontier 124106→**124007**（99W/0L saved=99 changed=99）；recheck 同哈希 saved=0；verify valid=true 1000 行 0 失败；candidate sha `6a93b0e4...`；共享 `submissions/local-verified-124007/` 已落盘；回滚 124,106。
+- 扩池：36,925→**37,038（+113）** sha `b2a7a674...`（`data/wb_r94/pool.json`）。
 - 三表/hint：regwall max48 / wall 235（+1）/ ≥44 327（+2）/ mismatch 21 / 路由 235/111/654；hint 合并 **111 题/176 步**（原 162/257；hints_all 64/111、liuzewen 48/61、mfurkanyum 4/4、tuncay 0）；三表/LEDGER 刷至 124,007。
 - 状态：**本地验证 124,007（未再提交）**；Kaggle 已确认 124,117（ref 60281983 COMPLETE）；距银牌 53（严格需54）、距 200 名 107（严格需108）、距 <124000 还差 7。五板块：① 双验通过；② 无改动；③ own generator gate 0 未过；④ 前沿 −99；⑤ 三表/hint 刷新。数据 `data/wb_r94/`。
