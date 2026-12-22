@@ -26,8 +26,9 @@
 | R17 | 2026-12-19 16:23 | 60102473 | 124,209，`submitted-124209/candidate.csv` | R16（124,210） | 124,209 | −1 | 1000/1000 通过，总长 124,209；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124209/candidate.csv` · `b9a8ef7705840214c2562a3beb286abb64f42e93a16fec3332ae8bcb91649c20` |
 | R18 | 2026-12-19 17:24 | 60105045 | 124,207，`submitted-124207/candidate.csv` | R17（124,209） | 124,207 | −2 | 1000/1000 通过，总长 124,207；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124207/candidate.csv` · `fadc7bd94bb911f96ca8260788d036f81e82aebffefe375f0f37d7d47ae6cb87` |
 | R20 | 2026-12-19 22:04 | 60116925 / 60116938 | 124,199，`submitted-124199/candidate.csv` | R19（124,200）/ 本自动化合并自 R18（124,207） | 124,199 | −1（对 R19；本批相对 124,207 省 8 条 6 题） | 1000/1000 通过，总长 124,199；`frontier.py` + `verify.py` 双回放通过 | COMPLETE | `submissions/submitted-124199/candidate.csv` · `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134` |
-| **R20（Kaggle 已确认最佳）** | **2026-12-19 22:04** | **60116938 / 60116925** | **124,199，`submitted-124199/candidate.csv`** | **R19（124,200）** | **124,199** | **−1** | **1000/1000 通过，总长 124,199；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124199/candidate.csv` · `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134`** |
+| **R20（历史 Kaggle 最佳）** | **2026-12-19 22:04** | **60116938 / 60116925** | **124,199，`submitted-124199/candidate.csv`** | **R19（124,200）** | **124,199** | **−1** | **1000/1000 通过，总长 124,199；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124199/candidate.csv` · `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134`** |
 | **R21（本地验证最佳，未提交 Kaggle）** | **2026-12-19 23:56** | **—（本地验证，按宝砸 22:07 口径暂不提交）** | **124,197，`submissions/local-verified-124197/candidate.csv`** | **R20（124,199）** | **124,197（本地双校验）** | **−2** | **1000/1000 通过，总长 124,197；`frontier.py` + `verify.py` 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-124197/candidate.csv` · `8f2d78857596f5efeda35966731cc1c4457d30757a5797195d0478c7b19dd49b`** |
+| **R84（Kaggle 已确认最佳 · DSH）** | **2026-12-22 22:57** | **60281983** | **124,117，`submissions/submitted-124117/candidate.csv`** | **R82（124,118）** | **124,117** | **−1** | **1000/1000 通过，总长 124,117；frontier + recheck + verify 双回放通过** | **COMPLETE** | **`submissions/submitted-124117/candidate.csv` · `12a23471a62ac29ecfce4da84bd3cbbc2c093343abb24835ec94fca591bf493e`** |
 
 ## R1 详情（2026-12-19）
 
@@ -1016,3 +1017,12 @@
 - 扩池：36,894→**36,912（+18）** sha `1d90827aaa86fb4d0414451f5926cff47f7d41a82be27b63338e213757cb6356`（wb_r82b/pool.json）。
 - 复核：frontier 124117 saved=0 changed=0 sha `12a23471...`；verify valid=true rows=1000 total=124117 failures=0；三表无变化。五板块：① 验证器无改动；② 后优化器无改动；③ 构造器无改动（0 胜线不重跑）；④ 重组补拉 10+1 / 0 新短解 / 扩池 +18；⑤ 分析器口径/扫描器修正+考古 0。
 - 记录：solvers/dsh 新增 list_r82b.py、pull_r82b.py、scan_arch_r82b.py、build_pool_r83.py，scan_arch_r82.py 修复；数据 data/wb_r82b/。下轮继续时间戳高频轮询；未到 200 名线不提交。
+
+## R84（2026-12-22 22:43–23:00，DSH 接执行第 5 轮；**Kaggle 提交 ref 60281983 = 124,117 COMPLETE**；triwalk 长预算 24 题 0 胜 / GPU 长批次已推送排队）
+
+- 派活：`7955220007`（长预算生成器+GPU）、`7955587195`（算力分配 40/25/20/10/5）、`7955641193`（ginger：现在提交一次 Kaggle；不要重复提交）；已读 Codex 复盘 `0b059e9`（R44–R83 的 49 步全来自公开合并）。
+- **提交**：提交前 frontier saved=0 sha `12a23471...`、verify valid=true 1000 行 0 失败；备份 `submissions/submitted-124117/`（candidate+audit+SHA256SUMS）。一次 `competition_submit` → **ref 60281983**，2026-12-22 14:57:19 UTC，status **COMPLETE**，**publicScore 124,117**（receipt `data/dsh_r84/submit_receipt.json`）。未重复提交。
+- **③ triwalk 长预算**：`data/dsh_r84/triwalk_long/`，24 top merged-gap 题 ×300 CPU s，24 线程，seed 840100–840123，T0.24/cap2/rb0.6/deep0.3/cycles2/reset60 → 24/24 完成，10 题 valid 等长 `V` 变体，**0 严格更短、0 胜**；按 0 胜换方法，不重跑。
+- **GPU 长批次**：推送私有 kernel `jiangyunsheng0601/santa-2026-dsh-gpu-02`（baseline 124117；跳过 PRho；POLARIS 12 题×600s×3 chains + triwalk 4 题×600s；`data/gpu-kernel-wb02/`），22:52 推送、22:58 QUEUED，结果待收（未记胜）。
+- **五板块**：① 验证器无代码改动，双验+回执一致；② 后优化器无改动；③ 构造器 triwalk 0 胜、GPU 已推送排队；④ 重组本轮不跑；⑤ 分析器记回执/提交表/口径。
+- **状态**：本地验证 = Kaggle 已确认最佳 **124,117**（旧 124,199，−82）；距银牌 124,060 差 57（严格需 58）、距 200 名 123,900 差 217（严格需 218）；按 7955587195 算力分配下轮继续。数据 `data/dsh_r84/`、`data/gpu-kernel-wb02/`、`submissions/submitted-124117/`。

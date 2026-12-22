@@ -1,7 +1,7 @@
 # Santa 2026 逐题算法路由表（Portfolio，基于本地验证 124,117）
 
 > 来源：`data/regwall_wb124117.json`（以 124,117 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-124117/candidate.csv`，SHA-256 `12a23471a62ac29ecfce4da84bd3cbbc2c093343abb24835ec94fca591bf493e`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
-> 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；全部只本地跑、未提交 Kaggle。
+> 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；当前 124,117 候选已按 ginger `7955641193` 指令提交一次（Kaggle ref 60281983，COMPLETE，publicScore 124,117）；此前仅本地跑。
 
 刷新统计（基于 124,117；DSH R82）：max peak_live=48；**235 题顶满 48（register-bound）**、**326 题 ≥44**；与 124,118 快照相比变化题：scored_0861 146→145（peak 45→36），逐题明细见 `data/regwall_wb124117.json`。
 

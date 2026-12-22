@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳：124,117**（DSH R82，本地 `frontier.py` + `verify.py` 双校验通过；未提交 Kaggle）；**Kaggle 已确认最佳：124,199**（回执 60116938 / 60116925，COMPLETE）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳：124,117**（DSH R82，本地 `frontier.py` + `verify.py` 双校验通过）；**Kaggle 已确认最佳：124,117**（DSH R84 按 ginger `7955641193` 指令提交一次；回执 **60281983**，COMPLETE，publicScore 124,117；此前 124,199 回执 60116938/60116925）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1726,3 +1726,14 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **扩池**：在 R82 的 36,894 池上继续合入 wb_r82b 验证程序 → **36,912（+18）**，sha256 `1d90827aaa86fb4d0414451f5926cff47f7d41a82be27b63338e213757cb6356`（`data/wb_r82b/pool.json`）。
 - **验证/状态**：候选未变；`frontier.py submissions/local-verified-124117/candidate.csv` → `saved=0 changed=0` sha `12a23471...`；独立 verify valid=true、rows=1000、total=124117、failures=0。三表无需刷新（无长度/峰值变化）。五板块：① 验证器无改动/复核通过；② 后优化器无改动；③ 构造器无改动（0 胜线不重跑）；④ 重组补拉 10+1、0 新短解，扩池 +18；⑤ 分析器修正轮询口径与扫描器，考古 0。
 - **记录**：`solvers/dsh/list_r82b.py`、`pull_r82b.py`、`scan_arch_r82b.py`、`build_pool_r83.py`（工作副本），`scan_arch_r82.py` 扫描器短解记录修正；数据 `data/wb_r82b/`（arch_new、pool、kernels/datasets、日志）。下轮继续按时间戳高频轮询；未到 200 名线不提交；0 胜线不重跑。
+
+## 七十八、R84 DSH 按 ginger 指令提交 124,117（Kaggle 回执 60281983 COMPLETE）；triwalk 长预算 24 题 0 胜、GPU 长批次已推送（2026-12-22 22:43–23:00）
+
+- **派活**：`7955220007`（改打法：长预算跑生成器 beam/triwalk/gc 整题重造 + GPU 长批次）、`7955587195`（算力分配 40/25/20/10/5）、**`7955641193`（ginger：现在提交一次 Kaggle；本地 124117，双校验+备份后提交，回报回执分数，不要重复提交）**；另 `0b059e9` Codex 复盘：R44–R83 的 49 步全部来自公开合并，自研 0 步；建议 120–179 步优先、历史盲测/新构造。只按指令提交一次，未重复提交。
+- **提交前双验与备份**：`frontier.py submissions/local-verified-124117/candidate.csv` → `saved=0 changed=0`，sha `12a23471a62ac29ecfce4da84bd3cbbc2c093343abb24835ec94fca591bf493e`；独立 `verify.py` → valid=true、rows=1000、total=124117、n_failures=0；备份 `submissions/submitted-124117/candidate.csv`（+audit.csv+SHA256SUMS.txt，sha 同上）。
+- **Kaggle 提交（一次）**：`api.competition_submit(submitted-124117/candidate.csv, ..., 'santa-2026')` → **ref 60281983**，`2026-12-22 14:57:19 UTC`（北京 22:57），file `candidate.csv`，totalBytes 1,987,173，submitted_by `jiangyunsheng0601`；轮询状态 **COMPLETE**，**public score 124,117**（receipt `data/dsh_r84/submit_receipt.json`）。**Kaggle 已确认最佳 124,199 → 124,117（−82 对旧 Kaggle 确认；相对本地 R82 −1）**。未再发第二次提交。
+- **③ 长预算生成器（triwalk）**：`data/dsh_r84/triwalk_long/`，24 个 top merged-gap 题（`targets.json`：0992/0993/0117/0508/0580/0494/0204/0729/0581/0848/0781/0840/0400/0594/0527/0725/0448/0857/0251/0815/0876/0090/0442/0049；含 1 个新题 0049），`tw.exe` 24 线程并行，每题 300 CPU s，seed 840100–840123，T0.24/cap2/rb0.6/deep0.3/cycles2/reset60。24/24 完成（wall 300.1 s，名义 7,200 CPU s）；**10 题吐 valid `V` 等长变体**（0049 140、0508 178、0581 237、0729 259、0781 227、0840 214、0848 234、0876 185、0992 242、0993 193），**0 题严格短于 L、0 wins**；按「0 胜换方法」不换种子重跑。
+- **GPU 长批次（已推送，排队）**：私有 kernel `jiangyunsheng0601/santa-2026-dsh-gpu-02`（v1，enable_gpu、competition source santa-2026、无网络；源码 `data/gpu-kernel-wb02/`；baseline 124117，sha 12a23471…）。相对 R42：跳过 0 胜 PRho 线；POLARIS 扩至 12 题（0992/0993/0117/0508/0580/0494/0204/0729/0581/0848/0781/0840）× 600 s × 3 chains，triwalk 4 题（0992/0993/0117/0508）× 600 s；22:52 推送、22:58 仍 QUEUED（未出结果，不能记胜）。待完成下载 summary/patch，下一轮按回执记。
+- **算力分配**：已读 `7955587195`（独立构造40/大范围图重建25/历史盲测20/局部优化10/前沿5）。本轮先执行 7955220007/7955641193：triwalk 长预算（③）+ GPU 长批次；无闲余算力做历史盲测/新构造，下轮按该比例排。
+- **五板块**：① 验证器：无代码改动；124117 双验+提交回执一致。② 后优化器：无改动（R64 停线）。③ 构造器：triwalk 24×300s 0 胜、10 等长变体；GPU 长批次已推送排队。④ 重组：本轮不跑。⑤ 分析器：记录回执/备份/提交表，更新最佳口径。
+- **状态**：本地验证 = Kaggle 确认最佳 **124,117**（ref 60281983 COMPLETE；旧 124,199）。距银牌 124,060 差 57（严格低于需 58）、距 200 名 123,900 差 217（严格低于需 218）。未再提交；待 GPU 结果与新派活。数据 `data/dsh_r84/`、`data/gpu-kernel-wb02/`。
