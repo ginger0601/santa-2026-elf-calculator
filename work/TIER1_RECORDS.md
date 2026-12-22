@@ -1,6 +1,6 @@
 # Santa 2026 三档全扫 · 首档逐题算法台账（1000 题 × 8 算法）
 
-> 刷新口径（DSH R88）：算法列保留首档原始运行记录（父版本 124,177，预算 3s/题/算法，全部本地运行、未提交 Kaggle）；`当前长度`/`peak_live` 已按本地验证最佳 **124,107**（`submissions/local-verified-124107/candidate.csv`，SHA-256 `77997f52cef1b957de78ebed75b50a82fc4f6b397796ab56076ab3b30d5d3bc1`）刷新；`merged_hint_gap` 为四源合并提示差（2026-12-22 DSH 重算，0989 已按 74→74 修正为 0）。
+> 刷新口径（DSH R88）：算法列保留首档原始运行记录（父版本 124,177，预算 3s/题/算法，全部本地运行；当前 124,107 为本地验证新最佳（尚未再提交；Kaggle 已确认 124,117，ref 60281983 COMPLETE））；`当前长度`/`peak_live` 已按本地验证最佳 **124,107**（`submissions/local-verified-124107/candidate.csv`，SHA-256 `77997f52cef1b957de78ebed75b50a82fc4f6b397796ab56076ab3b30d5d3bc1`）刷新；`merged_hint_gap` 为四源合并提示差（2026-12-22 DSH 重算，0989 已按 74→74 修正为 0）。
 > 列含义：算法列写该算法返回状态，等长/更长/胜出时括号内为返回长度；`最佳算法` 为该题在首档 8 算法中与当前等长或更短的最短者（首档 0 题变短，虚拟最佳总量 124,177）。
 
 | id | 当前长度 | peak_live | hint_gap | merged_hint_gap | gc | triwalk | grasp | cpsat_cg | radix_hub | rewrite | splice | peephole2 | 最佳算法 |
