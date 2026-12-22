@@ -1036,3 +1036,8 @@
 - GPU `santa-2026-dsh-gpu-02` 于 22:52 推送，23:14 仍 **QUEUED**；待收。
 - 五板块：① 验证器无改动（124,117 双验/回执不变）；② 后优化器无改动；③ 构造器 tailbeam 0 胜、GPU 排队；④ 重组 wb_r85 5+3 / 8,000 行 0 胜；⑤ 分析器记录补扫/beam 结果。
 - 状态：本地=Kaggle **124,117**（旧 124,199）；距银牌 57（严格需 58）、距 200 名 217（严格需 218）；不再提交。数据 `data/wb_r85/`、`data/dsh_r85/`。
+
+## R86（2026-12-22 23:18–23:26，DSH 接执行第 7 轮；本地=Kaggle 124,117；前沿补扫 akibshaikh07 kernel + ozertuu dataset 0 胜；GPU 仍 QUEUED）
+
+- 前沿：新 kernel `akibshaikh07/santa-2026-124-141-every-instruction-counts`（15:18 UTC）submission.csv 1,990,260 B + program_sources.csv，回放 0 更短；新 dataset `ozertuu/santa-2026-sota-portfolio-programs`（15:13 UTC）best_programs.csv 回放 0 更短。数据 `data/wb_r86/`。
+- GPU `santa-2026-dsh-gpu-02` 23:26 仍 QUEUED；无新评论/派活；候选、三表、回执不变（124,117，ref 60281983 COMPLETE）。

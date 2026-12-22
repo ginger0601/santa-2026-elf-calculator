@@ -1747,3 +1747,8 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **GPU**：`jiangyunsheng0601/santa-2026-dsh-gpu-02` 自 22:52 推送后截至 23:14 仍 **QUEUED**（未运行，不能记胜）；待结果。
 - **五板块**：① 验证器：无代码改动；本地=Kaggle 最佳 124,117（ref 60281983 COMPLETE）复核未变。② 后优化器：无改动。③ 构造器：tailbeam 256/depth6 104 试 0 胜；GPU 仍排队。④ 重组：前沿补扫 5 kernel + 3 dataset / 8,000 行 0 胜。⑤ 分析器：新增 wb_r85 补扫与 tailbeam 结果记录。
 - **状态**：本地验证最佳 = Kaggle 已确认最佳 **124,117**（旧 124,199）；距银牌 124,060 差 57（严格需 58）、距 200 名 123,900 差 217（严格需 218）；未再提交 Kaggle。数据 `data/wb_r85/`、`data/dsh_r85/tailbeam_wide/`；脚本 `solvers/dsh/list_r85.py`、`pull_r85.py`、`scan_arch_r85.py`、`tailbeam_r85.py`。下轮先收 GPU 结果并按 0 胜换方法继续（历史盲测/独立构造）。
+
+## 八十、R86 前沿补扫 akibshaikh07 kernel + ozertuu dataset（0 胜）；GPU 长批次仍 QUEUED（2026-12-22 23:18–23:26；本地=Kaggle 124,117）
+
+- 新 kernel `akibshaikh07/santa-2026-124-141-every-instruction-counts`（15:18 UTC，拉取 `data/wb_r86/kernels/`：submission.csv 1,990,260 B、program_sources.csv 等）；新 dataset `ozertuu/santa-2026-sota-portfolio-programs`（15:13 UTC，拉取 `data/wb_r86/datasets/`：best_programs.csv、credits.json）。逐题回放对照 124,117，**0 更短**（其整份 124,141 高于本地最佳）。
+- GPU `jiangyunsheng0601/santa-2026-dsh-gpu-02` 仍 QUEUED（23:26）；无新派活/新评论。无候选变化；三表/回执不变。
