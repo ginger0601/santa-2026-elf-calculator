@@ -1041,3 +1041,11 @@
 
 - 前沿：新 kernel `akibshaikh07/santa-2026-124-141-every-instruction-counts`（15:18 UTC）submission.csv 1,990,260 B + program_sources.csv，回放 0 更短；新 dataset `ozertuu/santa-2026-sota-portfolio-programs`（15:13 UTC）best_programs.csv 回放 0 更短。数据 `data/wb_r86/`。
 - GPU `santa-2026-dsh-gpu-02` 23:26 仍 QUEUED；无新评论/派活；候选、三表、回执不变（124,117，ref 60281983 COMPLETE）。
+
+## R87（2026-12-22 23:26–23:55，DSH 接执行第 8 轮；本地=Kaggle 124,117；wb_r87 前沿 0 胜 + tailbeam 历史盲测 0/36 + GPU RUNNING）
+
+- 前沿 `wb_r87`：akibshaikh07 124-137 kernel（15:23，2,090 行）0 更短；ishankarnick 15:26 刷新 1,000 行 0 更短；alexchilton 15:31、leoprovorov 15:44 更新无输出；数据 `data/wb_r87/`。
+- 历史盲测：R44 父版 124,166 上，对 36 道后来改善题（49 步）做加宽 tailbeam（beam256/depth6/max_tail8，182 窗，26.9s）→ **0/36 恢复、0 胜**（`data/dsh_r85/blind_tailbeam/summary.json`）；tailbeam 方法停。
+- GPU `santa-2026-dsh-gpu-02`：23:27 QUEUED→**RUNNING**；23:53 仍运行，未记胜；后台轮询中。
+- 五板块：① 无改动（124,117/60281983）；② 无改动；③ tailbeam 盲测 0/36，GPU 运行；④ wb_r87 0 胜；⑤ 校准记录。
+- 状态：本地=Kaggle 124,117；距银牌 57、距 200 名 217；未再提交。数据 `data/wb_r87/`、`data/dsh_r85/blind_tailbeam/`。

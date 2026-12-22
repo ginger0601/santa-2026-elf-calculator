@@ -1752,3 +1752,11 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 
 - 新 kernel `akibshaikh07/santa-2026-124-141-every-instruction-counts`（15:18 UTC，拉取 `data/wb_r86/kernels/`：submission.csv 1,990,260 B、program_sources.csv 等）；新 dataset `ozertuu/santa-2026-sota-portfolio-programs`（15:13 UTC，拉取 `data/wb_r86/datasets/`：best_programs.csv、credits.json）。逐题回放对照 124,117，**0 更短**（其整份 124,141 高于本地最佳）。
 - GPU `jiangyunsheng0601/santa-2026-dsh-gpu-02` 仍 QUEUED（23:26）；无新派活/新评论。无候选变化；三表/回执不变。
+
+## 八十一、R87 新前沿补扫（akibshaikh07 124-137 等 0 胜）+ tailbeam 历史盲测 0/36 + GPU 长批次运行中（2026-12-22 23:26–23:55；本地=Kaggle 124,117）
+
+- **前沿补扫 `wb_r87`**：`akibshaikh07/santa-2026-124-137-every-instruction-counts`（15:23 UTC；submission.csv 1,990,256 B + program_sources 等，2,090 程序行）→ 0 更短；`ishankarnick/santa-2026-frontier-programs` 15:26 刷新（1,000 行）→ 0 更短；`alexchilton/rudolph-the-red-nosed-register-allocator` 15:31、`leoprovorov/cut-regrow-value-set-search-santa-2026` 15:44 更新无输出文件。数据 `data/wb_r87/`；无新短解。
+- **历史盲测/方法校准（Codex 复盘建议 20%）**：冻结 R44 父版 `submissions/local-verified-124166/candidate.csv`（124,166），对 R44→R83 实际改善的 **36 道题**（共 49 步）做加宽 tailbeam（beam256/depth6/max_tail8，182 个候选窗，26.9 s）——**0/36 恢复、0 胜**（`data/dsh_r85/blind_tailbeam/summary.json`）。说明 tailbeam 既不能找回历史短解，也不能在当前最佳上再进一步（R85 的 24 题 104 试亦 0 胜）；该方法停止，不换种子重跑。
+- **GPU 长批次**：`jiangyunsheng0601/santa-2026-dsh-gpu-02` 于 23:27 自动从 QUEUED 转 **RUNNING**（后台轮询 job）；截至 23:53 仍 RUNNING，日志/输出文件尚未可读，**未记胜**；继续等待结果，不重复推送。
+- **五板块**：① 验证器：无代码改动；本地=Kaggle 124,117（ref 60281983 COMPLETE）。② 后优化器：无改动。③ 构造器：tailbeam 历史盲测 0/36；GPU RUNNING。④ 重组：wb_r87 新拉 2 个有输出 kernel + 1 dataset 0 胜。⑤ 分析器：新增 tailbeam 历史盲测校准结果与 wb_r87 扫描记录。
+- **状态**：本地=Kaggle 最佳 **124,117**（旧 124,199）；距银牌 57、距 200 名 217。数据 `data/wb_r87/`、`data/dsh_r85/blind_tailbeam/`；脚本 `blind_tailbeam_r85.py`。待 GPU 结果与 Codex 生成器方案；未再提交 Kaggle。
