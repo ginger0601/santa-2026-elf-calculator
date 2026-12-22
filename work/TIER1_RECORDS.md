@@ -1,6 +1,6 @@
 # Santa 2026 三档全扫 · 首档逐题算法台账（1000 题 × 8 算法）
 
-> 刷新口径：算法列保留首档原始运行记录（父版本 124,177，预算 3s/题/算法，全部本地运行、未提交 Kaggle）；`当前长度`/`peak_live` 已按本地验证最佳 **124,139**（`submissions/local-verified-124139/candidate.csv`，SHA-256 `2939c1c3a6bde1392a757c35d23eaffc3fb534102fbd9a32065170985217462e`）刷新。
+> 刷新口径：算法列保留首档原始运行记录（父版本 124,177，预算 3s/题/算法，全部本地运行、未提交 Kaggle）；`当前长度`/`peak_live` 已按本地验证最佳 **124,139**（`submissions/local-verified-124138/candidate.csv`，SHA-256 `35ec3163c937dec56174718f84bd76d01f391f89d4b11945ce875f8cca911af3`）刷新。
 > 列含义：算法列写该算法返回状态，等长/更长/胜出时括号内为返回长度；`最佳算法` 为该题在首档 8 算法中与当前等长或更短的最短者（首档 0 题变短，虚拟最佳总量 124,177）。
 
 | id | 当前长度 | peak_live | hint_gap | merged_hint_gap | gc | triwalk | grasp | cpsat_cg | radix_hub | rewrite | splice | peephole2 | 最佳算法 |
@@ -889,7 +889,7 @@
 | scored_0882 | 23 | 10 | 0 | 0 | tie(23) | tie(23) | no_solution | tie(23) | tie_or_longer | tie(23) | tie(23) | tie(23) | - |
 | scored_0883 | 7 | 3 | 0 | 0 | tie(7) | tie(7) | no_solution | tie(7) | not_applicable | tie(7) | tie(7) | tie(7) | - |
 | scored_0884 | 96 | 32 | 0 | 0 | longer(98) | tie(96) | no_solution | tie(96) | not_applicable | tie(96) | tie(96) | tie(96) | - |
-| scored_0885 | 144 | 44 | 0 | 0 | longer(146) | tie(144) | no_solution | tie(144) | not_applicable | tie(144) | tie(144) | tie(144) | - |
+| scored_0885 | 143 | 42 | 0 | 0 | longer(146) | tie(144) | no_solution | tie(144) | not_applicable | tie(144) | tie(144) | tie(144) | - |
 | scored_0886 | 116 | 39 | 0 | 0 | longer(119) | tie(116) | no_solution | tie(116) | not_applicable | tie(116) | tie(116) | tie(116) | - |
 | scored_0887 | 3 | 2 | 0 | 0 | tie(3) | tie(3) | longer(4) | tie(3) | not_applicable | tie(3) | tie(3) | tie(3) | - |
 | scored_0888 | 111 | 34 | 0 | 0 | longer(113) | tie(111) | no_solution | tie(111) | not_applicable | tie(111) | tie(111) | tie(111) | - |

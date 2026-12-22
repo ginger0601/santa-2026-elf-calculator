@@ -872,3 +872,12 @@
 - 扩池 wb_r67 35,561→35,570（+9）；joint2 最长 24 题 0 胜（wall 183.8s）。
 - 三表至 124,139：wall 234（持平）、>=44 326、max 48、mismatch 3；0860 峰 32→38、0878 43→36、0900 44→37；路由 234/111/655。
 - 记录：REPORT 六十三节 + ROUNDS R67 + 三表；下轮继续高频前沿轮询 + 新池/换种子 joint2。
+
+## R69（2026-12-22 09:19–09:35，本地验证 124,139→124,138（-1），未提交 Kaggle；公开前沿轮询 + 扩池 joint2 长题搜索）
+
+- 派活与同步：`git fetch origin` 正常，origin/main `272aa52`（R67）与本地一致，工作区干净；issue #1 open standing，无新评论（最新 `7930250621`）。未提交 Kaggle（本地验证最佳 124,138，sha `35ec3163...`；回滚 124,139 `2939c1c3...`；Kaggle 已确认 124,199，ref 60116938）。
+- 公开前沿 `data/wb_r69/`（窗口 2026-12-22 00:19 UTC 后，12 kernel+7 dataset，19/19 OK）：37 份 >=1KB CSV、24 份合法 `id,program`；1 题更短 `scored_0885` 144→143（-1，goodpjw2008 dag-lns our_programs.csv，多份公开 submission 同程序）；patch sha `6152151d...`。
+- 双校验：frontier 1W/0L merged=124138 sha `35ec3163...` + recheck saved=0 同哈希 + verify.py valid=true rows=1000 total=124138 failures=0。
+- 扩池 wb_r69 36,419→36,420（+1）；joint2 最长 24 题 0 胜（wall 187.6s，seed6901）。
+- 三表至 124,138：wall 234（持平）、>=44 325（原 326）、max 48、mismatch 1；0885 峰 44→42；路由 234/111/655。
+- 记录：REPORT 六十四节 + ROUNDS R69 + 三表；下轮继续高频前沿轮询 + 新池/换种子 joint2。
