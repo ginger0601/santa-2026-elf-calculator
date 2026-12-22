@@ -990,3 +990,10 @@
   - 三表刷新：`data/regwall_wb124118.json` max 48、**wall 235（+1）**、**≥44 327（持平）**、mismatch 3；变化 `0176` 97→96 峰 42→35、`0224` 167→166 峰 48→48、`0299` 87→86 峰 29→32、`0839` 158→157 峰 44→48；路由 **235/111/654**；`work/PER_PUZZLE_ROUTING.md`、`work/TIER1_RECORDS.md` 重写，`work/PER_PUZZLE_LEDGER.md` 头部同步 124,118。
 - 五板块：① 验证器 无代码改动，双验通过；② 后优化器 无改动（R64 停线）；③ 构造器 无新算法（R79 停线不重跑）；④ 重组 公开前沿 −4、扩池 +6；⑤ 分析器 上述重算与补记。
 - 记录：REPORT 七十四节 + ROUNDS R80 + 三表；commit 见下；未提交 Kaggle。本地验证最佳 **124,118**（未提交，Kaggle 已确认仍 124,199）；按 Bibi 口径距银牌 124,060 差 58（严格低于需 59）、距 200 名 123,900 差 218（严格低于需 219）。下轮继续前沿轮询，等 Bibi/Codex 新派活。
+
+## R81（2026-12-22 20:40–21:05，DSH 接执行第 2 轮；本地保持 124,118，未提交 Kaggle；④ 隐式命中集 A/B 四题试点 0 胜停线）
+
+- 调度：Codex `7950946027` + PLAN `7021550` 改派④整题重组；先跑 0993、0494、0035、0006。base `submissions/local-verified-124118/candidate.csv` sha `064b7aff...`；Q 取 `data/wb_r78/pool.json`（36,803，sha `358ee695...`）固定下标 34/3/3/3；seed 790100+题号；预算每题每组 120 CPU s、8 并行、无 GPU、只本地。
+- 新代码 `solvers/dsh/implicit_hit.py`（sha256 `4deb0f4d341d38774c3fac20a6657e933196f9ebba86aca4b8fc951e016005bd`，776 行）：U=V(P)∪V(Q)∪单值救援候选（位集 |R({u})|≥1）；CP-SAT 隐式命中集 CEGAR（`sum x≤L−1−|T|`、单删强制项、失败闭包贪心 C 的 hitting cut）；闭包→首次推导→目标回溯去死值→schedule/repack12/64→replay；冲突场景位集 + `new_helpers(U)` 新值评分扩域；A 种子均匀抽有命中选择，B 命中数降序（top 24 + 相同 8 未命中抽样），扩域后清旧约束重建。偏差：未实现初始双值候选预筛；未补 0176 单/双换与 0494 历史快照两项回归；初域 CEGAR 两组共用，仅扩域 A/B 开关不同。
+- 结果（A/B 均无严格短解，无 patch，A=B=L）：0993 193/193 timeout，CPU 122.28/120.67，3 轮，U 256→352，fixed136，hits r0 3/3、r1 370/370、r2 667/935；0494 199/199 timeout，CPU 119.36/122.64，2 轮，U 282→346，fixed142，hits r0 881/881、r1 1654/1602；0035 99/99 unknown，CPU 117.11/117.05，U188，fixed28；0006 107/107 unknown，CPU 91.44/91.59，U213，fixed34。0006/0035 主问题 UNKNOWN 未触扩域，A/B 同状态；0494 r0 选择交集 8/32、r1 0/32，0993 r1 8/32、r2 0/32。A/B 净胜 0、可合并 0、0 真实闭合/0 排程/无峰值。合计 CPU 902.1 s（<5,760），墙钟约 126 s；部分进程略超 120 s≤2.64 s。
+- 停线：首批四题 0 胜，按 PLAN 不扩剩余 20 题。未改候选：frontier `saved=0 changed=0` sha `064b7aff...`；独立 verify valid=true 1000 行 0 失败；回滚同 124,118。数据 `data/dsh_r81/`（summary、8 份 JSON+log、pool4、batch_walls、run_r81_batch.py）。下轮等 Bibi/Codex 判定偏差与派活；0 胜线不重跑。
