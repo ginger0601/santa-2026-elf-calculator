@@ -942,3 +942,11 @@
 - **⑤ 三表刷新**：`data/refresh_tables_wb124125.py` → `data/regwall_wb124125.json`（sha `df4cbdd4...`）：max peak_live=48、wall 234（原 233）、≥44 327（原 326）、mismatch 1；变化仅 `scored_0504` 163→162（峰 40→48）；路由 234/111/655；`work/PER_PUZZLE_ROUTING.md`、`work/TIER1_RECORDS.md`、`work/PER_PUZZLE_LEDGER.md` 头部同步 124,125。
 - **五板块**：1 验证器：无改动；新候选 frontier+verify 双验通过 −1；0508 历史 126 R 全部严格回放/公式校验。2 后优化器：无改动（R64 停线）。3 构造器：MAP-Elites 分档 24 题 A/B 5 代完成，0 胜/净优势 0，零胜停线；无代码可用改动留待下轮。4 重组：公开前沿 1 题 −1、新池 +8；未跑 joint2/CP-SAT（按 PLAN 固定参照冻结）。5 分析器：三表刷至 124,125。
 - **状态**：本地验证最佳 **124,125**（`submissions/local-verified-124125/candidate.csv` sha `77c676f5...`），回滚 124,126（`c63cd922...`）；未提交 Kaggle；距银牌线 124,060 差 65、距 200 名 123,900 差 225（严格低于需 66/226）。下轮：按 Codex/PLAN 等待二审或新指示；继续公开前沿高频轮询 + 新池（36,457）；③ 零胜停线不换种子重跑。
+
+## R75（2026-12-22 15:19–15:45，本地验证 124,125→124,124（−1），未提交 Kaggle；公开前沿轮询 + 扩池 joint2 0 胜 + 三表刷新）
+- 同步：`git fetch origin` 正常，origin/main `c653311`（R74）工作区干净；issue #1 open standing，无新评论（最新 `7940719572`）。只本地跑，未提交 Kaggle。
+- 公开前沿 `data/wb_r75/`（窗口 2026-12-22 06:45 UTC 后）：7 kernel + 3 dataset（含 2 个刷新）全部下载 OK；56 份 ≥1KB CSV、53 份合法 `id,program` 头；唯一更短 `scored_0502` 150→149（gamerdsinghvi / ozertuu / sefacicek46 三份 124,132 submission 同程序），patch sha `a888b2db...`。
+- 双校验：frontier 1W/0L merged=124124 sha `54cee65c...` + recheck 同哈希 saved=0 + verify.py valid=true 1000 行 total=124124 0 失败；备份 `submissions/local-verified-124124/candidate.csv`。
+- 扩池 36,457→36,458（+1，sha `36a60cdf...`）；joint2 最长 24 题 0 胜（wall 206.9s，seed7501）。
+- 三表刷新：`data/regwall_wb124124.json` sha `8c38dcf1...` wall 234 / ≥44 327 / max 48 / mismatch 1；0502 峰 47→46；路由 234/111/655。
+- 记录：REPORT 七十节 + ROUNDS R75 + 三表，下轮继续前沿轮询。
