@@ -966,3 +966,11 @@
 - 扩池 36,802→36,803（+1，sha `358ee695...`）；joint2 最长 24 题 0 胜（wall 178.5s，seed7801）。
 - 三表刷新：`data/regwall_wb124122.json` wall 234 / ≥44 327 / max 48 / mismatch 0；0081 峰 36→33；路由 234/111/655。
 - 记录：REPORT 七十二节 + ROUNDS R78 + 三表，下轮继续前沿轮询。
+
+## R79（2026-12-22 19:35–19:52，本地验证保持 124,122，未提交 Kaggle；③ 固定步数单缺口搜索首版 + 0494/0508 双回归 + 四题 A/B 试点 0 胜停线）
+- 同步：`git fetch origin` 正常，origin/main `27a5a21`（Codex 二审 R74 + 新版 PLAN；R78 已记 `bb6272e`）与本地一致、工作区干净；issue #1 open standing，无新评论（最新 `7948665209`）。只本地跑、未提交 Kaggle（本地最佳 124,122 sha `57cdc97e...`，回滚 124,123 `e381e26e...`；Kaggle 已确认 124,199 ref 60116938 COMPLETE）。
+- 实现 `solvers/workbuddy/single_gap.py`（sha `7a88e419...`）：固定 L−1 单缺口模型（W=V−{x}、闭包 K、位掩码 D(W)、A 维护 I′=I∩D(W′)、B 只查 D 非空并记首次 I 变空深度；强/弱前向 + 临时值 h→u 反解换值；闭包→去死值→schedule(pref)/repack12/repack64→replay；beam 64、深度 8、process_time 硬截止；8 进程 Windows `__main__` 守卫）。
+- 回归：`data/wb_singlegap_r79_regress0494.json`（sha `bc0b1b71...`）复现历史 0494 200→199（root x=1，`857298→2477`、`4532205→230077`，199 步 pref 峰值 48 回放通过，CPU 100.86 s；窄验 41/7 候选不交、K2=203 闭合）；`data/wb_singlegap_r79_regress0508.json`（sha `132b3510...`）L=178 单一 D={212599496780482}、唯一换值候选 u=701428628962043、W′ 缺 3、D′={u}、I∩D′=∅ → A 拒/B 收、fake 177 不成立、两条恒等式真。
+- 四题 A/B 试点（0508/0176/0026/0494，120 CPU s/组/题，8 并行；三轮同代码同结果，分别 `data/wb_singlegap_r79/`、`r79b/`、`r79c/`，CPU 684.03 + 753.97 + 752.12 s，wall 118.3–118.5 s/批）：L/A/B = 0508 178/178/178、0176 97/97/97、0026 164/164/164、0494 199/199/199；三轮均 **0 胜、0 真实闭合、0 排程失败**；净胜 0、可合并 0。B 在 0176（root 1131，`45906883971→34503861568`）与 0508（root 16144，`407428948776544→538082620071720`）首换即 I′ 变空（first_empty=1），但均停在 min_mt=1 / min_missing=2、无闭合 → 按 PLAN 零胜停线，不扩 20 题。
+- 实际合并/双验：无新候选未合并；`frontier.py` 当前 124,122 自检 merged=124122 saved=0 changed=0 同哈希；独立 `verify.py` valid=true 1000 行 total=124122 0 失败。
+- 记录：REPORT 七十三节 + ROUNDS R79 + LEDGER 注记；未提交 Kaggle。

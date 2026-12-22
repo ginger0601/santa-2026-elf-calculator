@@ -1,6 +1,7 @@
 > 当前最佳（本地验证，未提交 Kaggle）：**124,122**（`submissions/local-verified-124122/candidate.csv`，SHA-256 `57cdc97ebd39a77b77d1a098096e8e8f5380748c2fab21e1fb2e203cda775fc5`；R78 公开前沿 1 题 −1：`scored_0081` 110→109；patch `data/wb_r78/patch.csv` sha `b3727b24...`，frontier 1W/0L merged=124122 + recheck 同哈希 saved=0 + verify valid=true 1000 行 0 失败；父版 124,123）。
 > 逐题最新台账：`work/TIER1_RECORDS.md`（三档全扫首档 1000 题 × 8 算法，按 124,122 刷新）与 `work/PER_PUZZLE_ROUTING.md`（按 124,122 重算：**234 题 peak=48 / 327 题 >=44**；相对 124,124 变化 2 题：`scored_0081` 110→109 峰 36→33、`scored_0660` 159→158 峰 48→48）。本文件下方为 C1–C3 批次（124,209 时点）历史台账，仅作历史保留。
 
+> R79（2026-12-22）：③ 固定步数单缺口搜索首版 + 0494 200→199 复现、0508 反例通过；四题 A/B 试点（0508 178/178/178、0176 97/97/97、0026 164/164/164、0494 199/199/199）三轮 0 胜、0 闭合、净胜 0，零胜停线不扩题；本地最佳保持 124,122 未提交 Kaggle；详见 work/REPORT.md 七十三节与 work/ROUNDS.md R79。
 > R78（2026-12-22）：公开前沿轮询吸收 1 题 −1（124,123→124,122：0081 110→109）；joint2 最长 24 题 0 胜（seed7801）；扩池 36,803；三表刷新 wall 234/≥44 327/max 48；详见 work/REPORT.md 七十二节与 work/ROUNDS.md R78。
 > R77（2026-12-22）：公开前沿轮询吸收 1 题 −1（124,124→124,123：0660 159→158）；joint2 最长 24 题 0 胜（seed7701）；扩池 36,802；三表刷新 wall 234/≥44 327/mismatch 0；详见 work/REPORT.md 七十一节与 work/ROUNDS.md R77。
 > R75（2026-12-22）：公开前沿轮询吸收 1 题 −1（124,125→124,124：0502 150→149）；joint2 最长 24 题 0 胜（seed7501）；扩池 36,458；三表刷新 wall 234/≥44 327/mismatch 1；详见 work/REPORT.md 七十节与 work/ROUNDS.md R75。
