@@ -1,9 +1,9 @@
-# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 124,124）
+# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 124,123）
 
-> 来源：`data/regwall_wb124124.json`（以 124,124 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-124124/candidate.csv`，SHA-256 `54cee65ccc3540a40f07a13738c35c5f6162bddf5a3ee1f728ef72662610977f`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
+> 来源：`data/regwall_wb124123.json`（以 124,123 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-124123/candidate.csv`，SHA-256 `e381e26eb7cd48ba3302b1d5059fab672d19b3779b148c7fdf99e69e6a8409ff`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
 > 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；全部只本地跑、未提交 Kaggle。
 
-刷新统计（基于 124,124）：max peak_live=48；**234 题顶满 48（register-bound）**、**327 题 ≥44**；与 124,125 快照相比变化题：scored_0502 150→149（peak 47→46），逐题明细见 `data/regwall_wb124124.json`。
+刷新统计（基于 124,123）：max peak_live=48；**234 题顶满 48（register-bound）**、**327 题 ≥44**；与 124,124 快照相比变化题：scored_0660 159→158（peak 48→48），逐题明细见 `data/regwall_wb124123.json`。
 
 | id | len | peak_live | register_wall | smooth1000/goals | route |
 |---|---:|---:|---|---:|---|
@@ -666,7 +666,7 @@
 | scored_0657 | 87 | 32 |  | 6/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0658 | 157 | 48 | Y | 0/30 | 窗口合成/精确打包（寄存器墙） |
 | scored_0659 | 78 | 30 |  | 19/32 | 光滑数/Pollard-Rho（乘法侧） |
-| scored_0660 | 159 | 48 | Y | 0/30 | 窗口合成/精确打包（寄存器墙） |
+| scored_0660 | 158 | 48 | Y | 0/30 | 窗口合成/精确打包（寄存器墙） |
 | scored_0661 | 209 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
 | scored_0662 | 152 | 46 |  | 1/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0663 | 162 | 48 | Y | 1/29 | 窗口合成/精确打包（寄存器墙） |

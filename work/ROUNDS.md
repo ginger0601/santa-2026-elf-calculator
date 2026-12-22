@@ -950,3 +950,11 @@
 - 扩池 36,457→36,458（+1，sha `36a60cdf...`）；joint2 最长 24 题 0 胜（wall 206.9s，seed7501）。
 - 三表刷新：`data/regwall_wb124124.json` sha `8c38dcf1...` wall 234 / ≥44 327 / max 48 / mismatch 1；0502 峰 47→46；路由 234/111/655。
 - 记录：REPORT 七十节 + ROUNDS R75 + 三表，下轮继续前沿轮询。
+
+## R77（2026-12-22 17:18–17:40，本地验证 124,124→124,123（−1），未提交 Kaggle；公开前沿轮询 + 扩池 joint2 0 胜 + 三表刷新）
+- 同步：`git fetch origin` 正常，origin/main `f5a6855`（R75）工作区干净；issue #1 open standing，无新评论（最新 `7941587918`）。只本地跑，未提交 Kaggle。
+- 公开前沿 `data/wb_r77/`（窗口 2026-12-22 08:20 UTC 后）：8 kernel + 8 dataset 全部下载 OK；35 份 ≥1KB CSV、24 份合法 `id,program` 头；唯一更短 `scored_0660` 159→158（12 份公开文件同程序），patch sha `9467d0a2...`。
+- 双校验：frontier 1W/0L merged=124123 sha `e381e26e...` + recheck 同哈希 saved=0 + verify.py valid=true 1000 行 total=124123 0 失败；备份 `submissions/local-verified-124123/candidate.csv`。
+- 扩池 36,799→36,802（+3，sha `e3ab59c6...`）；joint2 最长 24 题 0 胜（wall 161.1s，seed7701）。
+- 三表刷新：`data/regwall_wb124123.json` sha `b96e4de6...` wall 234 / ≥44 327 / max 48 / mismatch 0；0660 峰 48→48；路由 234/111/655。
+- 记录：REPORT 七十一节 + ROUNDS R77 + 三表，下轮继续前沿轮询。

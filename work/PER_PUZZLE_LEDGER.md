@@ -1,6 +1,7 @@
-> 当前最佳（本地验证，未提交 Kaggle）：**124,124**（`submissions/local-verified-124124/candidate.csv`，SHA-256 `54cee65ccc3540a40f07a13738c35c5f6162bddf5a3ee1f728ef72662610977f`；R75 公开前沿 1 题 −1：`scored_0502` 150→149；patch `data/wb_r75/patch.csv` sha `a888b2db...`，frontier 1W/0L merged=124124 + recheck 同哈希 saved=0 + verify valid=true 1000 行 0 失败；父版 124,125）。
-> 逐题最新台账：`work/TIER1_RECORDS.md`（三档全扫首档 1000 题 × 8 算法，按 124,124 刷新）与 `work/PER_PUZZLE_ROUTING.md`（按 124,124 重算：**234 题 peak=48 / 327 题 >=44**；相对 124,125 变化 1 题：`scored_0502` 150→149 峰 47→46）。本文件下方为 C1–C3 批次（124,209 时点）历史台账，仅作历史保留。
+> 当前最佳（本地验证，未提交 Kaggle）：**124,123**（`submissions/local-verified-124123/candidate.csv`，SHA-256 `e381e26eb7cd48ba3302b1d5059fab672d19b3779b148c7fdf99e69e6a8409ff`；R77 公开前沿 1 题 −1：`scored_0660` 159→158；patch `data/wb_r77/patch.csv` sha `9467d0a2...`，frontier 1W/0L merged=124123 + recheck 同哈希 saved=0 + verify valid=true 1000 行 0 失败；父版 124,124）。
+> 逐题最新台账：`work/TIER1_RECORDS.md`（三档全扫首档 1000 题 × 8 算法，按 124,123 刷新）与 `work/PER_PUZZLE_ROUTING.md`（按 124,123 重算：**234 题 peak=48 / 327 题 >=44**；相对 124,124 变化 1 题：`scored_0660` 159→158 峰 48→48）。本文件下方为 C1–C3 批次（124,209 时点）历史台账，仅作历史保留。
 
+> R77（2026-12-22）：公开前沿轮询吸收 1 题 −1（124,124→124,123：0660 159→158）；joint2 最长 24 题 0 胜（seed7701）；扩池 36,802；三表刷新 wall 234/≥44 327/mismatch 0；详见 work/REPORT.md 七十一节与 work/ROUNDS.md R77。
 > R75（2026-12-22）：公开前沿轮询吸收 1 题 −1（124,125→124,124：0502 150→149）；joint2 最长 24 题 0 胜（seed7501）；扩池 36,458；三表刷新 wall 234/≥44 327/mismatch 1；详见 work/REPORT.md 七十节与 work/ROUNDS.md R75。
 > R74（2026-12-22）：公开前沿轮询吸收 1 题 −1（124,126→124,125：0504 163→162，峰 40→48）；③ MAP-Elites 分档群体搜索（A 只按长度留前三 vs B 每档留最短再补位）24 题 5 代全跑完：423 次轨迹/子进程 CPU 7,082.3 s/wall 918.3 s，快照 1,692 条（调度失败 562），两组 0 胜、净优势 0、实际合并 0 步，零胜停线；三表刷新 wall 234/≥44 327/mismatch 1；详见 work/REPORT.md 六十九节与 work/ROUNDS.md R74。
 >
