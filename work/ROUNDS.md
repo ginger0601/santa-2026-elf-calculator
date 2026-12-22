@@ -1023,6 +1023,7 @@
 - 派活：`7955220007`（长预算生成器+GPU）、`7955587195`（算力分配 40/25/20/10/5）、`7955641193`（ginger：现在提交一次 Kaggle；不要重复提交）；已读 Codex 复盘 `0b059e9`（R44–R83 的 49 步全来自公开合并）。
 - **提交**：提交前 frontier saved=0 sha `12a23471...`、verify valid=true 1000 行 0 失败；备份 `submissions/submitted-124117/`（candidate+audit+SHA256SUMS）。一次 `competition_submit` → **ref 60281983**，2026-12-22 14:57:19 UTC，status **COMPLETE**，**publicScore 124,117**（receipt `data/dsh_r84/submit_receipt.json`）。未重复提交。
 - **③ triwalk 长预算**：`data/dsh_r84/triwalk_long/`，24 top merged-gap 题 ×300 CPU s，24 线程，seed 840100–840123，T0.24/cap2/rb0.6/deep0.3/cycles2/reset60 → 24/24 完成，10 题 valid 等长 `V` 变体，**0 严格更短、0 胜**；按 0 胜换方法，不重跑。
+- **③ gc 长预算（换方法）**：`data/dsh_r84/gc_midlong/`，24 道 120–179 步最高 gap 题（0508/0090/0442/0049/0965/0265/0438/0257/0497/0148/0468/0756/0680/0287/0335/0571/0915/0482/0671/0273/0314/0440/0742/0827）× 600 CPU s，24 线程，`gc.exe` anneal.cfg cyc600 rb0.5 repair6 seed 841000–841023：wall 602.2 s（名义 14,400 CPU s）；24 R 全部回放合法、**24 LONGER、0 TIE、0 胜**（invalid 0/missing 0）；按 0 胜再换方法，不换种子重跑。
 - **GPU 长批次**：推送私有 kernel `jiangyunsheng0601/santa-2026-dsh-gpu-02`（baseline 124117；跳过 PRho；POLARIS 12 题×600s×3 chains + triwalk 4 题×600s；`data/gpu-kernel-wb02/`），22:52 推送、22:58 QUEUED，结果待收（未记胜）。
 - **五板块**：① 验证器无代码改动，双验+回执一致；② 后优化器无改动；③ 构造器 triwalk 0 胜、GPU 已推送排队；④ 重组本轮不跑；⑤ 分析器记回执/提交表/口径。
 - **状态**：本地验证 = Kaggle 已确认最佳 **124,117**（旧 124,199，−82）；距银牌 124,060 差 57（严格需 58）、距 200 名 123,900 差 217（严格需 218）；按 7955587195 算力分配下轮继续。数据 `data/dsh_r84/`、`data/gpu-kernel-wb02/`、`submissions/submitted-124117/`。
