@@ -1715,3 +1715,14 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **五板块**：① 验证器：无改动；124117 frontier + recheck + verify 双验通过。② 后优化器：无改动（R64 停线）。③ 构造器：无改动；R79/R81 两个 0 胜线不重跑。④ 重组：公开前沿吸收 1 题 −1、扩池 +85；存量考古 0。⑤ 分析器：三表/hint 按 124,117 刷新，新增 `scan_arch_r82.py`、`list_r82.py`、`pull_r82.py`、`build_pool_r82.py` 等本地脚本。
 - **状态与下一步**：本地验证最佳 **124,117**（未提交；回滚 124,118；Kaggle 已确认最佳仍 124,199，ref 60116938/60116925 COMPLETE）。距银牌 124,060 差 **57**（严格低于需 58）、距第 200 名 123,900 差 **217**（严格低于需 218）；未到 200 名线不提交。下轮继续高频前沿轮询 + 存量考古；0 胜线不重跑；等 Bibi/Codex 新派活。
 - **记录**：本报告七十六节 + `work/ROUNDS.md` R82 + `data/wb_r82/`（arch_new、arch_arch、patch、pool、regwall/hints 在 `data/`）；`solvers/dsh/` 本轮无代码改动（沿用/未改 implicit_hit）。
+
+## 七十七、R83 轮询口径补正：补拉 10 个已存在 kernel 的更新 + 1 个 dataset（44,286 行，无新增短解；本地保持 124,117；2026-12-22 22:38–22:48）
+
+- **发现的轮询口径问题**：R82 的 `list_r82.py` 按 `ref` 是否在旧清单里来判定「新 kernel」，因此漏掉了**已存在但 `lastRunTime` 前进**的 kernel。当前榜单还显示 10 个这类更新（另有 1 个再次更新的 dataset）。已改为按 `lastRunTime/lastUpdated` 与历史最大值比较（`list_r82b.py`）；后续轮询一律按时间戳。
+- **补拉**（`data/wb_r82b/`，10 kernel + 1 dataset，55 文件；alexchilton `rudolph-the-red-nosed-register-allocator` 无可下载输出，仅拉到 notebook 源码，无 submission CSV，不计候选）：
+  - kernels：alexchilton/rudolph-the-red-nosed-register-allocator（09:03→14:31，无输出）、proamari/the-elf-calculator-drawn-santa-2026（06:18→14:28）、farshidamira/opprime-six-public-programs-in-1-place（07:41→14:22）、prvsiyan/santa-is-not-happy（05:46→14:16）、dennis6886/santa-2026-elf-calculator-public-merge（06:44→14:13）、avazaku/elf-calc-register-pressure-search（05:31→14:11）、leoprovorov/cut-regrow-value-set-search-santa-2026（08:53→14:01）、lucifer19/santa-2026-the-elf-calculator-x-ray（07:27→13:04）、evgendvorkin/santa-2026-inside-the-elf-s-calculator（11:19→12:44）、banany338/santa-2026-124-424-explained-triwalk-anneal（12:06→12:27）；dataset ishankarnick/santa-2026-frontier-programs（14:18→14:35）。
+  - 49 个含程序列 CSV / 44,286 行逐行估长+回放，对照 124,118 只找到 `scored_0861 146→145`（与 R82 已吸收的 145 程序 `7c824fe2877d` 相同；补拉中 proamari、prvsiyan、avazaku、dennis6886、farshidamira、ishankarnick 等也含同一程序），**没有 ≤144 或其它题更短**；对当前 124,117 无新增改进。
+- **版本考古复核**：修掉扫描器「同文件只记首个短解」的边界问题后重扫旧 `data/`（排除 wb_r82/wb_r82b）：**6,119 CSV / 3,000 合法程序表 / 2,741,365 行 / 0 更短**（`data/wb_r82/arch_old.json`，7.5s）；与 R82 结论一致。`alexchilton` 的 notebook 无输出，未作为程序来源。
+- **扩池**：在 R82 的 36,894 池上继续合入 wb_r82b 验证程序 → **36,912（+18）**，sha256 `1d90827aaa86fb4d0414451f5926cff47f7d41a82be27b63338e213757cb6356`（`data/wb_r82b/pool.json`）。
+- **验证/状态**：候选未变；`frontier.py submissions/local-verified-124117/candidate.csv` → `saved=0 changed=0` sha `12a23471...`；独立 verify valid=true、rows=1000、total=124117、failures=0。三表无需刷新（无长度/峰值变化）。五板块：① 验证器无改动/复核通过；② 后优化器无改动；③ 构造器无改动（0 胜线不重跑）；④ 重组补拉 10+1、0 新短解，扩池 +18；⑤ 分析器修正轮询口径与扫描器，考古 0。
+- **记录**：`solvers/dsh/list_r82b.py`、`pull_r82b.py`、`scan_arch_r82b.py`、`build_pool_r83.py`（工作副本），`scan_arch_r82.py` 扫描器短解记录修正；数据 `data/wb_r82b/`（arch_new、pool、kernels/datasets、日志）。下轮继续按时间戳高频轮询；未到 200 名线不提交；0 胜线不重跑。

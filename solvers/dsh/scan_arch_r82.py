@@ -88,8 +88,10 @@ def scan_file(path):
                     L = len(prog)
                     if L >= best[pid]:
                         continue
-                    # The parent process replays every short candidate before accepting it.
-                    wins.setdefault(pid, (L, str(path), ci, ps))
+                    # Keep the shortest candidate per puzzle in this file (columns/rows vary).
+                    old = wins.get(pid)
+                    if old is None or L < old[0]:
+                        wins[pid] = (L, str(path), ci, ps)
     except Exception:
         return None
     return (str(path), wins, rows)
@@ -128,7 +130,8 @@ def main():
             if not f.lower().endswith('.csv'):
                 continue
             p = os.path.join(dp, f)
-            isnew = ('wb_r82' + os.sep) in (p + os.sep)
+            parts = os.path.normpath(p).split(os.sep)
+            isnew = any(x in ('wb_r82', 'wb_r82b') for x in parts)
             if args.mode == 'arch' and isnew:
                 continue
             if args.mode == 'new' and not isnew:
