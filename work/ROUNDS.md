@@ -1086,3 +1086,9 @@
 - own generator A `own_generator.py`（top-K donor union + CP-SAT CEGAR）：0993 K10 infeasible 6.7s、K14 90s timeout 50 iter/824 cuts、K20 61s 2 iter/50 cuts；0672 K10 180s 249 iter/1474 cuts unknown；0621 K14 infeasible 8.7s；无短解。
 - own generator B `own_swap.py`（父版邻域单删 + 2删1加 exact swap，top20 donor union）：固定 24 题（selection_r72 longest8+band8+gap8），K20，60 CPU s/题，8并行 → **24/24 0 wins**（14 穷尽/10 到时；single 0/pair 0；测试 2,189,781 swaps；CPU 1021.3s；数据 `data/dsh_own_swap24/`）；**gate 未过，不扩 1000 题**。
 - 状态：本地=Kaggle **124,106 / 124,117**（ref 60281983）；距银牌 46、距 200 名 206；未再提交；下一轮改 own generator 后 24 题重测。
+
+## R93（2026-12-23 01:53–01:57，DSH 接执行第 14 轮；本地=124,106；生成器桌面审计，均未过前提门槛，不试点）
+
+- 按 Bibi `7961493075`（待批准审计）先做桌面审计：`work/GENERATOR_AUDIT.md`。CrossBeam（Apache-2.0，PyTorch+合成数据训练，BUSTLE/Logic 域）、DreamCoder（MIT，OCaml wake-sleep，库学习）、AbstractBeam（torch2.2.1、LambdaBeam 列表域、许可未明）均无「可能比现有 beam/triwalk 更短」的前提证明；训练/适配成本高（本机 GPU 额度仅剩 3.65h，token ¥1.50/h）。**不试点**。
+- 建议低成本：CrossBeam bottom-up 枚举去 neural 的 CPU DSL 小试点（<0.5天）或继续 own generator v2（3→2 swap/conflict 扩域）；神经训练需另批预算。
+- katsudonchan 124-114 verified lab（17:49）无 submission 输出；无新短解。本地=Kaggle 124,106/124,117 不变。

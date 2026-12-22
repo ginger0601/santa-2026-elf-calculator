@@ -1806,3 +1806,11 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **用量回报**（`7960522568`，已回帖 `7960935003`）：接执行起 5.06h / 437 calls / cacheRead 210.69M / 输入 1.815M / 输出 0.386M；按 DeepSeek Flash 空闲价（0.02/1/4 元每 M）≈ **¥7.57**（¥1.50/h）；连续跑≈¥35.9/天→50 元≈33h（1.4 天）；每日只活跃 5h→约 6–7 天；全会话 52h≈¥10.9、均 ¥5.04/天→约 10 天。
 - **五板块**：① 验证器无改动，124,106 双验不变；② 后优化器无改动；③ 构造器首版 own_generator/own_swap 24 题 0 胜，gate 未过不扩；④ 重组无改动；⑤ 分析器记录门禁结果与用量。
 - **状态**：本地=**124,106**（未再提交）；Kaggle=**124,117**（ref 60281983 COMPLETE）；距银牌 46（严格需 47）、距 200 名 206（严格需 207）。下一步：改进 own generator（更强候选/局部搜索，或按 Codex 方案），24 题重测；不换种子重复 0 胜线。
+
+## 八十七、R93 生成器桌面审计（待批准，未试点）：CrossBeam/DreamCoder/AbstractBeam 均未过前提门槛（2026-12-23 01:53–01:57）
+
+- 按 Bibi `7961493075` 的待批准审计派活，先做 **桌面审计**（未训练、未跑试点、未花 CPU/GPU；`work/GENERATOR_AUDIT.md`）。
+- 结论：CrossBeam（Apache-2.0，PyTorch 1.10+CUDA、需合成 BUSTLE/Logic 数据并训练 neural search）、DreamCoder（MIT，OCaml wake-sleep 库学习+识别器）、AbstractBeam（torch2.2.1、需合成数据；仓库许可未明）均在字符串/逻辑/列表域；本比赛是 1e18 无循环 48 寄存器整数 DAG，无任务分布、需要调度；没有「可能比现有 beam/triwalk 更短」的前提证明，且训练成本对本机 3.65h GPU 剩余额度/¥1.50/h token 不划算。**均不试点**。
+- 建议低成本下一步：① 把 CrossBeam 的 bottom-up 枚举框架（去 neural）改 DSL 做 CPU 小试点 <0.5 天；② 继续 own generator v2（3→2 swap/conflict 扩域）；神经训练需另行批准小预算。
+- 其他：katsudonchan 124-114 verified-public-lab（17:49）仅有验证日志、无 submission/program 输出，不构成候选；其余无新短解。
+- 状态：本地=Kaggle 124,106 / 124,117 不变；未再提交；距银牌 46、距 200 名 206。
