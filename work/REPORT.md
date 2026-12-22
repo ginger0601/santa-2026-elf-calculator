@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳：124,007**（DSH R94 公开前沿 124,010 波次 **99 题 −99**，本地 `frontier.py` + `verify.py` 双校验通过；尚未提交）；**Kaggle 已确认最佳：124,117**（DSH R84 按 ginger `7955641193` 指令提交一次；回执 **60281983**，COMPLETE，publicScore 124,117；此前 124,199 回执 60116938/60116925）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳：123,910**（DSH R96 公开前沿 LB 123,910 波次 **67 题 −97**，本地 `frontier.py` + `verify.py` 双校验通过；**<124,000 目标达成**；尚未再提交）；**Kaggle 已确认最佳：124,117**（DSH R84 按 ginger `7955641193` 指令提交一次；回执 **60281983**，COMPLETE，publicScore 124,117；此前 124,199 回执 60116938/60116925）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1831,3 +1831,12 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **elf_lns LNS 本地试跑**：raunakdey07 kernel 源码含 `elf_lns.cpp`（LNS 局部修复；非 GPU）；用 zig c++ 本地编译（自建 `bits/stdc++.h` shim，`data/dsh_elf_lns/elf_lns.exe`），输入当前 124,007 候选；固定 24 题（selection_r72）每题 60 CPU s、8 并行（KMAX=3、PAIR=0、LBEAM=30、DEEPK=3 默认）→ **24/24 输出均为等长、0 胜**（`data/dsh_elf_lns/run24/summary.json`，wall 180.5s；脚本 `run_elf_lns24.py`）。公开 kernel 日志本身也写 “LNS polishing skipped”；不重复跑同线。
 - **五板块**：① 验证器无改动；② 后优化器无改动；③ 构造器：elf_lns 0 胜；own generator v1 gate 0（R92）；④ 重组：18:00/18:04/18:11 补扫 0 胜；⑤ 分析器记录补扫/LNS 结果。
 - **状态**：本地=Kaggle **124,007 / 124,117**（ref 60281983 COMPLETE）不变；距银牌 53、距 200 名 107、距 <124,000 差 7。未再提交；仍等是否提交 124,007 的指示。
+
+## 九十一、R96 公开前沿 LB 123,910 波次：67 题 −97，本地 124,007→**123,910**（**<124,000 目标达成**；尚未再提交；2026-12-23 02:30–02:40）
+
+- **前沿更新**：18:27–18:28 UTC 出现 **LB 123,910 / 200 steps saved** 波次：`takuyakataiwa22fb055/santa-2026-123-910-steps-200-steps-saved`、`goodpjw2008/santa-2026-gap-guided-gpu-rebuild-lb-123-910`（无文件）、`ghazarosbarseghyan91/santa-2026-verified-merge`（无文件）；dataset `takuyakataiwa22fb055/santa-2026-124011-steps-public-baseline`（新）+ ghazaros kg-state 刷新。`data/wb_r99/` 拉取；**67 题更短、合计 −97**（`arch_new.json`）。
+- **收益（−97）**：`0494` 199→195（−4）最亮；`0594` 200→197、`0857` 193→190、`0204` 191→188（各 −3）；`0033` 199→197、`0090` 163→161、`0148` 156→154、`0251` 190→188、`0265` 175→173、`0268` 181→179、`0373` 192→190、`0403` 205→203、`0448` 193→191、`0508` 178→176、`0527` 194→192、`0725` 193→191、`0729` 258→256、`0781` 226→224、`0788` 202→200、`0870` 186→184、`0944` 191→189、`0992` 241→239、`0993` 193→191（各 −2）+ 其余 44 题各 −1。
+- **双验**：patch `data/wb_r99/patch.csv`（n=67，length=13336）sha256 `43c369b5dd52c073ca362f78b251ae8c5b472c9d9692eb5099bdb680e6803361`；`frontier.py 124007 --patch` → **67W/0L merged=123910 saved=97 changed=67**；recheck saved=0 changed=0 同哈希；独立 `verify.py` → **valid=true、rows=1000、total_instructions=123910、n_failures=0**。候选 `submissions/local-verified-123910/candidate.csv` sha256 `240a1a1102ffe9728daf3609ce85d5a6bd7bdc184d5d43e1df9131eeb9341052`；已复制共享 `submissions/local-verified-123910/`（含 audit）。回滚 124,007。
+- **三表/hint（按 123,910 刷新）**：`data/regwall_wb123910.json`：max 48、**wall 233（−2）**、**≥44 327（持平）**、mismatch 24、路由 **233/111/656**。四源 hint 差：hints_all 37/56、liuzewen 19/22、mfurkanyumsak 3/3、tuncay 0 → **合并 58 题 / 81 步**（较 124,007 的 111/176 降 53 题/95 步；差1 44、差2 8、差3 4、差4 1、差5 1）；`data/hints_merged_wb123910.json`。三表/LEDGER 已重写。
+- **五板块**：① 验证器无代码改动；123910 三验通过。② 后优化器无改动。③ 构造器 own generator 首版 24 题 gate 0（R92）；elf_lns LNS 0（R95）；本条是公开合并。④ 重组 **67 题 −97**。⑤ 分析器三表/hint 刷新。
+- **状态**：**本地验证最佳 123,910（<124,000 目标达成；尚未再提交）**；**Kaggle 已确认最佳 124,117**（ref 60281983 COMPLETE；22:57 按 ginger 指令提交一次）。距银牌 124,060 **已低 150**（追平要求已被超过）；距第 200 名 123,900 **还差 10（严格低于需 11）**。按「未到 200 名线不提交」，本轮未再提交；如要提交请指示。回滚 124,007。数据 `data/wb_r99/`、`data/regwall_wb123910.json`、`data/hints_merged_wb123910.json`；scripts `solvers/dsh/list_r99.py`、`pull_r99.py`、`scan_arch_r99.py`、`refresh_round99.py`。

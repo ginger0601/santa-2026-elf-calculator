@@ -32,6 +32,7 @@
 | **R88（本地验证新最佳，未再提交）** | **2026-12-23 00:25** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **124,107，`submissions/local-verified-124107/candidate.csv`** | **R84（124,117）** | **124,107（本地双校验）** | **−10** | **1000/1000 通过，总长 124,107；frontier+recheck+verify 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-124107/candidate.csv` · `77997f52cef1b957de78ebed75b50a82fc4f6b397796ab56076ab3b30d5d3bc1`** |
 | **R89（本地验证新最佳，未再提交）** | **2026-12-23 00:33** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **124,106，`submissions/local-verified-124106/candidate.csv`** | **R88（124,107）** | **124,106（本地双校验）** | **−1** | **1000/1000 通过，总长 124,106；frontier+recheck+verify 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-124106/candidate.csv` · `01305b88774ab795aa6632cad58f3cf9218c4abe5cadb443f584431d43ecc5b9`** |
 | **R94（本地验证新最佳，未再提交）** | **2026-12-23 02:07** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **124,007，`submissions/local-verified-124007/candidate.csv`** | **R89（124,106）** | **124,007（本地双校验）** | **−99** | **1000/1000 通过，总长 124,007；frontier+recheck+verify 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-124007/candidate.csv` · `6a93b0e4ab3ffe6a563467f7c9fc43c880d18b0430e4207bf8e46b2e82a77a33`** |
+| **R96（本地验证新最佳，<124,000 达成，未再提交）** | **2026-12-23 02:40** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **123,910，`submissions/local-verified-123910/candidate.csv`** | **R94（124,007）** | **123,910（本地双校验）** | **−97** | **1000/1000 通过，总长 123,910；frontier+recheck+verify 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-123910/candidate.csv` · `240a1a1102ffe9728daf3609ce85d5a6bd7bdc184d5d43e1df9131eeb9341052`** |
 
 ## R1 详情（2026-12-19）
 
@@ -1107,3 +1108,10 @@
 - wb_r95（18:00 波次 4 kernel/3 程序表/3,000 行）0 更短；wb_r96（18:04 波次 12 文件/6 程序表/6,000 行）0 更短；wb_r97 raunakdey07 124-010 submission 1,000 行 0 更短。
 - elf_lns：公开 raunakdey07 kernel 源码 `elf_lns.cpp` 本地 zig 编译（`data/dsh_elf_lns/elf_lns.exe`），124,007 候选，固定 24 题×60 CPU s，8 并行，KMAX3/PAIR0/LBEAM30 → **24/24 等长、0 胜**；`data/dsh_elf_lns/run24/summary.json`；0 胜不重跑。
 - 状态：本地=Kaggle 124,007/124,117 不变；距银牌53、200名107、<124000差7；未再提交；等提交指示。五板块：①无改动；②无改动；③elf_lns 0；④补扫0；⑤记录。
+
+## R96（2026-12-23 02:30–02:40，DSH 接执行第 17 轮；**本地验证 124,007→123,910（67 题 −97；<124,000 达成，未再提交）**；公开前沿 LB 123,910 波次）
+
+- 18:27–18:28 UTC：takuyakataiwa 123-910 steps-200-steps-saved、goodpjw2008 gap-guided-lb-123-910（无文件）、ghazaros verified-merge（无文件）、prvsiyan（无输出）；dataset takuyakataiwa 124011 public baseline（新）、ghazaros kg-state 刷新 → `data/wb_r99/`；**67 题 −97**（0494 199→195 −4；0594/0857/0204 各 −3；0033/0090/0148/0251/0265/0268/0373/0403/0448/0508/0527/0725/0729/0781/0788/0870/0944/0992/0993 各 −2；其余 44 题 −1）。
+- 双验：patch `data/wb_r99/patch.csv` n=67 len=13336 sha `43c369b5...`；frontier 124007→**123910**（67W/0L saved=97 changed=67）；recheck 无变化同哈希；verify valid=true 1000 行 0 失败；candidate sha `240a1a11...`；共享 `submissions/local-verified-123910/` 落盘；回滚 124,007。
+- 三表/hint：regwall max48 / **wall 233（−2）** / ≥44 327（平） / 路由 233/111/656 / mismatch24；hint 合并 **58 题/81 步**（原 111/176；hints_all 37/56、liuzewen 19/22、mfurkanyum 3/3）；三表/LEDGER 刷至 123,910。
+- 状态：**本地 123,910（<124,000 达成；未再提交）**；Kaggle 124,117（ref 60281983 COMPLETE）；银牌线 124,060 已低 150；第 200 名 123,900 还差 10（严格低于需 11）→ 按规则未提交。距 200 名线 10。五板块：① 双验通过；② 无改动；③ own generator/elf_lns 0 胜；④ 前沿 −97；⑤ 三表/hint 刷新。
