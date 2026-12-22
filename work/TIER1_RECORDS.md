@@ -1,6 +1,6 @@
 # Santa 2026 三档全扫 · 首档逐题算法台账（1000 题 × 8 算法）
 
-> 刷新口径（DSH R80）：算法列保留首档原始运行记录（父版本 124,177，预算 3s/题/算法，全部本地运行、未提交 Kaggle）；`当前长度`/`peak_live` 已按本地验证最佳 **124,118**（`submissions/local-verified-124118/candidate.csv`，SHA-256 `064b7aff1a137041bc3037f2c8627bc659fb2cb3e7a95fd30a054cf6137e1d9e`）刷新；`merged_hint_gap` 为四源合并提示差（2026-12-22 DSH 重算，0989 已按 74→74 修正为 0）。
+> 刷新口径（DSH R82）：算法列保留首档原始运行记录（父版本 124,177，预算 3s/题/算法，全部本地运行、未提交 Kaggle）；`当前长度`/`peak_live` 已按本地验证最佳 **124,117**（`submissions/local-verified-124117/candidate.csv`，SHA-256 `12a23471a62ac29ecfce4da84bd3cbbc2c093343abb24835ec94fca591bf493e`）刷新；`merged_hint_gap` 为四源合并提示差（2026-12-22 DSH 重算，0989 已按 74→74 修正为 0）。
 > 列含义：算法列写该算法返回状态，等长/更长/胜出时括号内为返回长度；`最佳算法` 为该题在首档 8 算法中与当前等长或更短的最短者（首档 0 题变短，虚拟最佳总量 124,177）。
 
 | id | 当前长度 | peak_live | hint_gap | merged_hint_gap | gc | triwalk | grasp | cpsat_cg | radix_hub | rewrite | splice | peephole2 | 最佳算法 |
@@ -865,7 +865,7 @@
 | scored_0858 | 32 | 13 | 0 | 0 | longer(34) | tie(32) | no_solution | tie(32) | not_applicable | tie(32) | tie(32) | tie(32) | - |
 | scored_0859 | 206 | 45 | 2 | 2 | value_set | tie(206) | no_solution | tie(206) | not_applicable | tie(206) | tie(206) | tie(206) | - |
 | scored_0860 | 127 | 41 | 1 | 0 | longer(132) | tie(130) | no_solution | tie(130) | not_applicable | tie(130) | tie(130) | tie(130) | - |
-| scored_0861 | 146 | 45 | 0 | 0 | longer(147) | timeout | no_solution | tie(146) | not_applicable | tie(146) | tie(146) | tie(146) | - |
+| scored_0861 | 145 | 36 | 0 | 0 | longer(147) | timeout | no_solution | tie(146) | not_applicable | tie(146) | tie(146) | tie(146) | - |
 | scored_0862 | 104 | 34 | 0 | 0 | tie(104) | tie(104) | no_solution | tie(104) | not_applicable | tie(104) | tie(104) | tie(104) | - |
 | scored_0863 | 30 | 11 | 0 | 0 | longer(31) | tie(30) | no_solution | tie(30) | not_applicable | tie(30) | tie(30) | tie(30) | - |
 | scored_0864 | 166 | 42 | 0 | 0 | longer(167) | tie(166) | no_solution | tie(166) | not_applicable | tie(166) | tie(166) | tie(166) | - |

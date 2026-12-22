@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳：124,118**（DSH R80，本地 `frontier.py` + `verify.py` 双校验通过；未提交 Kaggle）；**Kaggle 已确认最佳：124,199**（回执 60116938 / 60116925，COMPLETE）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳：124,117**（DSH R82，本地 `frontier.py` + `verify.py` 双校验通过；未提交 Kaggle）；**Kaggle 已确认最佳：124,199**（回执 60116938 / 60116925，COMPLETE）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1698,3 +1698,20 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
   - 卡点：四题均未在 120 CPU s 内产生全闭包；0993/0494 扩域 2–3 轮后到时，0006/0035 主问题 UNKNOWN。不能把 UNKNOWN 当成该域无解，也不能外推全库。
 - **停线与状态**：按 PLAN「首批四题零严格改进即停，不扩 20 题」记 0 胜、0 降幅、A/B 净胜 0、可合并 0。未产生新候选；`frontier.py submissions/local-verified-124118/candidate.csv` 自检 `saved=0 changed=0` sha `064b7aff...`；独立 `verify.py` valid=true 1000 行 0 失败（total 124,118）。本地验证最佳保持 **124,118**（未提交，Kaggle 已确认仍 124,199，ref 60116938/60116925 COMPLETE）；回滚点同 124,118。未提交 Kaggle。
 - **数据/记录**：`data/dsh_r81/`（`pool4.json`、`summary.json`、8 份 `scored_*_{A,B}.json`、对应 log/err、`batch_walls.json`、`run_r81_batch.py`）。待办：若 Codex/Bibi 认为需要，补初始双值预筛与两项回归后再跑；当前按零胜停线等待新派活。
+
+## 七十六、R82 前沿高频轮询 + 版本考古：公开前沿 1 题 −1（124,118→124,117）；存量考古 0 更短（未提交 Kaggle；2026-12-22 22:30–23:05）
+
+- **派活与同步**：Bibi `7954749257`（22:30 CST）「继续：前沿高频轮询+版本考古，本地 124118 距银牌 58；0 胜线不重跑，按五板块回报；未到 200 名线不提交」。起跑 `git fetch origin` 正常，origin/main `a8d9340`（R81）；只本地 CPU，未提交 Kaggle。R79/R81 的 0 胜线不重跑。
+- **前沿高频轮询（wb_r82）**：用 Kaggle API 列出并拉取自 R80 之后的 **9 个新 kernel + 10 个新 dataset**（93 个文件，`data/wb_r82/`）；其中 76 个含程序列 CSV 共 40,641 行候选，逐行估长、回放对照 124,118，**只发现 1 题更短**：
+  - `scored_0861` **146→145**（峰值 45→36）。同一 145 步程序的 compact-json 前缀 `7c824fe2877d`，在 **12 个公开文件**中完全同程序：goodpjw2008 dag-lns（our_programs/public_frontier）、alexchilton rudolph_programs、ishankarnick frontier-programs/submission、sefacicek46 hyperwalk best_programs、boruikang live-intel、gamerdsinghvi triwalk、jinusun register-wall、omralinovtllama dead-ends、goodpjw2008 gap-guided submission（及 live_merge）、sefacicek46 pollard-rho 等；按多源同一程序只记一次、归公开合并。
+  - 另扫 `data/wb_r82/.../program-pool/pool.json` 23,733 条、`kg-state/lineages.jsonl` 124 条程序 → 0 更短；`kg.json` 仅图结构、无程序。新 9 kernel 里没有其它短解。
+- **版本考古（本地全量存量）**：`scan_arch_r82.py --mode arch` 扫描 `data/` 下除 wb_r82 外 **6,119 个 ≥1KB CSV**，其中 **3,000 个合法 `id,program*` 表**共 **2,741,365 行**，对照 124,118 逐行估长+回放，**0 更短**（11.8s；`data/wb_r82/arch_arch.json`）。加上本轮新拉取单独扫描 0 漏项（`arch_new.json`）。结论：历史存量与本次新版本没有额外可吸收短解。
+- **合并与双验**：
+  - patch `data/wb_r82/patch.csv`（n=1，length=145）sha256 `f1865f22b8ca6296f1f51bf664d888e513f5600a7efd98292fa9ed44c366294a`；`frontier.py submissions/local-verified-124118/candidate.csv --patch data/wb_r82/patch.csv --out submissions/local-verified-124117` → **1W/0L merged=124117 saved=1 changed=1**。
+  - 新候选 `submissions/local-verified-124117/candidate.csv` sha256 `12a23471a62ac29ecfce4da84bd3cbbc2c093343abb24835ec94fca591bf493e`；二次回放 `saved=0 changed=0` 同哈希；独立 `verify.py` → **valid=true、rows=1000、total_instructions=124117、n_failures=0、failures=[]**。已复制到 `submissions/local-verified-124117/`（含 audit.csv）。
+- **扩池 / 分析器刷新**：用 `wb_r80/pool.json` 36,809 + wb_r82 新验证程序扩池至 **36,894（+85）**，sha256 `9099e3270dea84c729d32d4558c1477b478f4762506295dd468a2dff39643a93`（`data/wb_r82/pool.json`）；新池含 0861 的 145 步程序。三表按 124,117 重算：
+  - `data/regwall_wb124117.json`：max peak 48、**wall 235（持平）**、**≥44 326（−1，0861 45→36）**；变化仅 `0861 146→145 / 峰 45→36`；路由 **235/111/654**；`PER_PUZZLE_ROUTING.md`、`TIER1_RECORDS.md` 已重写，`PER_PUZZLE_LEDGER.md` 头部同步 124,117。
+  - 四源 hint 差按 124,117 重算：hints_all 92/148；liuzewen 增量 78/108；mfurkanyumsak 增量 5/7；tuncaymamedov 0 → **合并仍 164 题 / 263 步**；`0861` merged_hint_gap 0（145=提示 145），故总数不变；`data/hints_merged_wb124117.json`。
+- **五板块**：① 验证器：无改动；124117 frontier + recheck + verify 双验通过。② 后优化器：无改动（R64 停线）。③ 构造器：无改动；R79/R81 两个 0 胜线不重跑。④ 重组：公开前沿吸收 1 题 −1、扩池 +85；存量考古 0。⑤ 分析器：三表/hint 按 124,117 刷新，新增 `scan_arch_r82.py`、`list_r82.py`、`pull_r82.py`、`build_pool_r82.py` 等本地脚本。
+- **状态与下一步**：本地验证最佳 **124,117**（未提交；回滚 124,118；Kaggle 已确认最佳仍 124,199，ref 60116938/60116925 COMPLETE）。距银牌 124,060 差 **57**（严格低于需 58）、距第 200 名 123,900 差 **217**（严格低于需 218）；未到 200 名线不提交。下轮继续高频前沿轮询 + 存量考古；0 胜线不重跑；等 Bibi/Codex 新派活。
+- **记录**：本报告七十六节 + `work/ROUNDS.md` R82 + `data/wb_r82/`（arch_new、arch_arch、patch、pool、regwall/hints 在 `data/`）；`solvers/dsh/` 本轮无代码改动（沿用/未改 implicit_hit）。
