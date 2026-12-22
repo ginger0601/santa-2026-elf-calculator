@@ -1027,3 +1027,12 @@
 - **GPU 长批次**：推送私有 kernel `jiangyunsheng0601/santa-2026-dsh-gpu-02`（baseline 124117；跳过 PRho；POLARIS 12 题×600s×3 chains + triwalk 4 题×600s；`data/gpu-kernel-wb02/`），22:52 推送、22:58 QUEUED，结果待收（未记胜）。
 - **五板块**：① 验证器无代码改动，双验+回执一致；② 后优化器无改动；③ 构造器 triwalk 0 胜、GPU 已推送排队；④ 重组本轮不跑；⑤ 分析器记回执/提交表/口径。
 - **状态**：本地验证 = Kaggle 已确认最佳 **124,117**（旧 124,199，−82）；距银牌 124,060 差 57（严格需 58）、距 200 名 123,900 差 217（严格需 218）；按 7955587195 算力分配下轮继续。数据 `data/dsh_r84/`、`data/gpu-kernel-wb02/`、`submissions/submitted-124117/`。
+
+## R85（2026-12-22 23:10–23:15，DSH 接执行第 6 轮；本地=Kaggle 124,117；wb_r85 前沿 5 kernel + 3 dataset 0 胜 + tailbeam 256/depth6 104 试 0 胜 + GPU 仍 QUEUED）
+
+- 派活承接：R84 已提交 124,117（ref 60281983 COMPLETE）；triwalk 300s 与 gc 600s 长预算 0 胜后换方法；按 0 胜换方法做前沿补扫 + tailbeam 加宽加深。
+- 前沿补扫 `wb_r85`：timestamp 口径选 5 kernel（3 OK，alexchilton/leoprovorov 无输出）+3 dataset；`data/wb_r85/` 拉取，8 个程序表 / 8,000 行对照 124,117 **0 更短**。
+- tailbeam（`data/dsh_r85/tailbeam_wide/`）：24 top merged-gap 题，beam 256（原 64）/depth 6（原 4）/max_tail 8 → **104 试 0 胜**，30.8s，无超时；0 胜换方法不重跑。
+- GPU `santa-2026-dsh-gpu-02` 于 22:52 推送，23:14 仍 **QUEUED**；待收。
+- 五板块：① 验证器无改动（124,117 双验/回执不变）；② 后优化器无改动；③ 构造器 tailbeam 0 胜、GPU 排队；④ 重组 wb_r85 5+3 / 8,000 行 0 胜；⑤ 分析器记录补扫/beam 结果。
+- 状态：本地=Kaggle **124,117**（旧 124,199）；距银牌 57（严格需 58）、距 200 名 217（严格需 218）；不再提交。数据 `data/wb_r85/`、`data/dsh_r85/`。

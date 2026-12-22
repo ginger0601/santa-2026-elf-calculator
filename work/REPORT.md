@@ -1738,3 +1738,12 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **算力分配**：已读 `7955587195`（独立构造40/大范围图重建25/历史盲测20/局部优化10/前沿5）。本轮先执行 7955220007/7955641193：triwalk 长预算（③）+ GPU 长批次；无闲余算力做历史盲测/新构造，下轮按该比例排。
 - **五板块**：① 验证器：无代码改动；124117 双验+提交回执一致。② 后优化器：无改动（R64 停线）。③ 构造器：triwalk 24×300s 0 胜、10 等长变体；GPU 长批次已推送排队。④ 重组：本轮不跑。⑤ 分析器：记录回执/备份/提交表，更新最佳口径。
 - **状态**：本地验证 = Kaggle 确认最佳 **124,117**（ref 60281983 COMPLETE；旧 124,199）。距银牌 124,060 差 57（严格低于需 58）、距 200 名 123,900 差 217（严格低于需 218）。未再提交；待 GPU 结果与新派活。数据 `data/dsh_r84/`、`data/gpu-kernel-wb02/`。
+
+## 七十九、R85 前沿补扫 5 kernel + 3 dataset（0 胜）+ 加宽/加深 tailbeam 24 题（104 试 0 胜）；GPU 长批次仍 QUEUED（2026-12-22 23:10–23:15；本地=Kaggle 124,117）
+
+- **背景**：R84 已按 ginger 指令提交 124,117（ref 60281983 COMPLETE）；R84 triwalk 长预算 24×300s 0 胜、gc 长预算 24×600s 24 LONGER 0 胜后换方法。R85 做小规模前沿补扫 + 加宽 tailbeam + 等 GPU 长批次。
+- **前沿补扫（wb_r85，时间戳口径）**：`list_r85.py` 对比历史最大值，抓到 5 个 kernel 更新（boruikang live-intel 15:03、alexchilton register-allocator 15:02（无输出）、moranzavdi o-engine-log 14:58、ramprasadatluri parallel-triwalk-lns 14:54、leoprovorov engine-race 14:54（无输出））+ 3 个 dataset 刷新（ishankarnick 15:09、boruikang 15:02、leoprovorov 14:53）；拉取 `data/wb_r85/`，扫描 8 个程序表 / **8,000 行**对照 124,117 → **0 更短**（`arch_new.json`）。
+- **④ beam 方法（tail resynthesis，加宽加深）**：`data/dsh_r85/tailbeam_wide/`；对 24 个 top merged-gap 题（同 R84 triwalk target 24）做尾窗口重合成，beam **256**（原 64）、depth **6**（原 4）、max_tail 8；共 **104 个候选窗口**全部评估完，**0 更短 / 0 胜**，elapsed 30.8 s（未触 8s 单试限，无超时）；这是 R29 原版 tailbeam（beam64/depth4、全库 3031 窗、0 胜）的加宽加深复测，按 0 胜换方法不重跑。
+- **GPU**：`jiangyunsheng0601/santa-2026-dsh-gpu-02` 自 22:52 推送后截至 23:14 仍 **QUEUED**（未运行，不能记胜）；待结果。
+- **五板块**：① 验证器：无代码改动；本地=Kaggle 最佳 124,117（ref 60281983 COMPLETE）复核未变。② 后优化器：无改动。③ 构造器：tailbeam 256/depth6 104 试 0 胜；GPU 仍排队。④ 重组：前沿补扫 5 kernel + 3 dataset / 8,000 行 0 胜。⑤ 分析器：新增 wb_r85 补扫与 tailbeam 结果记录。
+- **状态**：本地验证最佳 = Kaggle 已确认最佳 **124,117**（旧 124,199）；距银牌 124,060 差 57（严格需 58）、距 200 名 123,900 差 217（严格需 218）；未再提交 Kaggle。数据 `data/wb_r85/`、`data/dsh_r85/tailbeam_wide/`；脚本 `solvers/dsh/list_r85.py`、`pull_r85.py`、`scan_arch_r85.py`、`tailbeam_r85.py`。下轮先收 GPU 结果并按 0 胜换方法继续（历史盲测/独立构造）。
