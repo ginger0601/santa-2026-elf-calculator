@@ -1790,3 +1790,9 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **124,111 余波补扫 `wb_r90`**：16:29–16:36 UTC 另有 6 kernel + 3 dataset（omralinovtllama 124-111、dennis6886 public-merge、alexchilton（无输出）、goodpjw2008 gap-guided-lb-124-111、sefacicek46 beam-dict/hyperwalk-pollard-rho-lb-124-111；alexchilton/sfacicek46/goodpjw2008 dataset 刷新）→ 14 程序表 / 14,000 行对照 124,106 **0 更短**（`data/wb_r90/arch_new.json`）。
 - **五板块**：① 验证器无代码改动；本地=124,106（未再提交），Kaggle 已确认 124,117（ref 60281983）。② 后优化器无改动。③ 构造器：GPU 长批次完成 0 胜（POLARIS 12 题 600s×3 + triwalk 4 题 600s）；按 0 胜换方法。④ 重组：wb_r90 补扫 0 胜。⑤ 分析器：记录 GPU 结果/额度；本地三表/hint 仍 124,106。
 - **状态**：本地验证最佳 **124,106**（尚未提交）；Kaggle 已确认最佳 124,117（ref 60281983 COMPLETE）；距银牌 124,060 差 46（严格低于需 47）、距 200 名 123,900 差 206（严格低于需 207）。数据 `data/gpu-run-wb02/`、`data/wb_r90/`。
+
+## 八十五、R91 补扫 17:01–17:20 UTC 波次（69,201 + 6,000 行，0 胜；本地保持 124,106）
+
+- `wb_r91`：16:36–17:01 UTC 7 kernel + 5 dataset（alexchilton、avazaku、ghazaros error-chunk、jakiduy sota-portfolio-merge-lb-124-795、prvsiyan、lucifer19 x-ray、banany338；georgymamarin two-program-lineages、ghazaros program-pool、ishankarnick frontier、leoprovorov ice-and-fire、lucifer19 x-ray-programs 刷新）→ 128 文件 / 107 程序表 / **69,201 行**对照 124,106 **0 更短**。
+- 17:01–17:20 UTC 再有 leoprovorov engine-race（无输出）、ishankarnick frontier 17:15、leoprovorov ice-and-fire 17:20 刷新 → 6,000 行对照 124,106 **0 更短**；`wb_r92` 记录。
+- 无候选变化；本地最佳 **124,106**（未再提交），Kaggle 已确认 124,117（ref 60281983 COMPLETE）。三表/hint 保持 124,106。

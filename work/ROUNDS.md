@@ -1074,3 +1074,8 @@
 - GPU `jiangyunsheng0601/santa-2026-dsh-gpu-02`：23:27 RUNNING → 01:11 COMPLETE；总 elapsed 6041.8s（2×T4，errors=[]），**0 wins、patch 空**；POLARIS 12 题×600s×3 chains 全等长（elapsed 3604.5s，gpu 1482–4418/进程），triwalk 4 题×600s 3 个等长块（elapsed 2400.1s）；额度 used 8460.4s/21600s（remaining 13139.6s）。数据 `data/gpu-run-wb02/`。
 - 124,111 余波 `wb_r90`：6 kernel + 3 dataset；14 程序表 / 14,000 行对照 124,106 → 0 更短（`data/wb_r90/arch_new.json`）。
 - 状态：本地验证最佳 **124,106**（尚未再提交；Kaggle 仍 124,117 ref 60281983）；距银牌 46（严格需 47）、距 200 名 206（严格需 207）。五板块：① 无改动；② 无改动；③ GPU 长批次 0 胜、按 0 胜换方法；④ wb_r90 0 胜；⑤ 记录 GPU 结果/额度。
+
+## R91（2026-12-23 01:13–01:25，DSH 接执行第 12 轮；本地=124,106；wb_r91 69,201 行 0 胜 + wb_r92 6,000 行 0 胜）
+
+- `wb_r91`（16:36–17:01 UTC：7 kernel + 5 dataset）128 文件 / 107 程序表 / 69,201 行对照 124,106 → 0 更短；`wb_r92`（17:01–17:20：leoprovorov engine-race 无输出、ishankarnick frontier、leoprovorov ice-and-fire）6,000 行 → 0 更短。
+- 候选/三表/hint 不变；本地 124,106（未再提交），Kaggle 124,117（ref 60281983 COMPLETE）；距银牌 46、距 200 名 206。
