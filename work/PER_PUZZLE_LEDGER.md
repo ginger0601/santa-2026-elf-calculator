@@ -1,6 +1,8 @@
 > 当前最佳（本地验证，未提交 Kaggle）：**124,138**（`submissions/local-verified-124138/candidate.csv`，SHA-256 `35ec3163c937dec56174718f84bd76d01f391f89d4b11945ce875f8cca911af3`；R69 公开前沿吸收：`scored_0885` 144→143（峰 44→42），-1，goodpjw2008 dag-lns our_programs.csv 等多份新公开同程序，patch `data/wb_r69/patch.csv` sha `6152151d...`，frontier 1W/0L merged=124138 + recheck 同哈希 + verify valid=true 1000 行 0 失败；父版 124,139）。Kaggle 已确认最佳仍 124,199（ref 60116938，R20；按宝砸口径只本地跑，未到 200 名线 123,967 不提交）。
 > 逐题最新台账：`work/TIER1_RECORDS.md`（三档全扫首档 1000 题 × 8 算法，按 124,138 刷新；首档 0 胜，虚拟最佳 124,177 为首档运行父版时点）与 `work/PER_PUZZLE_ROUTING.md`（按 124,138 重算：**234 题 peak=48 / 325 题 >=44**；相对 124,139 变化 1 题：0885，144→143、峰 44→42）。本文件下方为 C1–C3 批次（124,209 时点）历史台账，仅作历史保留。
 
+> R70（2026-12-22）：构造器双点抵消首版 24 题 A/B 0 胜（0508 等长回归通过，父版 124,138 未变，逐题长度/峰值无变化，详见 work/REPORT.md 六十五节与 work/ROUNDS.md R70）。
+
 > 当前最佳（Kaggle 已确认）：**124,209**（ref 60102473，COMPLETE，R17；`submissions/submitted-124209/candidate.csv`，SHA-256 `b9a8ef7705840214c2562a3beb286abb64f42e93a16fec3332ae8bcb91649c20`；frontier 1W/0L + verify valid=true 1000 行 0 失败）。
 > 历史折线：124,213 → 124,212（R14 `scored_0059` 123→122，公开） → 124,211（R15 `scored_0238` 129→128，公开） → 124,210（R16 `scored_0733` 86→85，公开 124,213 前沿） → **124,209**（R17 `scored_0757` 118→117，**本地 gc 长预算慢冷**）。
 > 说明：本表按宝砸“逐题优化、本地记账、供 Muse 逐题审查”的要求维护；每格写清来源（公开/本地求解器+批次）、耗时、结果（含 0 收益）。
