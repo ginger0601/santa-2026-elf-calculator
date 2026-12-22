@@ -3,6 +3,7 @@
 
 > R85（2026-12-22，DSH 接执行第 6 轮）：前沿补扫 wb_r85 5 kernel+3 dataset / 8,000 行 0 更短；tailbeam 加宽加深（beam256/depth6，24 题 104 试）0 胜；GPU 长批次仍 QUEUED；本地=Kaggle 124,117（60281983）不变；详见 work/REPORT.md 七十九节。
 > R84（2026-12-22，DSH 接执行第 5 轮）：按 ginger `7955641193` 双验+备份后**提交 Kaggle 一次，ref 60281983 = 124,117 COMPLETE**（旧 124,199，−82）；triwalk 长预算 24×300s 0 胜（10 等长变体）；GPU 长批次 kernel `santa-2026-dsh-gpu-02` 已推送排队（待收）；详见 work/REPORT.md 七十八节与 work/ROUNDS.md R84。
+> R92（2026-12-23，DSH 接执行第 13 轮）：own generator 首版（multi-donor CEGAR + 父版 2→1 swap）固定 24 题对照 **0 胜**（2,189,781 swaps / 1,021 CPU s；14 穷尽/10 到时）→ gate 未过不扩 1000；用量回帖 7960935003；本地=Kaggle 124,106/124,117 不变；详见 work/REPORT.md 八十六节。
 > R90（2026-12-23，DSH 接执行第 11 轮）：GPU 长批次 2×T4 100.7 分钟（POLARIS 12 题×600s×3 + triwalk 4 题×600s）**0 胜**、patch 空；额度 8460.4s/21600s；wb_r90 124,111 余波 14 表/14,000 行 0 更短；本地最佳保持 **124,106**（未再提交；Kaggle 124,117 ref 60281983）；详见 work/REPORT.md 八十四节。
 > R89（2026-12-23，DSH 接执行第 10 轮）：124,111 波次追加 `scored_0336` 139→138，本地 124,107→**124,106**（未再提交；Kaggle 仍 124,117 ref 60281983）；扩池 36,925（+1）；三表 234/325/124,106，hint 162/257；GPU 长批次仍 RUNNING；详见 work/REPORT.md 八十三节与 work/ROUNDS.md R89。
 > R88（2026-12-23，DSH 接执行第 9 轮）：公开前沿 124,112 波次吸收 **9 题 −10**，本地 124,117→**124,107**（未再提交；Kaggle 已确认仍 124,117 ref 60281983）；扩池 36,912→36,924（+12）；三表 234/324/124,107，hint 合并 162/257；GPU 长批次仍 RUNNING；详见 work/REPORT.md 八十二节与 work/ROUNDS.md R88。

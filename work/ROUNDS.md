@@ -1079,3 +1079,10 @@
 
 - `wb_r91`（16:36–17:01 UTC：7 kernel + 5 dataset）128 文件 / 107 程序表 / 69,201 行对照 124,106 → 0 更短；`wb_r92`（17:01–17:20：leoprovorov engine-race 无输出、ishankarnick frontier、leoprovorov ice-and-fire）6,000 行 → 0 更短。
 - 候选/三表/hint 不变；本地 124,106（未再提交），Kaggle 124,117（ref 60281983 COMPLETE）；距银牌 46、距 200 名 206。
+
+## R92（2026-12-23 01:32–02:00，DSH 接执行第 13 轮；本地=124,106；own generator 首版 24 题 gate 0 胜→不扩 1000；用量已回帖）
+
+- 派活 `7960602274`「自己的生成器」；`7960522568` 用量：接执行 5.06h / 437 calls / cacheRead 210.69M / input1.815M / output0.386M ≈¥7.57（¥1.50/h）；连续 24h≈¥35.9→50 元≈33h；5h/天≈6–7 天；全会话52h≈¥10.9（回帖 7960935003）。
+- own generator A `own_generator.py`（top-K donor union + CP-SAT CEGAR）：0993 K10 infeasible 6.7s、K14 90s timeout 50 iter/824 cuts、K20 61s 2 iter/50 cuts；0672 K10 180s 249 iter/1474 cuts unknown；0621 K14 infeasible 8.7s；无短解。
+- own generator B `own_swap.py`（父版邻域单删 + 2删1加 exact swap，top20 donor union）：固定 24 题（selection_r72 longest8+band8+gap8），K20，60 CPU s/题，8并行 → **24/24 0 wins**（14 穷尽/10 到时；single 0/pair 0；测试 2,189,781 swaps；CPU 1021.3s；数据 `data/dsh_own_swap24/`）；**gate 未过，不扩 1000 题**。
+- 状态：本地=Kaggle **124,106 / 124,117**（ref 60281983）；距银牌 46、距 200 名 206；未再提交；下一轮改 own generator 后 24 题重测。

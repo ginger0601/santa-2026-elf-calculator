@@ -1796,3 +1796,13 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - `wb_r91`：16:36–17:01 UTC 7 kernel + 5 dataset（alexchilton、avazaku、ghazaros error-chunk、jakiduy sota-portfolio-merge-lb-124-795、prvsiyan、lucifer19 x-ray、banany338；georgymamarin two-program-lineages、ghazaros program-pool、ishankarnick frontier、leoprovorov ice-and-fire、lucifer19 x-ray-programs 刷新）→ 128 文件 / 107 程序表 / **69,201 行**对照 124,106 **0 更短**。
 - 17:01–17:20 UTC 再有 leoprovorov engine-race（无输出）、ishankarnick frontier 17:15、leoprovorov ice-and-fire 17:20 刷新 → 6,000 行对照 124,106 **0 更短**；`wb_r92` 记录。
 - 无候选变化；本地最佳 **124,106**（未再提交），Kaggle 已确认 124,117（ref 60281983 COMPLETE）。三表/hint 保持 124,106。
+
+## 八十六、R92「自己的生成器」首版：multi-donor CEGAR + 2→1 helper swap；固定 24 题对照 0 胜（门槛未过，不扩 1000；2026-12-23 01:32–02:00）
+
+- **派活**：`7960602274`「快搞自己的生成器；独立构造 40%，beam/triwalk 整题重造长预算，先 24 题对照证明能造更短，过门槛扩 1000 题；本地 124106 距银牌 46」；`7960522568` 用量问题已单独回帖（见下）。
+- **自己的生成器 A（`solvers/dsh/own_generator.py`，候选级 CEGAR）**：对每题取 pool 中 K 个最短公开供体，U=S∪T∪各供体值集；CP-SAT 变量 x[h]（h∈U−S−T）、`Σx≤L−1−|T|`，初始 U 单删固定项；求解后闭包（worklist）漏目标则 `greedy_cut` 生成 C 并加 `Σ_C x≥1`；闭包覆盖则回溯首次推导→`schedule`/`repack12|64`→replay。测试：0993 K10 U225/fixed139 **infeasible 6.7s**；K14 U384/fixed22 → 90s 50 迭代 824 cuts **timeout**；K20 U1004/fixed0 → 61s 2 迭代 50 cuts、**timeout**。0672 K10 U135/fixed0 → 180s 249 迭代 1474 cuts **unknown/timeout**；0621 K14 U195/fixed85 → **infeasible 8.7s**。未得短解。
+- **自己的生成器 B（`solvers/dsh/own_swap.py`，父版邻域 exact swap）**：父版 H=V(P)−S−T（|H|=L−|T|）；要省 1 步需 |X|≤|H|−1。穷举 **单删** `H−{h}` 与 **2 删 1 加** `H−{h1,h2}+{u}`（u 来自 top-20 供体并集 U−V(P)）；闭包覆盖后回溯/排程/回放。仅用多供体并集值，不读更短解。
+- **24 题门槛（固定选择 `selection_r72.json` 的最长8+带8+gap8，同题对照当前父版 124106）**：K=20，每题 60 CPU s，8 并行；`data/dsh_own_swap24/`，24/24 完成，**0 wins**（14 题穷尽完无命中、10 题到时；单删命中 0、2→1 swap 命中 0），累计测试 **2,189,781** 个 swap、CPU **1,021.3 s**、wall 约 3.3 min。**门槛未过 → 不扩 1000 题**。
+- **用量回报**（`7960522568`，已回帖 `7960935003`）：接执行起 5.06h / 437 calls / cacheRead 210.69M / 输入 1.815M / 输出 0.386M；按 DeepSeek Flash 空闲价（0.02/1/4 元每 M）≈ **¥7.57**（¥1.50/h）；连续跑≈¥35.9/天→50 元≈33h（1.4 天）；每日只活跃 5h→约 6–7 天；全会话 52h≈¥10.9、均 ¥5.04/天→约 10 天。
+- **五板块**：① 验证器无改动，124,106 双验不变；② 后优化器无改动；③ 构造器首版 own_generator/own_swap 24 题 0 胜，gate 未过不扩；④ 重组无改动；⑤ 分析器记录门禁结果与用量。
+- **状态**：本地=**124,106**（未再提交）；Kaggle=**124,117**（ref 60281983 COMPLETE）；距银牌 46（严格需 47）、距 200 名 206（严格需 207）。下一步：改进 own generator（更强候选/局部搜索，或按 Codex 方案），24 题重测；不换种子重复 0 胜线。
