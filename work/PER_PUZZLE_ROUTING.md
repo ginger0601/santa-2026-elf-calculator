@@ -1,9 +1,9 @@
 # Santa 2026 逐题算法路由表（Portfolio，基于本地验证 124,126）
 
-> 来源：`data/regwall_wb124126.json`（以 124,126 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-124126/candidate.csv`，SHA-256 `c63cd92241ec0d5d2c28e75e7be5c2168c272aaed683eea84194feb3de8dec0a`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
+> 来源：`data/regwall_wb124125.json`（以 124,125 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-124125/candidate.csv`，SHA-256 `77c676f5f6cdf8f7c4ae28281e3a1926f39a97bb0c60edff3397774dc2e713ed`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
 > 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；全部只本地跑、未提交 Kaggle。
 
-刷新统计（基于 124,126）：max peak_live=48；**233 题顶满 48（register-bound）**、**326 题 ≥44**；与 124,128 快照相比变化题：scored_0900 146→145（peak 37→45）、scored_0989 75→74（peak 26→21），逐题明细见 `data/regwall_wb124126.json`。
+刷新统计（基于 124,125）：max peak_live=48；**234 题顶满 48（register-bound）**、**327 题 ≥44**；与 124,126 快照相比变化题：scored_0504 163→162（peak 40→48），逐题明细见 `data/regwall_wb124125.json`。
 
 | id | len | peak_live | register_wall | smooth1000/goals | route |
 |---|---:|---:|---|---:|---|
@@ -510,7 +510,7 @@
 | scored_0501 | 107 | 44 |  | 2/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0502 | 150 | 47 |  | 0/28 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0503 | 76 | 26 |  | 9/28 | gc/triwalk 长预算 + 窗口改写 |
-| scored_0504 | 163 | 40 |  | 1/30 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0504 | 162 | 48 | Y | 1/30 | 窗口合成/精确打包（寄存器墙） |
 | scored_0505 | 102 | 31 |  | 1/28 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0506 | 103 | 38 |  | 7/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0507 | 152 | 38 |  | 0/28 | gc/triwalk 长预算 + 窗口改写 |
@@ -1008,4 +1008,4 @@
 | scored_0999 | 95 | 35 |  | 4/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_1000 | 218 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
 
-路由统计：共 1000 题；窗口合成/精确打包（寄存器墙，peak=48） 233 题；光滑数/Pollard-Rho（乘法侧，1000-光滑占比≥50%） 111 题；其余 656 题为 gc/triwalk 长预算 + 窗口改写。
+路由统计：共 1000 题；窗口合成/精确打包（寄存器墙，peak=48） 234 题；光滑数/Pollard-Rho（乘法侧，1000-光滑占比≥50%） 111 题；其余 655 题为 gc/triwalk 长预算 + 窗口改写。
