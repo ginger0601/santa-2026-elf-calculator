@@ -1824,3 +1824,10 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **三表/hint（按 124,007 刷新）**：`data/regwall_wb124007.json`：max 48、**wall 235（+1）**、**≥44 327（+2）**、mismatch 21（99 题中 21 题峰值变化）；路由 **235/111/654**。四源 hint 差重算：hints_all 64/111、liuzewen 48/61、mfurkanyumsak 4/4、tuncay 0 → **合并 111 题 / 176 步**（较 124,106 的 162/257 降 51 题/81 步；差1 70、差2 28、差3 7、差4 2、差5 3、差6 1）；`data/hints_merged_wb124007.json`。三表/LEDGER 已重写。
 - **五板块**：① 验证器无代码改动；124007 三验通过。② 后优化器无改动。③ 构造器：own generator 首版 24 题 gate 0 胜未过（R92，不扩 1000）；本条仅公开合并。④ 重组：**99 题 −99**。⑤ 分析器：三表/hint 刷新；99 题变化明细入 regwall。
 - **状态**：**本地验证最佳 124,007（尚未再提交）**；**Kaggle 已确认最佳 124,117**（ref 60281983 COMPLETE；22:57 曾按 ginger 指令提交一次）。距银牌 124,060 差 **53**（严格低于需 **54**）、距 200 名 123,900 差 **107**（严格低于需 **108**）；距 <124,000 目标仅差 7 步。**未再提交**，请确认是否提交 124,007。数据 `data/wb_r94/`、`data/regwall_wb124007.json`、`data/hints_merged_wb124007.json`；scripts `solvers/dsh/list_r94.py`、`pull_r94.py`、`scan_arch_r94.py`、`refresh_round94.py`。
+
+## 八十九、R95 补测：公开 raunakdey07 kernel 的 elf_lns LNS（本地编译）固定 24 题 60 s × 24 → 0 胜；18:00/18:04 波次 0 胜（本地保持 124,007；2026-12-23 02:09–02:24）
+
+- **前沿补扫**：18:00 波次（goodpjw2008 124-010、dennis6886、proamari、prvsiyan；`wb_r95`）4 文件 / 3 程序表 / 3,000 行 → 0 更短；18:04 波次（omralinovtllama 124-010、alexchilton、banany338 + dag-lns/rudolph dataset；`wb_r96`）12 文件 / 6 程序表 / 6,000 行 → 0 更短；18:11 `raunakdey07/santa-2026-elf-calculator-124-010` submission 1,000 行 → 0 更短（`wb_r97`）。
+- **elf_lns LNS 本地试跑**：raunakdey07 kernel 源码含 `elf_lns.cpp`（LNS 局部修复；非 GPU）；用 zig c++ 本地编译（自建 `bits/stdc++.h` shim，`data/dsh_elf_lns/elf_lns.exe`），输入当前 124,007 候选；固定 24 题（selection_r72）每题 60 CPU s、8 并行（KMAX=3、PAIR=0、LBEAM=30、DEEPK=3 默认）→ **24/24 输出均为等长、0 胜**（`data/dsh_elf_lns/run24/summary.json`，wall 180.5s；脚本 `run_elf_lns24.py`）。公开 kernel 日志本身也写 “LNS polishing skipped”；不重复跑同线。
+- **五板块**：① 验证器无改动；② 后优化器无改动；③ 构造器：elf_lns 0 胜；own generator v1 gate 0（R92）；④ 重组：18:00/18:04/18:11 补扫 0 胜；⑤ 分析器记录补扫/LNS 结果。
+- **状态**：本地=Kaggle **124,007 / 124,117**（ref 60281983 COMPLETE）不变；距银牌 53、距 200 名 107、距 <124,000 差 7。未再提交；仍等是否提交 124,007 的指示。

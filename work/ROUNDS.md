@@ -1101,3 +1101,9 @@
 - 扩池：36,925→**37,038（+113）** sha `b2a7a674...`（`data/wb_r94/pool.json`）。
 - 三表/hint：regwall max48 / wall 235（+1）/ ≥44 327（+2）/ mismatch 21 / 路由 235/111/654；hint 合并 **111 题/176 步**（原 162/257；hints_all 64/111、liuzewen 48/61、mfurkanyum 4/4、tuncay 0）；三表/LEDGER 刷至 124,007。
 - 状态：**本地验证 124,007（未再提交）**；Kaggle 已确认 124,117（ref 60281983 COMPLETE）；距银牌 53（严格需54）、距 200 名 107（严格需108）、距 <124000 还差 7。五板块：① 双验通过；② 无改动；③ own generator gate 0 未过；④ 前沿 −99；⑤ 三表/hint 刷新。数据 `data/wb_r94/`。
+
+## R95（2026-12-23 02:09–02:24，DSH 接执行第 16 轮；本地=124,007；elf_lns LNS 24 题 0 胜；18:00/18:04/18:11 补扫 0 胜）
+
+- wb_r95（18:00 波次 4 kernel/3 程序表/3,000 行）0 更短；wb_r96（18:04 波次 12 文件/6 程序表/6,000 行）0 更短；wb_r97 raunakdey07 124-010 submission 1,000 行 0 更短。
+- elf_lns：公开 raunakdey07 kernel 源码 `elf_lns.cpp` 本地 zig 编译（`data/dsh_elf_lns/elf_lns.exe`），124,007 候选，固定 24 题×60 CPU s，8 并行，KMAX3/PAIR0/LBEAM30 → **24/24 等长、0 胜**；`data/dsh_elf_lns/run24/summary.json`；0 胜不重跑。
+- 状态：本地=Kaggle 124,007/124,117 不变；距银牌53、200名107、<124000差7；未再提交；等提交指示。五板块：①无改动；②无改动；③elf_lns 0；④补扫0；⑤记录。
