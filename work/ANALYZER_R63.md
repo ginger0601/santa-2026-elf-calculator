@@ -1,5 +1,7 @@
 # 分析器 R63：四源提示合并差额（基于本地验证 124,146）
 
+> 注：本文件是基于 124,146 的历史快照。124,118 的四源合并差见 `work/TIER1_RECORDS.md` 的 `merged_hint_gap` 列与 `work/REPORT.md` 七十四节（DSH R80 重算：164 题 / 263 步；0989 已归零）。
+
 > 父版 `submissions/local-verified-124146/candidate.csv`，SHA-256 `ec3473f297ba643f9662fa4f9691e6e7537b02e9b7aae9c376957ae014e11586`；来源：`data/watch/hints_all.csv` reported_min（`2eb005e6259c`）、`pull_0419/.../liuzewen123/.../lengths.csv`（`9ded99084231`）、`wb_r59/.../mfurkanyumsak/.../lengths.csv`（`ca9186a39eb3`）、`wb_r59/.../tuncaymamedov/.../lengths.csv`（`7687c0dc4e49`）。脚本 `data/analyze_hints_wb124146.py` / `data/lowpeak_wb124146.py`，输出 `data/hints_merged_wb124146.json`、`data/lowpeak_r63.json`。
 
 ## 合并差额（相对 124,146）

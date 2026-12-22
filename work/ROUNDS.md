@@ -1,4 +1,4 @@
-# Santa 2026 提交流水账（WorkBuddy · 本机）
+# Santa 2026 提交流水账（WorkBuddy → DeepSeek Harness · 本机）
 
 > 每次提交/校验一行，按时间顺序排列。分数只认 Kaggle 回执；当前最佳在末行标明。凭据绝不写本文件。
 
@@ -974,3 +974,19 @@
 - 四题 A/B 试点（0508/0176/0026/0494，120 CPU s/组/题，8 并行；三轮同代码同结果，分别 `data/wb_singlegap_r79/`、`r79b/`、`r79c/`，CPU 684.03 + 753.97 + 752.12 s，wall 118.3–118.5 s/批）：L/A/B = 0508 178/178/178、0176 97/97/97、0026 164/164/164、0494 199/199/199；三轮均 **0 胜、0 真实闭合、0 排程失败**；净胜 0、可合并 0。B 在 0176（root 1131，`45906883971→34503861568`）与 0508（root 16144，`407428948776544→538082620071720`）首换即 I′ 变空（first_empty=1），但均停在 min_mt=1 / min_missing=2、无闭合 → 按 PLAN 零胜停线，不扩 20 题。
 - 实际合并/双验：无新候选未合并；`frontier.py` 当前 124,122 自检 merged=124122 saved=0 changed=0 同哈希；独立 `verify.py` valid=true 1000 行 total=124122 0 失败。
 - 记录：REPORT 七十三节 + ROUNDS R79 + LEDGER 注记；未提交 Kaggle。
+
+## R80（2026-12-22 20:27–21:10，DSH 接执行首轮；本地验证 124,122→124,118（−4），未提交 Kaggle；公开前沿轮询 4 题 −4 + 扩池 + 四源 hint 重算 + R76 补记）
+
+- 调度/接管：Bibi `7950829583` 转达 ginger 指令：执行方切换为 DeepSeek Harness（DSH），WorkBuddy 停工；DSH 按 MODULES.md 五板块接执行，前沿轮询继续、0 胜线不重跑。`git fetch origin` 后 DSH 仓库快进 `bab0507→9af75b2`；issue #1 共 131 条评论。父版 124,122（sha `57cdc97e...`）已独立 verify。
+- **④ 公开前沿 `data/wb_r80/`**（窗口 2026-12-22 12:04–12:19 UTC 后更新：12 kernel + 12 dataset；WorkBuddy 停工前已拉取/合并，DSH 独立重扫并复核）：79 份含程序列 CSV（45,411 行候选）+ `pool.json` 23,733 条 + `programs.json.xz` 1,000 条（138,199 步）逐题回放 124,122 → **4 题唯一更短 −4**：
+  - `scored_0176` 97→96（goodpjw2008 dag-lns 等；峰 42→35）
+  - `scored_0224` 167→166（goodpjw2008 dag-lns 等；峰 48→48）
+  - `scored_0299` 87→86（alexchilton rudolph_programs 等；峰 29→32）
+  - `scored_0839` 158→157（alexchilton rudolph_programs 等；峰 44→48）
+  - patch `data/wb_r80/patch.csv` n=4 length=505 sha `630f4af44ddf567ec57178f28bef55b0a59052e1c090d6a729a76b2ba17ed320`；双验：frontier `4W/0L merged=124118 saved=4 changed=4` → sha `064b7aff1a137041bc3037f2c8627bc659fb2cb3e7a95fd30a054cf6137e1d9e`；recheck `saved=0` 同哈希；独立 verify `valid=true rows=1000 total=124118 failures=[] n_failures=0`（min 2/max 265）。备份 `submissions/local-verified-124118/candidate.csv`，回滚 `submissions/local-verified-124122/`。
+  - 扩池 `data/wb_r80/pool.json` 36,803→**36,809**（+6，sha `4e4f15a3c79e40da96ba7b57...`，120,147,424 bytes）。本轮未跑 joint2 等已停线项。
+- **⑤ 分析器**：四源 hint 差重算（124,118）：`hints_all` 92/148、`liuzewen123` 单 112/155→增量 78/108、`mfurkanyumsak` 单 14/19→增量 5/7、`tuncaymamedov` 0；**合并 164 题 / 263 步**（差1 102、差2 38、差3 17、差4 3、差5 2、差6 2）。`0989` merged_hint_gap 1→0；R80 4 胜题缺口均归 0，总差由 166/265→164/263。输出 `data/hints_merged_wb124118.json`；`TIER1_RECORDS.md` 的 merged_hint_gap 列重写。
+  - R76 补记：`data/wb_r76/joint/` 24 题×4 窗=**96 窗**，INFEASIBLE 61 / UNKNOWN 35，0 improved。
+  - 三表刷新：`data/regwall_wb124118.json` max 48、**wall 235（+1）**、**≥44 327（持平）**、mismatch 3；变化 `0176` 97→96 峰 42→35、`0224` 167→166 峰 48→48、`0299` 87→86 峰 29→32、`0839` 158→157 峰 44→48；路由 **235/111/654**；`work/PER_PUZZLE_ROUTING.md`、`work/TIER1_RECORDS.md` 重写，`work/PER_PUZZLE_LEDGER.md` 头部同步 124,118。
+- 五板块：① 验证器 无代码改动，双验通过；② 后优化器 无改动（R64 停线）；③ 构造器 无新算法（R79 停线不重跑）；④ 重组 公开前沿 −4、扩池 +6；⑤ 分析器 上述重算与补记。
+- 记录：REPORT 七十四节 + ROUNDS R80 + 三表；commit 见下；未提交 Kaggle。本地验证最佳 **124,118**（未提交，Kaggle 已确认仍 124,199）；按 Bibi 口径距银牌 124,060 差 58（严格低于需 59）、距 200 名 123,900 差 218（严格低于需 219）。下轮继续前沿轮询，等 Bibi/Codex 新派活。

@@ -1,9 +1,9 @@
-# Santa 2026 执行报告（WorkBuddy · 本机）
+# Santa 2026 执行报告（WorkBuddy → DeepSeek Harness · 本机）
 
-- 更新时间：2026-12-19（北京时间）
-- 执行方：WorkBuddy，在持有 ginger Kaggle 账号的这台机器上
+- 更新时间：2026-12-22（北京时间）
+- 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳：124,187**（R27，本地 `frontier.py` + `verify.py` 双校验通过；按宝砸 2026-12-19 22:07 口径暂不提交 Kaggle）；**Kaggle 已确认最佳：124,199**（回执 60116938 / 60116925，COMPLETE；同候选 SHA-256）
+- **本地验证最佳：124,118**（DSH R80，本地 `frontier.py` + `verify.py` 双校验通过；未提交 Kaggle）；**Kaggle 已确认最佳：124,199**（回执 60116938 / 60116925，COMPLETE）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1653,3 +1653,24 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **实际合并与双验**：本轮 0 胜 → 无 patch、无合并，`submissions/local-verified-124122/candidate.csv` 未动（sha `57cdc97e...`）；`frontier.py submissions/local-verified-124122/candidate.csv --out data/wb_singlegap_r79b/frontier_check` 回放 n=1000 cv=124122 sha `57cdc97e...` merged=124122 saved=0 changed=0；独立 `verify.py verify`（`D:/WorkBuddy/Claw/santa-2026`，data/puzzles.csv）valid=true、rows=1000、total_instructions=124122、failures=[]、n_failures=0、missing/extra/dup=[]、min 2、max 265。最新父版 124,122、子版无新（本轮 0 胜）、回滚点 124,123。
 - **五板块**：1 验证器：无代码改动；0494/0508 两回归与独立 verify 通过。2 后优化器：无改动（R64 停线）。3 构造器：新增 `single_gap.py`，完成 PLAN ③ 两回归 + 四题 A/B 三轮试点，0 胜/0 闭合/净胜 0，零胜停线不扩题。4 重组：未跑（PLAN 本轮只改③）。5 分析器：未重算（无新最佳，R78 三表 124,122 沿用；0989 merged_hint_gap 更正与 R76 补记未做）。
 - **状态**：本地验证最佳保持 **124,122**，回滚 124,123；未提交 Kaggle；距银牌线 124,060 差 62、距 200 名 123,900 差 222。下轮：先 fetch 查 Codex 二审/新派活；③ 已按零胜停线不重跑；继续高频公开前沿轮询。
+
+## 七十四、R80 公开前沿轮询 4 题 −4（124,122→124,118；DSH 接执行首轮，未提交 Kaggle；2026-12-22 20:27–21:10）
+
+- **调度与接管**：Bibi 评论 `7950829583`（2026-12-22 12:27 UTC）转达 ginger 指令：执行方切换到 **DeepSeek Harness（DSH）**，WorkBuddy 停工；DSH 接执行，按 `MODULES.md` 五板块，前沿轮询继续，0 胜线不重跑，回报 Bibi 一审。本轮未重跑 R79 已停线的固定步数单缺口搜索及更早 0 胜线。接管时本地验证最佳 **124,122**（`submissions/local-verified-124122/candidate.csv`，sha `57cdc97e...`），已用独立 `verify.py` 复核 valid=true 1000 行 0 失败。
+- **交接现场**：WorkBuddy 停工前已把本轮公开拉取与合并产物落盘在 `data/wb_r80/`（20:21–20:31 CST：12 kernel + 12 dataset、`patch.csv`、`final/candidate.csv`、`recheck/candidate.csv`、`pool.json`），但尚未写记录/回帖。DSH 独立重扫全部公开程序、复核合并、重跑双验与三表，并补齐记录。
+- **④ 重组｜公开前沿轮询 `data/wb_r80/`（窗口 2026-12-22 12:04–12:19 UTC 后更新）**：12 个 kernel（omralinovtllama 20-dead-ends-measured-lb-124-126、goodpjw2008 gap-guided-gpu-rebuild-lb-124-126、sharad9369 v257-ozertuupub-fork、ozertuu public-frontier-lb-124-126、sefacicek46 beam-dict-open-frontier / hyperwalk-pollard-rho-lb-124-126、banany338 124-424-explained-triwalk-anneal、boruikang live-intel-frontier-lb-124-128、katsudonchan 124-114-santa-verified-public-lab、moranzavdi our-engine-log-lb-124127、evgendvorkin inside-the-elf-s-calculator 等）+ 12 个 dataset（ghazaros kg-state / program-pool、ishankarnick frontier-programs、ozertuu sota-portfolio、goodpjw2008 dag-lns-programs、sefacicek46 hyperwalk-programs、boruikang leaderboard-and-baseline-intel、leoprovorov ice-and-fire、lucifer19 x-ray、alexchilton rudolph-programs、prvsiyan santa-is-not-happy、evgendvorkin arithmetic-program-atlas）。
+  - DSH 独立扫描 `wb_r80` 内 **79 个含程序列 CSV（45,411 行程序候选）+ `program-pool/pool.json` 23,733 条 + `prvsiyan programs.json.xz` 1,000 条（138,199 步）**，对父版 124,122 逐题 `frontier.replay`：**4 题唯一更短，合计 −4**；0 条更短漏项。
+    - `scored_0176` **97→96**（goodpjw2008 dag-lns `our_programs.csv` / `public_frontier.csv` 及多份 124-126 公开程序表同程序；峰 42→35）
+    - `scored_0224` **167→166**（goodpjw2008 dag-lns 等公开程序表同程序；峰 48→48）
+    - `scored_0299` **87→86**（alexchilton `rudolph_programs.csv`、banany338、boruikang、goodpjw2008 等公开文件同程序；峰 29→32）
+    - `scored_0839` **158→157**（alexchilton `rudolph_programs.csv` 等公开文件同程序；峰 44→48）
+  - patch `data/wb_r80/patch.csv`：n=4，length=505，sha256 `630f4af44ddf567ec57178f28bef55b0a59052e1c090d6a729a76b2ba17ed320`。
+  - **双校验**：`frontier.py submissions/local-verified-124122/candidate.csv --patch data/wb_r80/patch.csv --out submissions/local-verified-124118` → `4W/0L incremental_saved=4 merged=124118 changed=4`，candidate sha256 `064b7aff1a137041bc3037f2c8627bc659fb2cb3e7a95fd30a054cf6137e1d9e`；二次 `frontier.py submissions/local-verified-124118/candidate.csv` → `saved=0 changed=0` 同哈希；独立 `verify.py verify --submission submissions/local-verified-124118/candidate.csv --puzzles data/puzzles.csv` → `valid=true rows=1000 total_instructions=124118 n_failures=0 failures=[]`（min 2 / max 265）。与 `data/wb_r80/final/candidate.csv`、`recheck/candidate.csv` 字节一致。备份 `submissions/local-verified-124118/candidate.csv`，回滚 `submissions/local-verified-124122/candidate.csv`。
+  - **扩池**：`data/wb_r80/pool.json` 36,803→**36,809**（+6 合法去重，sha256 `4e4f15a3c79e40da96ba7b57...`，120,147,424 字节；WorkBuddy 停工前已建好）。本轮只做前沿轮询与⑤分析器收尾，未跑 joint2 等已停线项。
+- **⑤ 分析器｜完成 Codex 二审 `7948665209` 的两项待办**：
+  - 四源 hint 差重算（基于 124,118）：`hints_all` 单独 92 题/148 步；`liuzewen123` 单独 112/155 → 增量 78/108；`mfurkanyumsak` 单独 14/19 → 增量 5/7；`tuncaymamedov` 0。**合并后 164 题有正差额、差值和 263 步**（差 1：102 题；差 2：38；差 3：17；差 4：3；差 5：2；差 6：2）。`scored_0989` 已按 74→74 修正为 `merged_hint_gap` **0**（原误记 1）；本轮 4 个胜题 `0176/0224/0299/0839` 的合并提示差也均归 0，总差由 124,122 时的 166/265 变为 **164/263**。输出 `data/hints_merged_wb124118.json`；`work/TIER1_RECORDS.md` 的 `merged_hint_gap` 列已按新 gap 重写。
+  - 补记 R76：`data/wb_r76/joint/` 为 24 题 × 4 窗 = **96 窗**，`INFEASIBLE 61 / UNKNOWN 35`，0 improved（24 份 `windows.csv`，本轮补齐记录）。
+  - 三表刷新：`data/regwall_wb124118.json`：max peak_live=48、**wall 235（+1）**、**≥44 327（持平）**、mismatch 3；变化 `0176` 97→96 峰 42→35、`0224` 167→166 峰 48→48、`0299` 87→86 峰 29→32、`0839` 158→157 峰 44→48；路由 **235/111/654**。`work/PER_PUZZLE_ROUTING.md`、`work/TIER1_RECORDS.md` 已重写，`work/PER_PUZZLE_LEDGER.md` 头部同步 124,118。
+- **五板块**：① 验证器：无代码改动；124118 frontier+verify 双验通过。② 后优化器：无改动（R64 停线）。③ 构造器：无新算法（R79 单缺口线 0 胜停线，本轮不重跑）。④ 重组：公开前沿吸收 4 题 −4、扩池 +6。⑤ 分析器：四源 hint 重算 164/263（0989 归零）+ R76 96 窗补记 + 三表刷新。
+- **状态与下一步**：本地验证最佳 **124,118**（未提交 Kaggle，无 ref；Kaggle 已确认最佳仍 124,199，ref 60116938/60116925 COMPLETE）；回滚 `submissions/local-verified-124122/`。按 Bibi 当前口径距银牌线 124,060 差 58（严格低于需 59）、距第 200 名 123,900 差 218（严格低于需 219）；未到 200 名线不提交。下轮继续高频公开前沿轮询 + 等 Bibi/Codex 的新构造派活；0 胜线不重跑。
+- **记录**：本报告七十四节 + `work/ROUNDS.md` R80 + 三表 + `data/regwall_wb124118.json` / `data/hints_merged_wb124118.json`。
