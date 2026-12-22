@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳：124,117**（DSH R82，本地 `frontier.py` + `verify.py` 双校验通过）；**Kaggle 已确认最佳：124,117**（DSH R84 按 ginger `7955641193` 指令提交一次；回执 **60281983**，COMPLETE，publicScore 124,117；此前 124,199 回执 60116938/60116925）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳：124,107**（DSH R88 公开前沿 9 题 −10，本地 `frontier.py` + `verify.py` 双校验通过；尚未提交）；**Kaggle 已确认最佳：124,117**（DSH R84 按 ginger `7955641193` 指令提交一次；回执 **60281983**，COMPLETE，publicScore 124,117；此前 124,199 回执 60116938/60116925）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1760,3 +1760,14 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **GPU 长批次**：`jiangyunsheng0601/santa-2026-dsh-gpu-02` 于 23:27 自动从 QUEUED 转 **RUNNING**（后台轮询 job）；截至 23:53 仍 RUNNING，日志/输出文件尚未可读，**未记胜**；继续等待结果，不重复推送。
 - **五板块**：① 验证器：无代码改动；本地=Kaggle 124,117（ref 60281983 COMPLETE）。② 后优化器：无改动。③ 构造器：tailbeam 历史盲测 0/36；GPU RUNNING。④ 重组：wb_r87 新拉 2 个有输出 kernel + 1 dataset 0 胜。⑤ 分析器：新增 tailbeam 历史盲测校准结果与 wb_r87 扫描记录。
 - **状态**：本地=Kaggle 最佳 **124,117**（旧 124,199）；距银牌 57、距 200 名 217。数据 `data/wb_r87/`、`data/dsh_r85/blind_tailbeam/`；脚本 `blind_tailbeam_r85.py`。待 GPU 结果与 Codex 生成器方案；未再提交 Kaggle。
+
+## 八十二、R88 公开前沿 124,112 波次吸收 9 题 −10：本地 124,117→**124,107**（未再提交；2026-12-23 00:17–00:25）
+
+- **前沿更新**：16:14–16:17 UTC 出现一批 **LB 124,112** 公开输出（7 kernel + 5 dataset，`data/wb_r88/`）：goodpjw2008 gap-guided-gpu-rebuild-lb-124-112（无文件）、ozertuu public-frontier-lb-124-112、sefacicek46 beam-dict / hyperwalk-pollard-rho-lb-124-112、n01else open-frontier-lb-124112、boruikang live-intel 16:03、alexchilton 16:01（6 文件无程序表）；dataset 5 个（n01else open-frontier-programs-124112、ozertuu sota-portfolio、sefacicek46 hyperwalk、ishankarnick frontier 16:02、boruikang leaderboard）。拉取 16 文件，12 个程序表 / **12,000 行**回放，命中 **9 题 / −10**（`arch_new.json`；每题的更短程序在 **7 份公开文件**中同哈希：n01else kernel+dataset、ozertuu kernel+dataset、sefacicek46 hyperwalk dataset + pollard/beam kernel 等）。
+- **9 题 −10**：`scored_0049` 140→138（峰 43→31）、`scored_0215` 150→149（峰 48→43）、`scored_0336` 140→139（峰 39→34）、`scored_0468` 142→141（峰 37→39）、`scored_0609` 137→136（峰 40→41）、`scored_0629` 140→139（峰 33→37）、`scored_0672` 50→49（峰 18→16）、`scored_0821` 89→88（峰 27→29）、`scored_0965` 177→176（峰 44→43）。patch `data/wb_r88/patch.csv`（n=9，length=1155）sha256 `9883c372e624dbbce3090fcdec2532a80d9170133b84a78af7cd9e84625b4d41`。
+- **双验**：`frontier.py 124117 --patch data/wb_r88/patch.csv --out submissions/local-124107` → **9W/0L merged=124107 saved=10 changed=9**；二次回放 saved=0 changed=0 同哈希；独立 `verify.py` → **valid=true、rows=1000、total_instructions=124107、n_failures=0**。候选 `submissions/local-verified-124107/candidate.csv` sha256 `77997f52cef1b957de78ebed75b50a82fc4f6b397796ab56076ab3b30d5d3bc1`；已复制 `submissions/local-verified-124107/`（含 audit）。回滚 124,117。
+- **扩池**：在 36,912 池上并入 wb_r88 验证程序 → **36,924（+12）**，sha256 `9a07798dec83328d855e289ee774370e2afa929783f76c532511941341f0014a`（`data/wb_r88/pool.json`）；pool 命中 9 题（含全部新短程序）。
+- **三表/分析器（按 124,107 刷新）**：`data/regwall_wb124107.json`：max peak 48、**wall 234（−1，0215 48→43 出墙）**、**≥44 324（−2）**；变化 9 题如上；路由 **234/111/655**。四源 hint 差重算：hints_all 92/147、liuzewen 111/153、mfurkanyumsak 13/16、tuncaymamedov 0 → **合并 162 题 / 257 步**（较 124,117 的 164/263 降 2 题/6 步；差1 103、差2 36、差3 16、差4 3、差5 2、差6 2）；`data/hints_merged_wb124107.json`。`PER_PUZZLE_ROUTING.md`、`TIER1_RECORDS.md` 已重写，LEDGER 头部同步 124,107。
+- **GPU**：`santa-2026-dsh-gpu-02` 00:19 仍 RUNNING（23:27 起）；尚无输出，未记胜；后台轮询。**本轮未再提交 Kaggle**（22:57 已按 ginger 只提交一次 ref 60281983 = 124,117）。本地新最佳 124,107 比已确认 Kaggle 124,117 低 10；请 Bibi/ginger 确认是否再提交通道。
+- **五板块**：① 验证器 无代码改动；124107 frontier+recheck+verify 三验通过。② 后优化器 无改动。③ 构造器 GPU 长批次仍 RUNNING；triwalk/gc/tailbeam 0 胜线不重跑。④ 重组：公开前沿 124,112 波次吸收 **9 题 −10**、扩池 +12。⑤ 分析器：三表/hint 按 124,107 刷新。
+- **状态**：本地验证最佳 **124,107**（未提交）；Kaggle 已确认最佳 **124,117**（ref 60281983 COMPLETE）。距银牌 124,060 差 **47**（严格低于需 **48**）、距 200 名 123,900 差 **207**（严格低于需 **208**）。数据 `data/wb_r88/`、`data/regwall_wb124107.json`、`data/hints_merged_wb124107.json`；scripts `solvers/dsh/list_r88.py`、`pull_r88.py`、`scan_arch_r88.py`、`refresh_round88.py`、`build_pool_r88.py`。

@@ -29,6 +29,7 @@
 | **R20（历史 Kaggle 最佳）** | **2026-12-19 22:04** | **60116938 / 60116925** | **124,199，`submitted-124199/candidate.csv`** | **R19（124,200）** | **124,199** | **−1** | **1000/1000 通过，总长 124,199；`frontier.py` + `verify.py` 双回放通过** | **COMPLETE** | **`submissions/submitted-124199/candidate.csv` · `aa22c787000afce159d6b8d4be2c76d0f605ace30bbe3e6ce0032e34f61eb134`** |
 | **R21（本地验证最佳，未提交 Kaggle）** | **2026-12-19 23:56** | **—（本地验证，按宝砸 22:07 口径暂不提交）** | **124,197，`submissions/local-verified-124197/candidate.csv`** | **R20（124,199）** | **124,197（本地双校验）** | **−2** | **1000/1000 通过，总长 124,197；`frontier.py` + `verify.py` 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-124197/candidate.csv` · `8f2d78857596f5efeda35966731cc1c4457d30757a5797195d0478c7b19dd49b`** |
 | **R84（Kaggle 已确认最佳 · DSH）** | **2026-12-22 22:57** | **60281983** | **124,117，`submissions/submitted-124117/candidate.csv`** | **R82（124,118）** | **124,117** | **−1** | **1000/1000 通过，总长 124,117；frontier + recheck + verify 双回放通过** | **COMPLETE** | **`submissions/submitted-124117/candidate.csv` · `12a23471a62ac29ecfce4da84bd3cbbc2c093343abb24835ec94fca591bf493e`** |
+| **R88（本地验证新最佳，未再提交）** | **2026-12-23 00:25** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **124,107，`submissions/local-verified-124107/candidate.csv`** | **R84（124,117）** | **124,107（本地双校验）** | **−10** | **1000/1000 通过，总长 124,107；frontier+recheck+verify 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-124107/candidate.csv` · `77997f52cef1b957de78ebed75b50a82fc4f6b397796ab56076ab3b30d5d3bc1`** |
 
 ## R1 详情（2026-12-19）
 
@@ -1049,3 +1050,13 @@
 - GPU `santa-2026-dsh-gpu-02`：23:27 QUEUED→**RUNNING**；23:53 仍运行，未记胜；后台轮询中。
 - 五板块：① 无改动（124,117/60281983）；② 无改动；③ tailbeam 盲测 0/36，GPU 运行；④ wb_r87 0 胜；⑤ 校准记录。
 - 状态：本地=Kaggle 124,117；距银牌 57、距 200 名 217；未再提交。数据 `data/wb_r87/`、`data/dsh_r85/blind_tailbeam/`。
+
+## R88（2026-12-23 00:17–00:25，DSH 接执行第 9 轮；**本地验证 124,117→124,107（9 题 −10，未再提交）**；公开前沿 124,112 波次 + 三表/hint 刷新）
+
+- 派活承接：按 `7955587195` 前沿合并 5% 分配 + `7955641193` 仅提交一次；16:14–16:17 UTC，LB 124,112 公开波次（7 kernel + 5 dataset）→ `data/wb_r88/`，16 文件 / 12 程序表 / 12,000 行回放，**9 题 −10**。
+- 逐题：0049 140→138（峰 43→31）、0215 150→149（48→43）、0336 140→139（39→34）、0468 142→141（37→39）、0609 137→136（40→41）、0629 140→139（33→37）、0672 50→49（18→16）、0821 89→88（27→29）、0965 177→176（44→43）；每程序在 7 份公开文件同哈希（n01else/ozertuu/sefacicek46 等）。
+- 双验：patch `data/wb_r88/patch.csv` n=9 len=1155 sha `9883c372...`；`frontier.py 124117 --patch` → **9W/0L merged=124107 saved=10 changed=9**；recheck saved=0 同哈希；verify valid=true 1000 行 0 失败；candidate sha `77997f52...`，已落盘 `submissions/local-verified-124107/` + 共享目录；回滚 124,117。
+- 扩池：36,912→**36,924（+12）** sha `9a07798d...`；pool 命中 9 题。
+- 分析器：regwall max48 / **wall 234（−1）** / **≥44 324（−2）** / 路由 **234/111/655**；hint 合并 **162 题/257 步**（hints_all 92/147、liuzewen 111/153、mfurkanyumsak 13/16、tuncay 0；较 164/263 降 2/6）；三表/LEDGER 已刷 124,107。
+- GPU `santa-2026-dsh-gpu-02` 00:19 仍 RUNNING（未记胜）；本轮未再提交 Kaggle。本地 124,107 未提交；Kaggle 已确认 124,117（ref 60281983）。距银牌 47（严格需 48）、距 200 名 207（严格需 208）。
+- 五板块：① 双验通过；② 无改动；③ GPU 运行；④ 前沿 −10、扩池 +12；⑤ 三表/hint 刷新。数据 `data/wb_r88/`。
