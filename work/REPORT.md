@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳：124,107**（DSH R88 公开前沿 9 题 −10，本地 `frontier.py` + `verify.py` 双校验通过；尚未提交）；**Kaggle 已确认最佳：124,117**（DSH R84 按 ginger `7955641193` 指令提交一次；回执 **60281983**，COMPLETE，publicScore 124,117；此前 124,199 回执 60116938/60116925）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳：124,106**（DSH R88 公开前沿 124,112 波次 9 题 −10 + R89 124,111 波次 0336 −1，共 10 题 −11，本地 `frontier.py` + `verify.py` 双校验通过；尚未提交）；**Kaggle 已确认最佳：124,117**（DSH R84 按 ginger `7955641193` 指令提交一次；回执 **60281983**，COMPLETE，publicScore 124,117；此前 124,199 回执 60116938/60116925）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1771,3 +1771,12 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **GPU**：`santa-2026-dsh-gpu-02` 00:19 仍 RUNNING（23:27 起）；尚无输出，未记胜；后台轮询。**本轮未再提交 Kaggle**（22:57 已按 ginger 只提交一次 ref 60281983 = 124,117）。本地新最佳 124,107 比已确认 Kaggle 124,117 低 10；请 Bibi/ginger 确认是否再提交通道。
 - **五板块**：① 验证器 无代码改动；124107 frontier+recheck+verify 三验通过。② 后优化器 无改动。③ 构造器 GPU 长批次仍 RUNNING；triwalk/gc/tailbeam 0 胜线不重跑。④ 重组：公开前沿 124,112 波次吸收 **9 题 −10**、扩池 +12。⑤ 分析器：三表/hint 按 124,107 刷新。
 - **状态**：本地验证最佳 **124,107**（未提交）；Kaggle 已确认最佳 **124,117**（ref 60281983 COMPLETE）。距银牌 124,060 差 **47**（严格低于需 **48**）、距 200 名 123,900 差 **207**（严格低于需 **208**）。数据 `data/wb_r88/`、`data/regwall_wb124107.json`、`data/hints_merged_wb124107.json`；scripts `solvers/dsh/list_r88.py`、`pull_r88.py`、`scan_arch_r88.py`、`refresh_round88.py`、`build_pool_r88.py`。
+
+## 八十三、R89 124,111 波次追加：scored_0336 139→138，本地 124,107→**124,106**（未再提交；2026-12-23 00:28–00:33）
+
+- **前沿更新**：16:21–16:28 UTC 新一轮 4 kernel + 2 dataset（`data/wb_r89/`）：gamerdsinghvi triwalk-live-annealing-lb-124-111、omralinovtllama 20-dead-ends-lb-124-112、proamari drawn、prvsiyan santa-is-not-happy 更新；dataset goodpjw2008 dag-lns、ishankarnick frontier 刷新。10 个程序表 / 10,000 行对照 124,107，仅 **`scored_0336` 139→138（峰 34→47）**；来源 gamerdsinghvi 124,111 submission.csv。其余无更短。
+- **合并双验**：patch `data/wb_r89/patch.csv`（n=1 len=138）sha256 `c8330a797ef980cf49ae28a2d360e889a59317022a582d2d0984fa0efe825a58`；`frontier.py 124107 --patch` → **1W/0L merged=124106**；recheck saved=0 同哈希；独立 `verify.py` → valid=true、rows=1000、total=124106、n_failures=0。候选 `submissions/local-verified-124106/candidate.csv` sha256 `01305b88774ab795aa6632cad58f3cf9218c4abe5cadb443f584431d43ecc5b9`；已复制共享 submissions；回滚 124,107。
+- **扩池**：36,924→**36,925（+1）** sha `fbdea66d6ad845c7da8f3771bc0617a2ff649973038301072ad55292aaffad24`（`data/wb_r89/pool.json`）。
+- **三表/hint**：`regwall_wb124106.json`：max 48、wall 234（持平）、≥44 325（+1，0336 34→47）、路由 234/111/655；变化仅 0336 139→138 峰34→47。hint 合并仍 162/257。
+- **状态**：本地验证最佳 **124,106**（尚未提交）；Kaggle 已确认最佳 124,117（ref 60281983）。距银牌 124,060 差 **46**（严格低于需 **47**）、距 200 名 123,900 差 **206**（严格低于需 **207**）。未再提交；GPU 仍 RUNNING（23:27 起），待收。
+- **五板块**：① 验证器无代码改动/双验通过；② 后优化器无改动；③ GPU RUNNING；④ 前沿 +1；⑤ 三表/hint 刷新。

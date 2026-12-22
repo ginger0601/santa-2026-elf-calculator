@@ -1,9 +1,9 @@
-# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 124,107）
+# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 124,106）
 
-> 来源：`data/regwall_wb124107.json`（以 124,107 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-124107/candidate.csv`，SHA-256 `77997f52cef1b957de78ebed75b50a82fc4f6b397796ab56076ab3b30d5d3bc1`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
-> 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；当前 124,107 为本地验证新最佳（尚未再提交；Kaggle 已确认 124,117，ref 60281983 COMPLETE）。
+> 来源：`data/regwall_wb124106.json`（以 124,106 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-124106/candidate.csv`，SHA-256 `01305b88774ab795aa6632cad58f3cf9218c4abe5cadb443f584431d43ecc5b9`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
+> 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；当前 124,106 为本地验证新最佳（尚未再提交；Kaggle 已确认 124,117，ref 60281983 COMPLETE）。
 
-刷新统计（基于 124,107；DSH R88）：max peak_live=48；**234 题顶满 48（register-bound）**、**324 题 ≥44**；与 124,117 快照相比变化题：scored_0049 140→138（peak 43→31）、scored_0215 150→149（peak 48→43）、scored_0336 140→139（peak 39→34）、scored_0468 142→141（peak 37→39）、scored_0609 137→136（peak 40→41）、scored_0629 140→139（peak 33→37）、scored_0672 50→49（peak 18→16）、scored_0821 89→88（peak 27→29）、scored_0965 177→176（peak 44→43），逐题明细见 `data/regwall_wb124107.json`。
+刷新统计（基于 124,106；DSH R89）：max peak_live=48；**234 题顶满 48（register-bound）**、**325 题 ≥44**；与 124,107 快照相比变化题：scored_0336 139→138（peak 34→47），逐题明细见 `data/regwall_wb124106.json`。
 
 | id | len | peak_live | register_wall | smooth1000/goals | route |
 |---|---:|---:|---|---:|---|
@@ -342,7 +342,7 @@
 | scored_0333 | 200 | 48 | Y | 0/29 | 窗口合成/精确打包（寄存器墙） |
 | scored_0334 | 200 | 46 |  | 0/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0335 | 172 | 47 |  | 1/32 | gc/triwalk 长预算 + 窗口改写 |
-| scored_0336 | 139 | 34 |  | 3/32 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0336 | 138 | 47 |  | 3/32 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0337 | 106 | 33 |  | 12/32 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0338 | 164 | 47 |  | 0/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0339 | 82 | 29 |  | 17/32 | 光滑数/Pollard-Rho（乘法侧） |
