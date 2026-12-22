@@ -1780,3 +1780,13 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **三表/hint**：`regwall_wb124106.json`：max 48、wall 234（持平）、≥44 325（+1，0336 34→47）、路由 234/111/655；变化仅 0336 139→138 峰34→47。hint 合并仍 162/257。
 - **状态**：本地验证最佳 **124,106**（尚未提交）；Kaggle 已确认最佳 124,117（ref 60281983）。距银牌 124,060 差 **46**（严格低于需 **47**）、距 200 名 123,900 差 **206**（严格低于需 **207**）。未再提交；GPU 仍 RUNNING（23:27 起），待收。
 - **五板块**：① 验证器无代码改动/双验通过；② 后优化器无改动；③ GPU RUNNING；④ 前沿 +1；⑤ 三表/hint 刷新。
+
+## 八十四、R90 GPU 长批次（2×T4，100.7 分钟）完成：POLARIS 12 题 / triwalk 4 题 0 胜；124,111 余波 0 胜（本地保持 124,106；2026-12-23 00:37–01:12）
+
+- **GPU 结果**：私有 kernel `jiangyunsheng0601/santa-2026-dsh-gpu-02`（baseline 124,117）23:27 RUNNING → **01:11 COMPLETE**；`data/gpu-run-wb02/`（summary.json、patch.csv 仅表头、日志）。总 elapsed **6041.8 s（≈100.7 分钟）**，2×Tesla T4，`errors=[]`，**0 wins、0 saved、patch 空**。
+  - **POLARIS（GPU，12 题 ×600 s ×3 chains，2 卡各一组）**：12/12 全部保持等长（sched=vset=原长：0992 242、0117 181、0580 204、0204 191、0581 237、0781 227、0993 193、0508 178、0494 199、0729 259、0848 234、0840 214）；每进程 gpu 调用约 1482–4418、接受 338–2649、minJ 0.49–0.75；elapsed 3604.5 s；**0 胜**。
+  - **triwalk（kernel 内 CPU，4 题 ×600 s，seed 20261220–23）**：0992 242、0993 193、0117 181（均等长 `R`），0508 无块；elapsed 2400.1 s；**0 胜**。
+  - GPU 额度：timeUsed **8460.4 s / 21600 s**（运行前 2405.1 s；本次 +6055.3 s），remaining 13139.6 s；刷新 2026-12-26T00:00:00Z。较 R42 的 0.67h 大幅加长仍 0 胜，按 0 胜换方法，不重复该长批次。
+- **124,111 余波补扫 `wb_r90`**：16:29–16:36 UTC 另有 6 kernel + 3 dataset（omralinovtllama 124-111、dennis6886 public-merge、alexchilton（无输出）、goodpjw2008 gap-guided-lb-124-111、sefacicek46 beam-dict/hyperwalk-pollard-rho-lb-124-111；alexchilton/sfacicek46/goodpjw2008 dataset 刷新）→ 14 程序表 / 14,000 行对照 124,106 **0 更短**（`data/wb_r90/arch_new.json`）。
+- **五板块**：① 验证器无代码改动；本地=124,106（未再提交），Kaggle 已确认 124,117（ref 60281983）。② 后优化器无改动。③ 构造器：GPU 长批次完成 0 胜（POLARIS 12 题 600s×3 + triwalk 4 题 600s）；按 0 胜换方法。④ 重组：wb_r90 补扫 0 胜。⑤ 分析器：记录 GPU 结果/额度；本地三表/hint 仍 124,106。
+- **状态**：本地验证最佳 **124,106**（尚未提交）；Kaggle 已确认最佳 124,117（ref 60281983 COMPLETE）；距银牌 124,060 差 46（严格低于需 47）、距 200 名 123,900 差 206（严格低于需 207）。数据 `data/gpu-run-wb02/`、`data/wb_r90/`。

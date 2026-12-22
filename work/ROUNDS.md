@@ -1068,3 +1068,9 @@
 - 双验：patch `data/wb_r89/patch.csv` n=1 len=138 sha `c8330a79...`；frontier 124107→**124106**（1W/0L）；recheck saved=0 同哈希；verify valid=true 1000 行 0 失败；candidate sha `01305b88...`；共享 submissions 已落盘；回滚 124,107。
 - 扩池 36,924→**36,925（+1）** sha `fbdea66d...`；regwall wall 234（平）/≥44 325（+1）/路由 234/111/655；hint 合并仍 162/257；三表/LEDGER 刷至 124,106。
 - 状态：本地=**124,106**（未提交）；Kaggle=124,117（ref 60281983）；距银牌 46（严格需 47）、距 200 名 206（严格需 207）。GPU 仍 RUNNING。五板块：① 双验通过；② 无改动；③ GPU 运行；④ 前沿 +1；⑤ 三表刷新。数据 `data/wb_r89/`。
+
+## R90（2026-12-23 00:37–01:12，DSH 接执行第 11 轮；本地=124,106；GPU 长批次完成 0 胜；wb_r90 补扫 0 胜）
+
+- GPU `jiangyunsheng0601/santa-2026-dsh-gpu-02`：23:27 RUNNING → 01:11 COMPLETE；总 elapsed 6041.8s（2×T4，errors=[]），**0 wins、patch 空**；POLARIS 12 题×600s×3 chains 全等长（elapsed 3604.5s，gpu 1482–4418/进程），triwalk 4 题×600s 3 个等长块（elapsed 2400.1s）；额度 used 8460.4s/21600s（remaining 13139.6s）。数据 `data/gpu-run-wb02/`。
+- 124,111 余波 `wb_r90`：6 kernel + 3 dataset；14 程序表 / 14,000 行对照 124,106 → 0 更短（`data/wb_r90/arch_new.json`）。
+- 状态：本地验证最佳 **124,106**（尚未再提交；Kaggle 仍 124,117 ref 60281983）；距银牌 46（严格需 47）、距 200 名 206（严格需 207）。五板块：① 无改动；② 无改动；③ GPU 长批次 0 胜、按 0 胜换方法；④ wb_r90 0 胜；⑤ 记录 GPU 结果/额度。
