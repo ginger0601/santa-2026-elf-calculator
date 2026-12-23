@@ -1,9 +1,9 @@
-# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 123,879）
+# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 123,878）
 
-> 来源：`data/regwall_wb123879.json`（以 123,879 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-123879/candidate.csv`，SHA-256 `8d0ef5bca61705fb754430f006d8e919f4bf49d394da261c6662846b64354afc`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
+> 来源：`data/regwall_wb123878.json`（以 123,878 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-123878/candidate.csv`，SHA-256 `1fa96eda6929f95b7d019af155b603ddcdf237380da462833d4f728885ead23d`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
 > 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；全部只本地跑、未提交 Kaggle。
 
-刷新统计（基于 123,879；DSH R103）：max peak_live=48；**234 题顶满 48（register-bound）**、**331 题 ≥44**；与 123,898 快照相比变化题：scored_0035 99→98（peak 30→27）、scored_0193 112→111（peak 36→36）、scored_0336 138→137（peak 47→46）、scored_0360 114→113（peak 37→32）、scored_0363 141→139（peak 36→44）、scored_0426 131→128（peak 41→41）、scored_0468 141→140（peak 39→45）、scored_0541 49→48（peak 19→18）、scored_0644 131→130（peak 47→46）、scored_0679 102→101（peak 34→29）、scored_0725 191→190（peak 48→48）、scored_0756 138→135（peak 33→43）、scored_0838 130→129（peak 33→36）、scored_0878 138→137（peak 36→42），逐题明细见 `data/regwall_wb123879.json`。
+刷新统计（基于 123,878；DSH R104）：max peak_live=48；**234 题顶满 48（register-bound）**、**330 题 ≥44**；与 123,898 快照相比变化题：scored_0644 130→129（peak 46→35），逐题明细见 `data/regwall_wb123878.json`。
 
 | id | len | peak_live | register_wall | smooth1000/goals | route |
 |---|---:|---:|---|---:|---|
@@ -650,7 +650,7 @@
 | scored_0641 | 102 | 36 |  | 7/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0642 | 108 | 41 |  | 3/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0643 | 120 | 42 |  | 0/32 | gc/triwalk 长预算 + 窗口改写 |
-| scored_0644 | 130 | 46 |  | 1/29 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0644 | 129 | 35 |  | 1/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0645 | 165 | 48 | Y | 0/31 | 窗口合成/精确打包（寄存器墙） |
 | scored_0646 | 121 | 42 |  | 0/32 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0647 | 194 | 46 |  | 0/28 | gc/triwalk 长预算 + 窗口改写 |

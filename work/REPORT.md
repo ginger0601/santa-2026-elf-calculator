@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳：123,879**（DSH R100 公开 123,880 波次 **14 题 −19**，本地 frontier+verify 双验通过；尚未再提交）；**Kaggle 已确认最佳：123,898**（R99 按 ginger `7977793731` 提交一次 → **ref 60310931，COMPLETE，publicScore 123,898**；sha `42cabf5c8a48df5e3bea1e932c036cc71eca2c56a1cde81688d28542728ccb39`）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳：123,878**（DSH R102 公开 123,878 波次补扫 **1 题 −1**，＝公开最好；本地 frontier+verify 双验通过；尚未再提交）；**Kaggle 已确认最佳：123,898**（R99 按 ginger `7977793731` 提交一次 → **ref 60310931，COMPLETE，publicScore 123,898**；sha `42cabf5c8a48df5e3bea1e932c036cc71eca2c56a1cde81688d28542728ccb39`）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1905,3 +1905,12 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **停线执行**：24 题全部无严格更短 → **停该配置，不扩题、不换父版**；本地 123,879 不变，未再提交 Kaggle。
 - 五板块：① 验证器无改动；② 排程 5/5 成功（splice），repack 备用；③ 构造器：符号/除法/B 全乘改均 0 闭合/0 短图；④ 重组见 R100（已合并 14 题 −19→123,879）；⑤ 分析器：`work/JOINT_RECON_R101.md` 逐题 L/A/B/覆盖/闭合/排程/CPU 表。
 - 记录：commit 见下；`data/dsh_r101_ext/tasks/`；`solvers/dsh/joint_recon.py`、`run_variants.py`、`run_variants24.py`、`work/JOINT_RECON_R101_SUMMARY.json`。
+
+## 九十七、R102 公开 123,878 波次补扫：1 题 −1，本地 123,879→**123,878**（=公开最好；尚未再提交；2026-12-23 17:15–17:30）
+
+- 08:28–08:36 UTC 新 7 kernel +5 dataset（`wb_r104`：sefacicek46 beam-dict/hyperwalk 123878、goodpjw2008 gap-guided 123878、dennis6886 public merge、alexchilton、gamerdsinghvi 123879、hendrichscullen 等）；`scan_arch_r104` 扫 **68 文件/54 程序表/54,000 行** vs 123879 → **1 题 −1 → 123,878**。
+- 胜：`scored_0644` 130→129（`goodpjw2008/santa-2026-gap-guided-gpu-rebuild-lb-123-878` live merge 等 7 个源同程序；实测回放才吸收）。
+- 双验：patch `data/wb_r104/patch.csv` n=1 len=129 sha `60df5454c83a454847286d68a64fc6d7b041ba21bc7298f60760c96b0ef0b90c`；frontier `1W/0L merged=123878 saved=1 changed=1`；recheck 同哈希；verify **valid=true rows=1000 total=123878 n_failures=0**；candidate sha `1fa96eda6929f95b7d019af155b603ddcdf237380da462833d4f728885ead23d`；共享 `submissions/local-verified-123878/`；回滚 123,879。
+- 三表/hint（123,878）：max 48、wall 234、**≥44 330**、mismatch 1；hint 合并 **54 题/76 步**（同 123879；差1 41、差2 7、差3 4、差4 1、差5 1）；`data/regwall_wb123878.json`、`data/hints_merged_wb123878.json`。
+- 状态：本地 **123,878**（=公开最好，尚未再提交）；Kaggle 已确认 **123,898**（ref 60310931 COMPLETE）。距 200 名线 123,748/123,750 差 130/128；距银牌 123,872 差 6（或 123,877 差 1）。未到 200 名线，未提交。
+- 五板块：① 验证器无改动，123878 三验通过；② 无改动；③ 构造器 R101 已停线；④ 重组 1 题 −1；⑤ 三表/hint 刷新。
