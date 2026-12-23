@@ -1,0 +1,321 @@
+{
+ "base": "D:\\Users\\lenovo\\Documents\\deepseek-harness\\default-workspace\\santa-2026-elf-calculator\\submissions\\local-verified-123898\\candidate.csv",
+ "ids": [
+  "scored_0183",
+  "scored_0218",
+  "scored_0051",
+  "scored_0069",
+  "scored_0729",
+  "scored_0321",
+  "scored_0744",
+  "scored_0774",
+  "scored_0167",
+  "scored_0956",
+  "scored_0952",
+  "scored_0790",
+  "scored_0037",
+  "scored_0224",
+  "scored_0090",
+  "scored_0621",
+  "scored_0992",
+  "scored_0993",
+  "scored_0117",
+  "scored_0508",
+  "scored_0204",
+  "scored_0257",
+  "scored_0494",
+  "scored_0580"
+ ],
+ "n": 24,
+ "slice_cost_distribution": {
+  "3": 1,
+  "5": 4,
+  "6": 11,
+  "7": 8
+ },
+ "slice_costs": {
+  "scored_0183": 6,
+  "scored_0218": 7,
+  "scored_0051": 7,
+  "scored_0069": 7,
+  "scored_0729": 7,
+  "scored_0321": 6,
+  "scored_0744": 6,
+  "scored_0774": 7,
+  "scored_0167": 6,
+  "scored_0956": 6,
+  "scored_0952": 6,
+  "scored_0790": 7,
+  "scored_0037": 5,
+  "scored_0224": 3,
+  "scored_0090": 6,
+  "scored_0621": 5,
+  "scored_0992": 6,
+  "scored_0993": 6,
+  "scored_0117": 6,
+  "scored_0508": 5,
+  "scored_0204": 7,
+  "scored_0257": 5,
+  "scored_0494": 7,
+  "scored_0580": 6
+ },
+ "exact_cost_le4_all24": {
+  "scored_0183": {
+   "c": 6,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 6.55
+  },
+  "scored_0218": {
+   "c": 7,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 5.44
+  },
+  "scored_0051": {
+   "c": 7,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 5.51
+  },
+  "scored_0069": {
+   "c": 7,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 5.61
+  },
+  "scored_0729": {
+   "c": 7,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 5.09
+  },
+  "scored_0321": {
+   "c": 6,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 5.71
+  },
+  "scored_0744": {
+   "c": 6,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 5.05
+  },
+  "scored_0774": {
+   "c": 7,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 6.15
+  },
+  "scored_0167": {
+   "c": 6,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 3.69
+  },
+  "scored_0956": {
+   "c": 6,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 3.3
+  },
+  "scored_0952": {
+   "c": 6,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 2.93
+  },
+  "scored_0790": {
+   "c": 7,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 2.43
+  },
+  "scored_0037": {
+   "c": 5,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 2.23
+  },
+  "scored_0224": {
+   "c": 3,
+   "status": "LE3",
+   "foundcost": 3,
+   "sec": 0.57
+  },
+  "scored_0090": {
+   "c": 6,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 1.46
+  },
+  "scored_0621": {
+   "c": 5,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 1.31
+  },
+  "scored_0992": {
+   "c": 6,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 4.46
+  },
+  "scored_0993": {
+   "c": 6,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 2.29
+  },
+  "scored_0117": {
+   "c": 6,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 2.19
+  },
+  "scored_0508": {
+   "c": 5,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 2.12
+  },
+  "scored_0204": {
+   "c": 7,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 2.21
+  },
+  "scored_0257": {
+   "c": 5,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 1.69
+  },
+  "scored_0494": {
+   "c": 7,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 2.26
+  },
+  "scored_0580": {
+   "c": 6,
+   "status": "NOT_FOUND_LE4",
+   "foundcost": 0,
+   "sec": 3.21
+  }
+ },
+ "cost5_22_split_c6plus": {
+  "scored_0183": {
+   "c": 6,
+   "status": "NOT_FOUND_22",
+   "sec": 6.22
+  },
+  "scored_0218": {
+   "c": 7,
+   "status": "NOT_FOUND_22",
+   "sec": 5.1
+  },
+  "scored_0051": {
+   "c": 7,
+   "status": "NOT_FOUND_22",
+   "sec": 5.97
+  },
+  "scored_0069": {
+   "c": 7,
+   "status": "NOT_FOUND_22",
+   "sec": 5.47
+  },
+  "scored_0729": {
+   "c": 7,
+   "status": "NOT_FOUND_22",
+   "sec": 4.85
+  },
+  "scored_0321": {
+   "c": 6,
+   "status": "NOT_FOUND_22",
+   "sec": 4.14
+  },
+  "scored_0744": {
+   "c": 6,
+   "status": "NOT_FOUND_22",
+   "sec": 3.4
+  },
+  "scored_0774": {
+   "c": 7,
+   "status": "NOT_FOUND_22",
+   "sec": 3.97
+  },
+  "scored_0167": {
+   "c": 6,
+   "status": "NOT_FOUND_22",
+   "sec": 2.58
+  },
+  "scored_0956": {
+   "c": 6,
+   "status": "NOT_FOUND_22",
+   "sec": 2.08
+  },
+  "scored_0952": {
+   "c": 6,
+   "status": "NOT_FOUND_22",
+   "sec": 1.77
+  },
+  "scored_0790": {
+   "c": 7,
+   "status": "NOT_FOUND_22",
+   "sec": 1.66
+  },
+  "scored_0090": {
+   "c": 6,
+   "status": "NOT_FOUND_22",
+   "sec": 0.95
+  },
+  "scored_0992": {
+   "c": 6,
+   "status": "NOT_FOUND_22",
+   "sec": 2.88
+  },
+  "scored_0993": {
+   "c": 6,
+   "status": "NOT_FOUND_22",
+   "sec": 1.5
+  },
+  "scored_0117": {
+   "c": 6,
+   "status": "NOT_FOUND_22",
+   "sec": 1.4
+  },
+  "scored_0204": {
+   "c": 7,
+   "status": "NOT_FOUND_22",
+   "sec": 1.44
+  },
+  "scored_0494": {
+   "c": 7,
+   "status": "NOT_FOUND_22",
+   "sec": 1.64
+  },
+  "scored_0580": {
+   "c": 6,
+   "status": "NOT_FOUND_22",
+   "sec": 1.95
+  }
+ },
+ "wins": [],
+ "wins_n": 0,
+ "cpu_seconds": 143.86,
+ "definitions": {
+  "tail": "MFFC/exclusive backward cone of a goal: backslice(t) minus union backslice(other goals); longest target tail = max |tail|",
+  "slice_cost": "|tail(t*)| (incumbent instructions exclusively needed by t*)",
+  "seeds": "start values + values of all DAG nodes outside tail(t*) (free)",
+  "enum_conservative_cost": "tree cost 1+cost(a)+cost(b) with exact competition operator rules; bottomup_enum semantics",
+  "exact_done": "cost 1..4 exact on all 24 (target-directed); cost 5 (2,2) split exact on 19 c>=6; cost 5 (0,4)/(1,3) not exhausted (CPU cap)"
+ },
+ "gate": "No strict win (enum_cost < slice_cost) found; do not reconstruct/expand; stop line 0 wins.",
+ "notes": [
+  "scored_0224: slice_cost=3, exact enum cost=3 (equal) -> not strictly shorter; all other 23: no derivation cost<=4.",
+  "c=5 (4 puzzles) fully ruled out (win would need <=4).",
+  "c=6/7 (19 puzzles): no cost<=4; cost5 (2,2) none; (0,4)/(1,3) not exhausted under CPU cap -> no win found; not claimed optimal."
+ ]
+}

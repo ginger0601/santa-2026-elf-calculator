@@ -1854,3 +1854,17 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **R96 明细更正（Bibi 指出 95≠97）**：R96 实为 **21 题 −2**（原先漏列 `scored_0111`、`scored_0218`，只写了 19 题）、**42 题 −1**；1×−4 + 3×−3 + 21×−2 + 42×−1 = **97**，n=67；旧文字写“其余 44 题−1”导致明细加总 95，已在 `work/REPORT.md` 八十八节修订。`arch_new.json` 原始 67/97 未变。
 - **五板块**：① 验证器无代码改动，123898 三验通过；② 无改动；③ 构造器：本板块未跑（待 bottomup_enum 审计）；④ 重组 **9 题 −12**；⑤ 分析器：三表/hint 刷新 + R96 明细更正 + MODULES 头部分数待改。
 - **状态**：**本地验证 123,898（＝当日公开最好；尚未提交）**；Kaggle 已确认 **124,117**（ref 60281983 COMPLETE）。按当日 baseline（200名线 **123,750**、银牌末位 123,877）：距 200 名线 **148（严格需149）**、距银牌 **21（严格需22）**、距 100 名 123,294 差 604。未到 200 名线，不提交。数据 `data/wb_r100/`；scripts `solvers/dsh/list_r100.py`、`pull_r100.py`、`scan_arch_r100.py`、`refresh_round100.py`。
+
+## 九十三、R98 bottomup_enum 去神经化枚举审计（板块②）：固定 24 题最长目标尾段；0 胜 → 停线不重构不扩（2026-12-23 10:50–11:20）
+
+- **派活**：Muse 7976922649 / PLAN-BIBI 2026-12-23 ②「bottomup_enum 去神经化枚举合成审计——固定 24 题 gate，只量最长目标尾段枚举保守成本 vs 现有切片成本，设 CPU 上限；胜题才重构推导树+双校验扩，0胜停线不重跑」。
+- **定义**（`work/BOTTOMUP_ENUM_AUDIT.md`）：固定 24 题（`selection_r72`）；base 本地 123,898。对每目标 t 算 **MFFC/独占锥 tail(t)=backslice(t)−∪其他目标 backslice**，`slice_cost=|tail|`；取最长 tail 的 t*。种子 = 初始值 + 所有不在 tail(t*) 的节点值（156–259 个）；枚举保守成本 = 树成本 `1+cost(a)+cost(b)`（算子按比赛精确规则；同 `bottomup_enum.shortest_derivation` 语义；因种子多，用目标导向等价精确递推）。
+- **实测（CPU ~145 s；单题 ≤6.55 s）**：
+  - 最长尾段切片成本：**3×1**（0224）、**5×4**（0037/0621/0508/0257）、**6×11**、**7×8**（合计 24）。
+  - **cost 1–4 全部 24 题精确**（C++ `tail4`）：`scored_0224` 精确枚举成本 **3 = 切片3**（不严格更短，且 budget max_size=2）；其余 23 题 **无 cost≤4**（枚举成本 ≥5）。
+  - **cost 5 的 (2,2) 分裂对 19 个 c≥6 题精确**（C++ `tail5_22`）：全部未命中。
+  - **0 胜**：c=5 的 4 题需 ≤4，已完全排除；c=6/7 的 19 题未穷尽 cost5 的 (0,4)/(1,3) 分裂，不声称最优，但 CPU 上限内无严格更短。
+- **按 0 胜停线**：不重构推导树、不扩题、不换种子重跑；没有改动 incumbent 或三表（仍 123,898）。
+- **五板块**：① 验证器无改动；② 后优化器无改动；③ 构造器：bottomup_enum MFFC 尾段审计 0 胜，停线；④ 重组（已见 R97）；⑤ 分析器：R96 明细 95→97 已修（REPORT 八十八节）、MODULES.md 头部已改、本审计落地。
+- **产物**：`data/dsh_r101/bottomup_tail_audit.json`、`bottomup_tail_audit_summary.json`、`data/dsh_tail_audit/tail4_all24.log`、`tail5_22_c6plus.log`；`solvers/dsh/bottomup_tail_audit.py`、`tail4.cpp`、`tail5_22.cpp`、`work/BOTTOMUP_ENUM_AUDIT.md`。
+- **状态**：本地=Kaggle 123,898 / 124,117（ref 60281983）不变；未提交（未到 200 名线 123,750，差 148）。

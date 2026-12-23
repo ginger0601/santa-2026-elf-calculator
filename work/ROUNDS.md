@@ -34,6 +34,7 @@
 | **R94（本地验证新最佳，未再提交）** | **2026-12-23 02:07** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **124,007，`submissions/local-verified-124007/candidate.csv`** | **R89（124,106）** | **124,007（本地双校验）** | **−99** | **1000/1000 通过，总长 124,007；frontier+recheck+verify 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-124007/candidate.csv` · `6a93b0e4ab3ffe6a563467f7c9fc43c880d18b0430e4207bf8e46b2e82a77a33`** |
 | **R96（本地验证新最佳，<124,000 达成，未再提交）** | **2026-12-23 02:40** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **123,910，`submissions/local-verified-123910/candidate.csv`** | **R94（124,007）** | **123,910（本地双校验）** | **−97** | **1000/1000 通过，总长 123,910；frontier+recheck+verify 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-123910/candidate.csv` · `240a1a1102ffe9728daf3609ce85d5a6bd7bdc184d5d43e1df9131eeb9341052`** |
 | **R97（隔夜公开合并，=当日公开最好，未提交）** | **2026-12-23 11:10** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **123,898，`submissions/local-verified-123898/candidate.csv`** | **R96（123,910）** | **123,898（本地双校验）** | **−12** | **1000/1000 通过，总长 123,898；frontier+recheck+verify 三验通过** | **未提交（本地验证）** | **`submissions/local-verified-123898/candidate.csv` · `42cabf5c8a48df5e3bea1e932c036cc71eca2c56a1cde81688d28542728ccb39`** |
+| **R98（bottomup_enum MFFC 尾段审计，0 胜停线）** | **2026-12-23 11:20** | **—（本地验证，未提交；已确认 Kaggle 124,117 ref 60281983）** | **123,898（不变）** | **R97（123,898）** | **123,898（不变）** | **0** | **审计 24 题，无严格更短；不重构不扩** | **未提交** | **—（审计报告 `work/BOTTOMUP_ENUM_AUDIT.md`）** |
 
 ## R1 详情（2026-12-19）
 
@@ -1126,3 +1127,10 @@
 - 三表/hint 刷至 123,898：regwall max48 / **wall 234** / **≥44 329** / mismatch7 / 路由 234/655/111；hint 合并 **57 题/80 步**（差1 43、差2 8、差3 4、差4 1、差5 1；hints_all 37/56、liuzewen 19/22、mfurkanyum 2/2）。
 - **R96 明细更正**：1×−4 + 3×−3 + **21×−2**（补 0111、0218）+ **42×−1** = **97**, n=67；旧文“其余44题”导致 95，已改 REPORT 八十八节。
 - 状态：**本地 123,898（尚未提交）**；Kaggle 124,117（ref 60281983 COMPLETE）；当日 200名线 123,750 差 148（严格 149）、银牌 123,877 差 21（严格22）、100名 123,294 差 604；未到 200 名线不提交。五板块：① 三验通过；② 无改动；③ 待 bottomup_enum 审计；④ 重组 −12；⑤ 三表/hint+明细修正。
+
+## R98（2026-12-23 10:50–11:20，DSH 接执行第 19 轮；bottomup_enum 24 题 MFFC 尾段审计 **0 胜 → 停线**；本地保持 123,898）
+
+- 派活：Muse 7976922649 / PLAN ②；固定 24 题（selection_r72），base 123898。尾段=MFFC 独占锥；种子=初始值+tail 外全部节点值；保守成本=树成本（同 bottomup_enum 语义）。
+- 切片成本分布 3×1 / 5×4 / 6×11 / 7×8。cost 1–4 全 24 题精确（C++ tail4，≤6.55s/题）：0224 enum=3=slice3（不更短）；其余 23 无 ≤4。cost5 (2,2) 对 19 个 c≥6 题精确：全未命中。0 胜；c=5 4题完全排除；c=6/7 未穷尽 (0,4)/(1,3)，不声称最优；CPU ~145s。
+- 按 0 胜停线：不重构、不扩、不换种子；incumbent/三表不变。产物 `data/dsh_r101/bottomup_tail_audit*.json`、`data/dsh_tail_audit/tail4_all24.log`、`tail5_22_c6plus.log`、`work/BOTTOMUP_ENUM_AUDIT.md`、`solvers/dsh/bottomup_tail_audit.py`、`tail4.cpp`、`tail5_22.cpp`。
+- 状态：本地=Kaggle 123,898 / 124,117（ref 60281983）不变；200名线 123,750 差 148；未提交。
