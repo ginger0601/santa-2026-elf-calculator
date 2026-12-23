@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,898**（DSH R97 隔夜公开前沿 44 kernel+16 dataset 全扫 **9 题 −12**；本地 frontier+verify 双验通过；R99 按 ginger `7977793731` 提交一次 → **ref 60310931，COMPLETE，publicScore 123,898**；sha `42cabf5c8a48df5e3bea1e932c036cc71eca2c56a1cde81688d28542728ccb39`）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳：123,879**（DSH R100 公开 123,880 波次 **14 题 −19**，本地 frontier+verify 双验通过；尚未再提交）；**Kaggle 已确认最佳：123,898**（R99 按 ginger `7977793731` 提交一次 → **ref 60310931，COMPLETE，publicScore 123,898**；sha `42cabf5c8a48df5e3bea1e932c036cc71eca2c56a1cde81688d28542728ccb39`）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1880,3 +1880,14 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
   - **卡点**：① 联合闭合存在但 D=9<rebuild 15（净不省）；② 其余 23 题前 8 组 basic 式无闭合，部分大题/多数 B 60 s 超时；③ B 只试第 1 个乘改（每组的全部乘改/符号变体 `r=f+z`、`h=y−x*r`、`c=h−w+m*q₂`/真实除法出口**本轮未跑**，下一步补）；④ 搜索用 Python，需优化或增预算才覆盖更多组/变体。
 - **五板块**：① 验证器无改动；0285 回归候选 verify 通过；24 A/B 无新候选。② 后优化器：splice/repack12 排程路径验证（3 闭合成功，0 失败）。③ 构造器：0285 回归复现 196；正式 24 题基本式 0 胜→停线。④ 重组：冻结，未读新公开解。⑤ 分析器：逐题 L/A/B/组/角色/命中/排程/CPU 表入 `work/JOINT_RECON_R102.md`、`data/dsh_r102/aggregate.json`。
 - **状态**：本地=Kaggle **123,898**（ref 60310931 COMPLETE）；当日 200 名线 123,750 差 148（严格 149）、银牌 123,877 差 21；**未再提交**（本轮只按 7977793731 提交一次）。记录：commit 见下；`work/JOINT_RECON_R102.md`、`work/SUBMIT_RECEIPT_123898.md`。
+
+## 九十五、R100 公开 123,880 波次：14 题 −19，本地 123,898→**123,879**（低于公开最好 1；尚未再提交；2026-12-23 16:24–16:45）
+
+- **派活**：Muse `7979062799`（12:16 巡查：公开 123,894/123,896/123,897，重组立刻；未到 200 线不提交；特批已用完）与 `7985221361`（16:18：局部重建/闭包+符号除法 + 公开 123894 合并并行）。
+- **前沿**：08:23 UTC 前更新 24 kernel+12 dataset → `data/wb_r103/`；`scan_arch_r103` 扫 **90 文件/43 程序表/46,385 行** vs 123898；**14 题 −19 → 123,879**（`arch_new.json`）。公开标题最好 123,880（goodpjw2008 gap-guided），本地合并后比其低 1。
+- **胜出 14 题**：`georgymamarin two-program-lineages`（Other）8 题：0035 99→98、0360 114→113、0426 131→128、0468 141→140、0541 49→48、0679 102→101、0725 191→190、0878 138→137；`goodpjw2008 dag-lns`（Apache-2.0）3 题：0644 131→130、0756 138→135、0838 130→129；`goodpjw2008 gap-guided-lb-123880` 2 题：0363 141→139、0336 138→137（live merge）；`dennis6886 public-merge`：0193 112→111。其余同波次源已回放，不重复计。
+- **双验**：patch `data/wb_r103/patch.csv` n=14 len=1736 sha `6a3870df4c4d0b3ce05b2a4cc0af2f89e00471afd1513dc2afe647f8a49cf701`；frontier `14W/0L merged=123879 saved=19 changed=14`；recheck saved=0 同哈希；verify **valid=true rows=1000 total=123879 n_failures=0**；candidate sha `8d0ef5bca61705fb754430f006d8e919f4bf49d394da261c6662846b64354afc`；共享 `submissions/local-verified-123879/`；回滚 123,898。
+- **三表/hint（按 123,879）**：max 48、**wall 234**、**≥44 331**、mismatch 11；hint 合并 **54 题/76 步**（差1 41、差2 7、差3 4、差4 1、差5 1）；`data/regwall_wb123879.json`、`data/hints_merged_wb123879.json`。
+- **口径**：本地 **123,879**（尚未再提交）；Kaggle 已确认 **123,898**（ref 60310931 COMPLETE）。距 Muse 12:16 基线 200 名线 123,748 差 131（若 123,750 口径差 129）；距银牌 123,872 差 7（若 10:09 的 123,877 口径差 2）。**未到 200 名线，未提交**（特批已用完，到线才交）。
+- 五板块：① 验证器无改动，123879 三验通过；② 无改动；③ 构造器：R99 basic A/B 0；④ 重组 14 题 −19；⑤ 三表/hint 刷新。
+- 记录：commit 见下；`data/wb_r103/`；`solvers/dsh/list_r103.py`、`pull_r103.py`、`scan_arch_r103.py`、`refresh_round103.py`。
