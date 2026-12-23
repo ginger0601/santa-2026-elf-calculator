@@ -488,3 +488,182 @@ def search_ctx(ctx, dag, avars, a_val, b, c):
                                         'q2': q2, 'a_variant': name, 'F': F}
                         break
     return None
+
+
+VARIANTS = ('base', 'rplus', 'hminus', 'cminus', 'div')
+
+
+def search_ext(ctx, dag, avars, a_val, b, c, kinds=VARIANTS):
+    """Extended joint search: base + sign variants (one flip at a time) + real division outlet.
+      base  : r=f-z, h=y+x*r, c=h+w+m*q2
+      rplus : r=f+z (f=r-z), rest base
+      hminus: h=y-x*r (r=(y-h)/x, y>h), rest base
+      cminus: c=h-w+m*q2 (h>w, w>h-c), rest base
+      div   : c=(h+w)/d, d>=2 in K, w=c*d-h, c*d<=limit, w in K|F
+    """
+    Klist = ctx['K']; Flist = ctx['F']; Uset = ctx['Uset']; Rset = ctx['Rset']; F = ctx['Fdict']
+    lim = dag.lim
+    st = ctx['stats']; st['role_searches'] += 1
+    H = []
+    for m in Klist:
+        if m < 2:
+            continue
+        for q in Klist:
+            h = b - m * q
+            if 0 < h < c:
+                H.append((h, m, q))
+    buckets = ctx['buckets']
+    def bucket_for(m):
+        if m not in buckets:
+            bd = defaultdict(list)
+            for w in Uset:
+                bd[w % m].append(w)
+            buckets[m] = bd
+        return buckets[m]
+    for name, av in avars:
+        avals = sorted(set(av) | set(dag.p['start']))
+        xs = [x for x in avals if x >= 2]
+        byx = {}
+        for x in xs:
+            d = defaultdict(list)
+            for yv in avals:
+                d[yv % x].append(yv)
+            byx[x] = d
+        for h, m, q in H:
+            for x in xs:
+                ys = byx[x].get(h % x)
+                if not ys:
+                    continue
+                for yv in ys:
+                    if yv >= h:
+                        continue
+                    st['div_candidates'] += 1
+                    rp = (h - yv) // x
+                    # positive-r kinds
+                    rneg = None
+                    if yv > h and (yv - h) % x == 0:
+                        rneg = (yv - h) // x
+                    for kind in kinds:
+                        if kind == 'hminus':
+                            r = rneg
+                            if r is None: continue
+                        else:
+                            r = rp
+                            if r <= 0: continue
+                        if r not in Rset:
+                            continue
+                        st['rset_hits'] += 1
+                        if kind == 'rplus':
+                            zloop = []
+                            for z in Klist:
+                                f = r - z
+                                if f > 0 and f in F: zloop.append((f, z))
+                        else:
+                            zloop = []
+                            for z in Klist:
+                                f = r + z
+                                if f in F: zloop.append((f, z))
+                        for f, z in zloop:
+                            st['f_hits'] += 1
+                            if kind == 'cminus':
+                                basev = h - c
+                                rem = basev % m
+                                for w in bucket_for(m).get(rem, ()):
+                                    if w <= basev or w >= h: continue
+                                    rem2 = w - basev
+                                    if rem2 % m: continue
+                                    q2 = rem2 // m
+                                    if q2 in Uset:
+                                        st['joint_hits'] += 1
+                                        return {'a': a_val, 'b': b, 'c': c, 'h': h, 'm': m, 'q': q,
+                                                'x': x, 'y': yv, 'r': r, 'f': f, 'z': z, 'w': w,
+                                                'q2': q2, 'a_variant': name, 'kind': kind, 'F': F}
+                            elif kind == 'div':
+                                for dval in Klist:
+                                    if dval < 2: continue
+                                    prod = c * dval
+                                    if prod > lim: continue
+                                    w = prod - h
+                                    if w > 0 and w in Uset:
+                                        st['joint_hits'] += 1
+                                        return {'a': a_val, 'b': b, 'c': c, 'h': h, 'm': m, 'q': q,
+                                                'x': x, 'y': yv, 'r': r, 'f': f, 'z': z, 'w': w,
+                                                'q2': None, 'dval': dval, 'a_variant': name,
+                                                'kind': kind, 'F': F}
+                            else:
+                                rem = (c - h) % m
+                                for w in bucket_for(m).get(rem, ()):
+                                    rem2 = c - h - w
+                                    if rem2 <= 0 or rem2 % m: continue
+                                    q2 = rem2 // m
+                                    if q2 in Uset:
+                                        st['joint_hits'] += 1
+                                        return {'a': a_val, 'b': b, 'c': c, 'h': h, 'm': m, 'q': q,
+                                                'x': x, 'y': yv, 'r': r, 'f': f, 'z': z, 'w': w,
+                                                'q2': q2, 'a_variant': name, 'kind': kind, 'F': F}
+    return None
+
+
+def assemble_ext(dag, Rrec, av, wit):
+    """Assemble merged graph for base/sign/div variants (see search_ext)."""
+    p = dag.p; lim = dag.lim; starts = set(p['start']); goals = dag.goals
+    rec = dict(Rrec)
+    kind = wit.get('kind', 'base')
+    for v, rr in av.items():
+        if v not in rec:
+            rec[v] = rr
+        elif v == wit.get('a'):
+            rec[v] = rr
+    F = wit['F']
+    fkeys = ('f', 'w') if kind == 'div' else ('f', 'w', 'q2')
+    for key in fkeys:
+        v = wit[key]
+        if v not in rec and v not in starts:
+            rec[v] = F[v]
+    for key in ('x', 'y'):
+        v = wit[key]
+        if v not in rec and v not in starts and v in F:
+            rec[v] = F[v]
+    a = wit['a']; x = wit['x']; y = wit['y']; r = wit['r']; f = wit['f']; z = wit['z']
+    h = wit['h']; m = wit['m']; q = wit['q']; b = wit['b']; w = wit['w']; c = wit['c']
+    if r not in rec:
+        rec[r] = ('+', f, z) if kind == 'rplus' else ('-', f, z)
+    j = x * r
+    if j not in rec:
+        rec[j] = ('*', x, r)
+    if h not in rec:
+        rec[h] = ('-', y, j) if kind == 'hminus' else ('+', y, j)
+    pprod = m * q
+    if pprod not in rec:
+        rec[pprod] = ('*', m, q)
+    if b not in rec:
+        rec[b] = ('+', h, pprod)
+    if kind == 'div':
+        d = h + w
+        if d not in rec:
+            rec[d] = ('+', h, w)
+        if c not in rec:
+            rec[c] = ('/', d, wit['dval'])
+    else:
+        nprod = m * wit['q2']
+        if nprod not in rec:
+            rec[nprod] = ('*', m, wit['q2'])
+        d = h - w if kind == 'cminus' else h + w
+        opd = '-' if kind == 'cminus' else '+'
+        if d not in rec:
+            rec[d] = (opd, h, w)
+        if c not in rec:
+            rec[c] = ('+', d, nprod)
+    if a not in rec:
+        rec[a] = av[a]
+    seen = set(); st = list(goals)
+    while st:
+        v = st.pop()
+        if v in starts or v in seen: continue
+        rr = rec.get(v)
+        if rr is None: return None, 'missing_recipe_%s' % v
+        op, u1, u2 = rr
+        vv = val_of_op(op, u1, u2, lim)
+        if vv != v: return None, 'bad_recipe_value_%s' % v
+        seen.add(v); st.append(u1); st.append(u2)
+    return {v: rec[v] for v in seen}, None
