@@ -435,7 +435,8 @@ def search_ctx(ctx, dag, avars, a_val, b, c):
             continue
         for q in Klist:
             h = b - m * q
-            if 0 < h < c:
+            # cminus/div allow h >= c; keep all positive h (lim can be large)
+            if 0 < h < lim:
                 H.append((h, m, q))
     buckets = ctx['buckets']
 
@@ -510,7 +511,7 @@ def search_ext(ctx, dag, avars, a_val, b, c, kinds=VARIANTS):
             continue
         for q in Klist:
             h = b - m * q
-            if 0 < h < c:
+            if 0 < h < lim:
                 H.append((h, m, q))
     buckets = ctx['buckets']
     def bucket_for(m):
@@ -535,11 +536,8 @@ def search_ext(ctx, dag, avars, a_val, b, c, kinds=VARIANTS):
                 if not ys:
                     continue
                 for yv in ys:
-                    if yv >= h:
-                        continue
                     st['div_candidates'] += 1
-                    rp = (h - yv) // x
-                    # positive-r kinds
+                    rp = (h - yv) // x if yv < h else None
                     rneg = None
                     if yv > h and (yv - h) % x == 0:
                         rneg = (yv - h) // x
@@ -549,8 +547,9 @@ def search_ext(ctx, dag, avars, a_val, b, c, kinds=VARIANTS):
                             if r is None: continue
                         else:
                             r = rp
-                            if r <= 0: continue
-                        if r not in Rset:
+                            if r is None or r <= 0: continue
+                        # rplus: r=f+z -> r is in {f+z}; do not gate by f-z Rset.
+                        if kind != 'rplus' and r not in Rset:
                             continue
                         st['rset_hits'] += 1
                         if kind == 'rplus':

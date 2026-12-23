@@ -1914,3 +1914,22 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 三表/hint（123,878）：max 48、wall 234、**≥44 330**、mismatch 1；hint 合并 **54 题/76 步**（同 123879；差1 41、差2 7、差3 4、差4 1、差5 1）；`data/regwall_wb123878.json`、`data/hints_merged_wb123878.json`。
 - 状态：本地 **123,878**（=公开最好，尚未再提交）；Kaggle 已确认 **123,898**（ref 60310931 COMPLETE）。距 200 名线 123,748/123,750 差 130/128；距银牌 123,872 差 6（或 123,877 差 1）。未到 200 名线，未提交。
 - 五板块：① 验证器无改动，123878 三验通过；② 无改动；③ 构造器 R101 已停线；④ 重组 1 题 −1；⑤ 三表/hint 刷新。
+
+## 九十八、R103（PLAN 7df7a07）内部切口跨目标复用/等步改写 24 题 A/B：**0 胜**（无算术命中；A 51 切口全阶段完成；B 43 全 +2 截断）；回归 0725 190、单测 9→8、四反例通过（2026-12-23 18:00–18:35）
+
+- **派活/同步**：Muse `7986680252`（一起找新算法）、Codex 二审 `7986699562` + PLAN `7df7a07`「保留目标 Q 最后一步，复用另一目标 P/等步改写新值，把 Q 内部 6 步改 5 步」；父版 **123,878**（sha `1fa96eda...`）。新 24 题 L=5,029，**51 内部切口、1,589 不同 z**（实测与 PLAN 完全一致），每切口 c=6。
+- **实现**（`solvers/dsh/cut_rejoin.py`、`run_cut_task.py`、`run_cut24.py`）：
+  - `scan_cuts`：指令实例 DAG；Q 最后一步的非初值操作数 t（仅 Q 使用）；从所有目标回溯遇到 t 停止，再放一旁 Q 最后一步 → R；c=L−1−|R|=6；按 c desc、Q/t asc。
+  - `z_options`：R 内 o 只被目标 P 使用；原式 o=i,j→e→o；e 非目标、在 R+Q 最后一步作为源操作数仅 1 次；三叶任取两叶生成 z（不在 K），与剩叶复现原 o。51 切口共 **1,589 distinct z / 3,192 改写见证**。
+  - 搜索：`t=m*(u+v)−(h+c*d)`，S/M 值表、右表 r=h+p（及 rightoff），m∈K×s∈S（bisect 裁剪）；阶段 base→leftdiff→rightoff→signflip→divout；A h∈K；B h∈K∪Z 且用改写后的 R_B、删旧 e。`assemble_cut` 回溯去死值→splice→repack12/64→replay。
+- **二审回归（先做，未重投旧配置）**：
+  - 旧 `search_ext` 修正：H 不再统一 `<c`（cminus/div 需 h≥c）；取消 `y≥h` 统一筛（hminus）；rplus 不再被 f−z 的 Rset 门误杀；各 kind 独立条件。**四个反例** search 入口均找到：hminus/rplus/cminus/div，assemble_ext→schedule→replay goals 全覆盖（长度 10/12/11/10，peak 5/5/5/4）。
+  - **0725**（旧 123898 程序长 191）：A/B 均 **191→190**，peak 48，program sha `fd4840de...`（合法，排程/来源与 Codex 所报 668e…不同）；整份旧 base 填回 123,897，frontier recheck 过，独立 verify valid=true rows=1000 n_failures=0；历史恢复不计新增。
+  - **单测 9→8**：Q=23927182,t=172138,e=14039,z=16867（101*167），改 P=2344513 为 z*139，删 e，8 步，peak 8，goals 全覆盖。
+- **正式 24 题 A/B**（各 60 CPU s 独立任务、8 并行单线程、无 GPU；48 任务上限 2,880，实际 **1,313.4 s**：A 575.3、B 738.0）：
+  - **A：51/51 切口全部 5 阶段完成；0 候选/闭合；0 短图；0 组装失败/排程失败；CPU 575.3 s。**
+  - **B：51/51 切口基本式完成，43/51 全 5 阶段完成**（`0111`、`0698` 各 4 刀在 signflip/divout 截断，各 60.0 s）；0 候选/闭合；0 短图；0 失败；CPU 738.0 s。
+  - **按 PLAN 分类**：无算术匹配 24 题；时间截断 2 题；来源冲突 0；排程失败 0；组装失败 0；**0 胜 → 不扩题、不换父版**。本地 123,878 不变；未提交。
+- **五板块**：① 验证器无改动；0725 回归 verify 通过；② 排程 splice/repack 路径沿用；③ 构造器 R103 0 胜、回归通过；④ 重组无新动作；⑤ `work/JOINT_CUT_R105.md` 逐题表与回归记录。
+- 产物：`data/dsh_r105/tasks/`（48 JSON + summary）、`data/dsh_r105/regression/`；`solvers/dsh/cut_rejoin.py`、`run_cut_task.py`、`run_cut24.py`、`regress_r101_counterexamples.py`、`joint_recon.py`（二审修正）；commit 见下。
+- 另：Muse `7986680252` 的「论文/开源/公式逐个审计」研究线尚未展开（先完成 Codex PLAN ③）；可作为下一轮。
