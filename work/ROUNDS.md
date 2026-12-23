@@ -33,6 +33,7 @@
 | **R89（本地验证新最佳，未再提交）** | **2026-12-23 00:33** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **124,106，`submissions/local-verified-124106/candidate.csv`** | **R88（124,107）** | **124,106（本地双校验）** | **−1** | **1000/1000 通过，总长 124,106；frontier+recheck+verify 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-124106/candidate.csv` · `01305b88774ab795aa6632cad58f3cf9218c4abe5cadb443f584431d43ecc5b9`** |
 | **R94（本地验证新最佳，未再提交）** | **2026-12-23 02:07** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **124,007，`submissions/local-verified-124007/candidate.csv`** | **R89（124,106）** | **124,007（本地双校验）** | **−99** | **1000/1000 通过，总长 124,007；frontier+recheck+verify 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-124007/candidate.csv` · `6a93b0e4ab3ffe6a563467f7c9fc43c880d18b0430e4207bf8e46b2e82a77a33`** |
 | **R96（本地验证新最佳，<124,000 达成，未再提交）** | **2026-12-23 02:40** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **123,910，`submissions/local-verified-123910/candidate.csv`** | **R94（124,007）** | **123,910（本地双校验）** | **−97** | **1000/1000 通过，总长 123,910；frontier+recheck+verify 双回放通过** | **未提交（本地验证）** | **`submissions/local-verified-123910/candidate.csv` · `240a1a1102ffe9728daf3609ce85d5a6bd7bdc184d5d43e1df9131eeb9341052`** |
+| **R97（隔夜公开合并，=当日公开最好，未提交）** | **2026-12-23 11:10** | **—（本地验证，尚未提交；已确认 Kaggle 124,117 ref 60281983）** | **123,898，`submissions/local-verified-123898/candidate.csv`** | **R96（123,910）** | **123,898（本地双校验）** | **−12** | **1000/1000 通过，总长 123,898；frontier+recheck+verify 三验通过** | **未提交（本地验证）** | **`submissions/local-verified-123898/candidate.csv` · `42cabf5c8a48df5e3bea1e932c036cc71eca2c56a1cde81688d28542728ccb39`** |
 
 ## R1 详情（2026-12-19）
 
@@ -1111,7 +1112,17 @@
 
 ## R96（2026-12-23 02:30–02:40，DSH 接执行第 17 轮；**本地验证 124,007→123,910（67 题 −97；<124,000 达成，未再提交）**；公开前沿 LB 123,910 波次）
 
-- 18:27–18:28 UTC：takuyakataiwa 123-910 steps-200-steps-saved、goodpjw2008 gap-guided-lb-123-910（无文件）、ghazaros verified-merge（无文件）、prvsiyan（无输出）；dataset takuyakataiwa 124011 public baseline（新）、ghazaros kg-state 刷新 → `data/wb_r99/`；**67 题 −97**（0494 199→195 −4；0594/0857/0204 各 −3；0033/0090/0148/0251/0265/0268/0373/0403/0448/0508/0527/0725/0729/0781/0788/0870/0944/0992/0993 各 −2；其余 44 题 −1）。
+- 18:27–18:28 UTC：takuyakataiwa 123-910 steps-200-steps-saved、goodpjw2008 gap-guided-lb-123-910（无文件）、ghazaros verified-merge（无文件）、prvsiyan（无输出）；dataset takuyakataiwa 124011 public baseline（新）、ghazaros kg-state 刷新 → `data/wb_r99/`；**67 题 −97**（0494 199→195 −4；0594/0857/0204 各 −3；0033/0090/0148/0251/0265/0268/0373/0403/0448/0508/0527/0725/0729/0781/0788/0870/0944/0992/0993 各 −2；0111 187→185、0218 262→260、其余 42 题 −1（明细更正：1×−4+3×−3+21×−2+42×−1=97））。
 - 双验：patch `data/wb_r99/patch.csv` n=67 len=13336 sha `43c369b5...`；frontier 124007→**123910**（67W/0L saved=97 changed=67）；recheck 无变化同哈希；verify valid=true 1000 行 0 失败；candidate sha `240a1a11...`；共享 `submissions/local-verified-123910/` 落盘；回滚 124,007。
 - 三表/hint：regwall max48 / **wall 233（−2）** / ≥44 327（平） / 路由 233/111/656 / mismatch24；hint 合并 **58 题/81 步**（原 111/176；hints_all 37/56、liuzewen 19/22、mfurkanyum 3/3）；三表/LEDGER 刷至 123,910。
 - 状态：**本地 123,910（<124,000 达成；未再提交）**；Kaggle 124,117（ref 60281983 COMPLETE）；银牌线 124,060 已低 150；第 200 名 123,900 还差 10（严格低于需 11）→ 按规则未提交。距 200 名线 10。五板块：① 双验通过；② 无改动；③ own generator/elf_lns 0 胜；④ 前沿 −97；⑤ 三表/hint 刷新。
+
+## R97（2026-12-23 10:48–11:10，DSH 接执行第 18 轮；隔夜公开前沿全扫 **9 题 −12 → 本地 123,898**＝当日公开最好，未提交；R96 明细更正）
+
+- 派活：Muse 晨间 7975007689 / 7975279752 / 7976922649；先执行「重组」：公开 123,898 逐题合并只取更短+双校验，回放 katsudonchan 123891 与 alexchilton Rudolph。
+- `list_r100` 列隔夜 44 kernel +16 dataset；`pull_r100` 全量落 `data/wb_r100/`；`scan_arch_r100` 扫 **181 文件/123 程序表/89,353 行** vs 123910 → **9 题 −12 → 123898**（全来自 `goodpjw2008/santa-2026-dag-lns-programs` Apache-2.0 `our_programs.csv`）：0049 138→137、0062 134→133、0242 149→148、0380 140→138、0433 116→115、0546 136→134、0594 197→196、0757 117→116、0861 145→143。
+- 点名核验：alexchilton Rudolph kernel submission 1000 行总长 **123,898**（与合并后逐题长度全等，0 mismatch）、dataset（CC0）同 123,898；katsudonchan 123-891 kernel 仅 `.log`、无 submission/program 输出（日志是 124125 vs 124132 diff 与破坏测试），不吸收标题分；ozertuu/ghazaros/yummyummy 等 123,898 级无更短。
+- 双验：patch `data/wb_r100/patch.csv` n=9 len=1260 sha `22bbb3de...`；frontier 123910→**123898**（9W/0L saved=12 changed=9）；recheck 同哈希 saved=0；verify valid=true 1000 行 0 失败；candidate sha `42cabf5c...`；共享 submissions 落盘；回滚 123,910。
+- 三表/hint 刷至 123,898：regwall max48 / **wall 234** / **≥44 329** / mismatch7 / 路由 234/655/111；hint 合并 **57 题/80 步**（差1 43、差2 8、差3 4、差4 1、差5 1；hints_all 37/56、liuzewen 19/22、mfurkanyum 2/2）。
+- **R96 明细更正**：1×−4 + 3×−3 + **21×−2**（补 0111、0218）+ **42×−1** = **97**, n=67；旧文“其余44题”导致 95，已改 REPORT 八十八节。
+- 状态：**本地 123,898（尚未提交）**；Kaggle 124,117（ref 60281983 COMPLETE）；当日 200名线 123,750 差 148（严格 149）、银牌 123,877 差 21（严格22）、100名 123,294 差 604；未到 200 名线不提交。五板块：① 三验通过；② 无改动；③ 待 bottomup_enum 审计；④ 重组 −12；⑤ 三表/hint+明细修正。

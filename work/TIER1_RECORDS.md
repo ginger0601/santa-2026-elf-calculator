@@ -1,6 +1,6 @@
 # Santa 2026 三档全扫 · 首档逐题算法台账（1000 题 × 8 算法）
 
-> 刷新口径（DSH R99）：算法列保留首档原始运行记录（父版本 124,177，预算 3s/题/算法，全部本地运行；当前 123,910 为本地验证新最佳（尚未再提交；Kaggle 已确认 124,117，ref 60281983 COMPLETE））；`当前长度`/`peak_live` 已按本地验证最佳 **123,910**（`submissions/local-verified-123910/candidate.csv`，SHA-256 `240a1a1102ffe9728daf3609ce85d5a6bd7bdc184d5d43e1df9131eeb9341052`）刷新；`merged_hint_gap` 为四源合并提示差（2026-12-22 DSH 重算，0989 已按 74→74 修正为 0）。
+> 刷新口径（DSH R100）：算法列保留首档原始运行记录（父版本 124,177，预算 3s/题/算法，全部本地运行、未提交 Kaggle）；`当前长度`/`peak_live` 已按本地验证最佳 **123,898**（`submissions/local-verified-123898/candidate.csv`，SHA-256 `42cabf5c8a48df5e3bea1e932c036cc71eca2c56a1cde81688d28542728ccb39`）刷新；`merged_hint_gap` 为四源合并提示差（2026-12-22 DSH 重算，0989 已按 74→74 修正为 0）。
 > 列含义：算法列写该算法返回状态，等长/更长/胜出时括号内为返回长度；`最佳算法` 为该题在首档 8 算法中与当前等长或更短的最短者（首档 0 题变短，虚拟最佳总量 124,177）。
 
 | id | 当前长度 | peak_live | hint_gap | merged_hint_gap | gc | triwalk | grasp | cpsat_cg | radix_hub | rewrite | splice | peephole2 | 最佳算法 |
@@ -53,7 +53,7 @@
 | scored_0046 | 27 | 12 | 0 | 0 | tie(27) | tie(27) | no_solution | tie(27) | not_applicable | tie(27) | tie(27) | tie(27) | - |
 | scored_0047 | 157 | 43 | 0 | 0 | longer(159) | tie(158) | no_solution | tie(158) | not_applicable | tie(158) | tie(158) | tie(158) | - |
 | scored_0048 | 127 | 41 | 0 | 0 | longer(129) | tie(127) | no_solution | tie(127) | not_applicable | tie(127) | tie(127) | tie(127) | - |
-| scored_0049 | 138 | 31 | -1 | 1 | tie(140) | tie(140) | no_solution | tie(140) | not_applicable | tie(140) | tie(140) | tie(140) | - |
+| scored_0049 | 137 | 43 | -1 | 0 | tie(140) | tie(140) | no_solution | tie(140) | not_applicable | tie(140) | tie(140) | tie(140) | - |
 | scored_0050 | 26 | 9 | 0 | 0 | longer(29) | tie(26) | no_solution | tie(26) | tie_or_longer | tie(26) | tie(26) | tie(26) | - |
 | scored_0051 | 259 | 48 | 0 | 0 | value_set | tie(260) | no_solution | tie(260) | not_applicable | tie(260) | tie(260) | tie(260) | - |
 | scored_0052 | 97 | 32 | 0 | 0 | longer(98) | tie(97) | no_solution | tie(97) | not_applicable | tie(97) | tie(97) | tie(97) | - |
@@ -66,7 +66,7 @@
 | scored_0059 | 122 | 36 | 0 | 0 | longer(124) | tie(122) | no_solution | tie(122) | not_applicable | tie(122) | tie(122) | tie(122) | - |
 | scored_0060 | 238 | 48 | 0 | 0 | value_set | tie(239) | no_solution | tie(239) | not_applicable | tie(239) | tie(239) | tie(239) | - |
 | scored_0061 | 4 | 3 | 0 | 0 | tie(4) | tie(4) | tie(4) | tie(4) | not_applicable | tie(4) | tie(4) | tie(4) | - |
-| scored_0062 | 134 | 32 | -1 | 0 | tie(134) | tie(134) | no_solution | tie(134) | not_applicable | tie(134) | tie(134) | tie(134) | - |
+| scored_0062 | 133 | 42 | -1 | 0 | tie(134) | tie(134) | no_solution | tie(134) | not_applicable | tie(134) | tie(134) | tie(134) | - |
 | scored_0063 | 100 | 32 | 0 | 0 | longer(101) | tie(100) | no_solution | tie(100) | not_applicable | tie(100) | tie(100) | tie(100) | - |
 | scored_0064 | 107 | 35 | 0 | 0 | longer(108) | tie(107) | no_solution | tie(107) | not_applicable | tie(107) | tie(107) | tie(107) | - |
 | scored_0065 | 34 | 14 | 0 | 0 | longer(35) | tie(34) | no_solution | tie(34) | not_applicable | tie(34) | tie(34) | tie(34) | - |
@@ -246,7 +246,7 @@
 | scored_0239 | 160 | 37 | 0 | 0 | longer(161) | tie(160) | no_solution | tie(160) | not_applicable | tie(160) | tie(160) | tie(160) | - |
 | scored_0240 | 100 | 28 | 0 | 0 | tie(100) | tie(100) | no_solution | tie(100) | not_applicable | tie(100) | tie(100) | tie(100) | - |
 | scored_0241 | 25 | 12 | 0 | 0 | tie(25) | tie(25) | no_solution | tie(25) | not_applicable | tie(25) | tie(25) | tie(25) | - |
-| scored_0242 | 149 | 35 | 0 | 0 | tie(149) | tie(149) | no_solution | tie(149) | not_applicable | tie(149) | tie(149) | tie(149) | - |
+| scored_0242 | 148 | 48 | 0 | 0 | tie(149) | tie(149) | no_solution | tie(149) | not_applicable | tie(149) | tie(149) | tie(149) | - |
 | scored_0243 | 102 | 40 | 0 | 0 | longer(103) | tie(102) | no_solution | tie(102) | not_applicable | tie(102) | tie(102) | tie(102) | - |
 | scored_0244 | 168 | 45 | 0 | 0 | tie(168) | timeout | no_solution | tie(168) | not_applicable | tie(168) | tie(168) | tie(168) | - |
 | scored_0245 | 101 | 31 | 0 | 0 | longer(102) | tie(101) | no_solution | tie(101) | not_applicable | tie(101) | tie(101) | tie(101) | - |
@@ -384,7 +384,7 @@
 | scored_0377 | 80 | 28 | 0 | 0 | longer(81) | tie(80) | no_solution | tie(80) | not_applicable | tie(80) | tie(80) | tie(80) | - |
 | scored_0378 | 76 | 21 | 0 | 0 | longer(78) | tie(76) | no_solution | tie(76) | not_applicable | tie(76) | tie(76) | tie(76) | - |
 | scored_0379 | 103 | 33 | 0 | 0 | tie(103) | tie(103) | no_solution | tie(103) | not_applicable | tie(103) | tie(103) | tie(103) | - |
-| scored_0380 | 140 | 41 | 0 | 0 | longer(142) | tie(140) | no_solution | tie(140) | not_applicable | tie(140) | tie(140) | tie(140) | - |
+| scored_0380 | 138 | 45 | 0 | 0 | longer(142) | tie(140) | no_solution | tie(140) | not_applicable | tie(140) | tie(140) | tie(140) | - |
 | scored_0381 | 188 | 47 | 0 | 0 | tie(188) | timeout | no_solution | tie(188) | not_applicable | tie(188) | tie(188) | tie(188) | - |
 | scored_0382 | 129 | 37 | 0 | 0 | longer(130) | tie(129) | no_solution | tie(129) | not_applicable | tie(129) | tie(129) | tie(129) | - |
 | scored_0383 | 121 | 39 | 0 | 0 | longer(122) | tie(121) | no_solution | tie(121) | not_applicable | tie(121) | tie(121) | tie(121) | - |
@@ -437,7 +437,7 @@
 | scored_0430 | 80 | 28 | 0 | 0 | longer(81) | tie(80) | no_solution | tie(80) | not_applicable | tie(80) | tie(80) | tie(80) | - |
 | scored_0431 | 75 | 22 | 0 | 0 | longer(76) | tie(75) | no_solution | tie(75) | not_applicable | tie(75) | tie(75) | tie(75) | - |
 | scored_0432 | 106 | 39 | 0 | 0 | longer(108) | tie(106) | no_solution | tie(106) | not_applicable | tie(106) | tie(106) | tie(106) | - |
-| scored_0433 | 116 | 35 | 0 | 0 | longer(117) | tie(116) | no_solution | tie(116) | not_applicable | tie(116) | tie(116) | tie(116) | - |
+| scored_0433 | 115 | 33 | 0 | 0 | longer(117) | tie(116) | no_solution | tie(116) | not_applicable | tie(116) | tie(116) | tie(116) | - |
 | scored_0434 | 96 | 33 | 0 | 0 | tie(96) | tie(96) | no_solution | tie(96) | not_applicable | tie(96) | tie(96) | tie(96) | - |
 | scored_0435 | 115 | 38 | 0 | 0 | longer(117) | tie(115) | no_solution | tie(115) | not_applicable | tie(115) | tie(115) | tie(115) | - |
 | scored_0436 | 105 | 38 | 0 | 0 | tie(105) | tie(105) | no_solution | tie(105) | not_applicable | tie(105) | tie(105) | tie(105) | - |
@@ -550,7 +550,7 @@
 | scored_0543 | 89 | 32 | 0 | 0 | longer(91) | tie(89) | no_solution | tie(89) | not_applicable | tie(89) | tie(89) | tie(89) | - |
 | scored_0544 | 160 | 48 | 0 | 0 | tie(161) | tie(161) | no_solution | tie(161) | not_applicable | tie(161) | tie(161) | tie(161) | - |
 | scored_0545 | 99 | 30 | 0 | 0 | longer(101) | tie(99) | no_solution | tie(99) | not_applicable | tie(99) | tie(99) | tie(99) | - |
-| scored_0546 | 136 | 48 | 0 | 0 | longer(141) | tie(136) | no_solution | tie(136) | not_applicable | tie(136) | tie(136) | tie(136) | - |
+| scored_0546 | 134 | 37 | 0 | 0 | longer(141) | tie(136) | no_solution | tie(136) | not_applicable | tie(136) | tie(136) | tie(136) | - |
 | scored_0547 | 97 | 27 | 0 | 0 | tie(97) | tie(97) | no_solution | tie(97) | not_applicable | tie(97) | tie(97) | tie(97) | - |
 | scored_0548 | 33 | 13 | 0 | 0 | longer(35) | tie(33) | no_solution | tie(33) | not_applicable | tie(33) | tie(33) | tie(33) | - |
 | scored_0549 | 99 | 33 | 0 | 0 | longer(101) | tie(99) | no_solution | tie(99) | not_applicable | tie(99) | tie(99) | tie(99) | - |
@@ -598,7 +598,7 @@
 | scored_0591 | 110 | 33 | 0 | 0 | longer(112) | tie(110) | no_solution | tie(110) | not_applicable | tie(110) | tie(110) | tie(110) | - |
 | scored_0592 | 182 | 48 | 0 | 0 | longer(183) | tie(182) | no_solution | tie(182) | not_applicable | tie(182) | tie(182) | tie(182) | - |
 | scored_0593 | 216 | 48 | 0 | 0 | value_set | tie(216) | no_solution | tie(216) | not_applicable | tie(216) | tie(216) | tie(216) | - |
-| scored_0594 | 197 | 48 | 3 | 0 | value_set | tie(200) | no_solution | tie(200) | not_applicable | tie(200) | tie(200) | tie(200) | - |
+| scored_0594 | 196 | 48 | 3 | 0 | value_set | tie(200) | no_solution | tie(200) | not_applicable | tie(200) | tie(200) | tie(200) | - |
 | scored_0595 | 93 | 29 | 0 | 0 | longer(95) | tie(93) | no_solution | tie(93) | not_applicable | tie(93) | tie(93) | tie(93) | - |
 | scored_0596 | 92 | 39 | 0 | 0 | longer(94) | tie(92) | no_solution | tie(92) | not_applicable | tie(92) | tie(92) | tie(92) | - |
 | scored_0597 | 3 | 2 | 0 | 0 | tie(3) | tie(3) | longer(5) | tie(3) | not_applicable | tie(3) | tie(3) | tie(3) | - |
@@ -761,7 +761,7 @@
 | scored_0754 | 156 | 41 | 0 | 0 | tie(156) | timeout | no_solution | tie(156) | not_applicable | tie(156) | tie(156) | tie(156) | - |
 | scored_0755 | 91 | 35 | 0 | 0 | longer(94) | tie(91) | no_solution | tie(91) | not_applicable | tie(91) | tie(91) | tie(91) | - |
 | scored_0756 | 138 | 33 | 1 | 2 | longer(140) | tie(138) | no_solution | tie(138) | not_applicable | tie(138) | tie(138) | tie(138) | - |
-| scored_0757 | 117 | 32 | 0 | 0 | longer(118) | tie(117) | no_solution | tie(117) | not_applicable | tie(117) | tie(117) | tie(117) | - |
+| scored_0757 | 116 | 32 | 0 | 0 | longer(118) | tie(117) | no_solution | tie(117) | not_applicable | tie(117) | tie(117) | tie(117) | - |
 | scored_0758 | 95 | 32 | 0 | 0 | tie(95) | tie(95) | no_solution | tie(95) | not_applicable | tie(95) | tie(95) | tie(95) | - |
 | scored_0759 | 165 | 48 | 0 | 0 | tie(166) | tie(166) | no_solution | tie(166) | not_applicable | tie(166) | tie(166) | tie(166) | - |
 | scored_0760 | 96 | 30 | 0 | 0 | longer(98) | tie(96) | no_solution | tie(96) | not_applicable | tie(96) | tie(96) | tie(96) | - |
@@ -865,7 +865,7 @@
 | scored_0858 | 32 | 13 | 0 | 0 | longer(34) | tie(32) | no_solution | tie(32) | not_applicable | tie(32) | tie(32) | tie(32) | - |
 | scored_0859 | 205 | 48 | 2 | 1 | value_set | tie(206) | no_solution | tie(206) | not_applicable | tie(206) | tie(206) | tie(206) | - |
 | scored_0860 | 127 | 41 | 1 | 0 | longer(132) | tie(130) | no_solution | tie(130) | not_applicable | tie(130) | tie(130) | tie(130) | - |
-| scored_0861 | 145 | 36 | 0 | 0 | longer(147) | timeout | no_solution | tie(146) | not_applicable | tie(146) | tie(146) | tie(146) | - |
+| scored_0861 | 143 | 48 | 0 | 0 | longer(147) | timeout | no_solution | tie(146) | not_applicable | tie(146) | tie(146) | tie(146) | - |
 | scored_0862 | 104 | 34 | 0 | 0 | tie(104) | tie(104) | no_solution | tie(104) | not_applicable | tie(104) | tie(104) | tie(104) | - |
 | scored_0863 | 30 | 11 | 0 | 0 | longer(31) | tie(30) | no_solution | tie(30) | not_applicable | tie(30) | tie(30) | tie(30) | - |
 | scored_0864 | 166 | 42 | 0 | 0 | longer(167) | tie(166) | no_solution | tie(166) | not_applicable | tie(166) | tie(166) | tie(166) | - |

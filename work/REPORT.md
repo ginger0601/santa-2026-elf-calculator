@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳：123,910**（DSH R96 公开前沿 LB 123,910 波次 **67 题 −97**，本地 `frontier.py` + `verify.py` 双校验通过；**<124,000 目标达成**；尚未再提交）；**Kaggle 已确认最佳：124,117**（DSH R84 按 ginger `7955641193` 指令提交一次；回执 **60281983**，COMPLETE，publicScore 124,117；此前 124,199 回执 60116938/60116925）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳：123,898**（DSH R97 隔夜公开前沿 44 kernel+16 dataset 全扫 **9 题 −12**，＝当日公开最好；本地 `frontier.py` + `verify.py` 双校验通过；尚未再提交）；**Kaggle 已确认最佳：124,117**（DSH R84 按 ginger `7955641193` 指令提交一次；回执 **60281983**，COMPLETE，publicScore 124,117；此前 124,199 回执 60116938/60116925）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1835,8 +1835,22 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 ## 九十一、R96 公开前沿 LB 123,910 波次：67 题 −97，本地 124,007→**123,910**（**<124,000 目标达成**；尚未再提交；2026-12-23 02:30–02:40）
 
 - **前沿更新**：18:27–18:28 UTC 出现 **LB 123,910 / 200 steps saved** 波次：`takuyakataiwa22fb055/santa-2026-123-910-steps-200-steps-saved`、`goodpjw2008/santa-2026-gap-guided-gpu-rebuild-lb-123-910`（无文件）、`ghazarosbarseghyan91/santa-2026-verified-merge`（无文件）；dataset `takuyakataiwa22fb055/santa-2026-124011-steps-public-baseline`（新）+ ghazaros kg-state 刷新。`data/wb_r99/` 拉取；**67 题更短、合计 −97**（`arch_new.json`）。
-- **收益（−97）**：`0494` 199→195（−4）最亮；`0594` 200→197、`0857` 193→190、`0204` 191→188（各 −3）；`0033` 199→197、`0090` 163→161、`0148` 156→154、`0251` 190→188、`0265` 175→173、`0268` 181→179、`0373` 192→190、`0403` 205→203、`0448` 193→191、`0508` 178→176、`0527` 194→192、`0725` 193→191、`0729` 258→256、`0781` 226→224、`0788` 202→200、`0870` 186→184、`0944` 191→189、`0992` 241→239、`0993` 193→191（各 −2）+ 其余 44 题各 −1。
+- **收益（−97）**：`0494` 199→195（−4）最亮；`0594` 200→197、`0857` 193→190、`0204` 191→188（各 −3）；`0033` 199→197、`0090` 163→161、`0148` 156→154、`0251` 190→188、`0265` 175→173、`0268` 181→179、`0373` 192→190、`0403` 205→203、`0448` 193→191、`0508` 178→176、`0527` 194→192、`0725` 193→191、`0729` 258→256、`0781` 226→224、`0788` 202→200、`0870` 186→184、`0944` 191→189、`0992` 241→239、`0993` 193→191、`0111` 187→185、`0218` 262→260（各 −2）+ 其余 42 题各 −1（合计 1×−4+3×−3+21×−2+42×−1=97，n=67；原明细漏列 0111/0218，2026-12-23 更正）。
 - **双验**：patch `data/wb_r99/patch.csv`（n=67，length=13336）sha256 `43c369b5dd52c073ca362f78b251ae8c5b472c9d9692eb5099bdb680e6803361`；`frontier.py 124007 --patch` → **67W/0L merged=123910 saved=97 changed=67**；recheck saved=0 changed=0 同哈希；独立 `verify.py` → **valid=true、rows=1000、total_instructions=123910、n_failures=0**。候选 `submissions/local-verified-123910/candidate.csv` sha256 `240a1a1102ffe9728daf3609ce85d5a6bd7bdc184d5d43e1df9131eeb9341052`；已复制共享 `submissions/local-verified-123910/`（含 audit）。回滚 124,007。
 - **三表/hint（按 123,910 刷新）**：`data/regwall_wb123910.json`：max 48、**wall 233（−2）**、**≥44 327（持平）**、mismatch 24、路由 **233/111/656**。四源 hint 差：hints_all 37/56、liuzewen 19/22、mfurkanyumsak 3/3、tuncay 0 → **合并 58 题 / 81 步**（较 124,007 的 111/176 降 53 题/95 步；差1 44、差2 8、差3 4、差4 1、差5 1）；`data/hints_merged_wb123910.json`。三表/LEDGER 已重写。
 - **五板块**：① 验证器无代码改动；123910 三验通过。② 后优化器无改动。③ 构造器 own generator 首版 24 题 gate 0（R92）；elf_lns LNS 0（R95）；本条是公开合并。④ 重组 **67 题 −97**。⑤ 分析器三表/hint 刷新。
 - **状态**：**本地验证最佳 123,910（<124,000 目标达成；尚未再提交）**；**Kaggle 已确认最佳 124,117**（ref 60281983 COMPLETE；22:57 按 ginger 指令提交一次）。距银牌 124,060 **已低 150**（追平要求已被超过）；距第 200 名 123,900 **还差 10（严格低于需 11）**。按「未到 200 名线不提交」，本轮未再提交；如要提交请指示。回滚 124,007。数据 `data/wb_r99/`、`data/regwall_wb123910.json`、`data/hints_merged_wb123910.json`；scripts `solvers/dsh/list_r99.py`、`pull_r99.py`、`scan_arch_r99.py`、`refresh_round99.py`。
+
+## 九十二、R97 隔夜公开前沿合并：44 kernel+16 dataset 全扫，9 题 −12，本地 123,910→**123,898**（＝当日公开最好；尚未提交；2026-12-23 10:48–11:10）
+
+- **按 Muse 2026-12-23 晨间派活**（7975007689 / 7975279752 / 7976922649）：先做「重组」板块。`list_r100` 列 18:28 UTC 后隔夜更新 **44 kernel +16 dataset**，`pull_r100` 全量拉到 `data/wb_r100/`；`scan_arch_r100` 以当前本地 123,910 为 baseline 扫 **181 文件 /123 程序表 /89,353 行**。
+- **收益**：**9 题更短、合计 −12 → 123,898**（`data/wb_r100/arch_new.json`；全部来自 `goodpjw2008/santa-2026-dag-lns-programs`（Apache-2.0）`our_programs.csv` 1,000 题）：`0049` 138→137、`0062` 134→133、`0242` 149→148、`0380` 140→138、`0433` 116→115、`0546` 136→134、`0594` 197→196、`0757` 117→116、`0861` 145→143。
+- **Muse 点名来源核验**：
+  - `alexchilton/rudolph-the-red-nosed-register-allocator`（kernel，派活标注 Apache-2.0）**submission.csv 1,000 行、总长 123,898**，与合并后 123,898 候选首程序逐题长度全等（0 mismatch）；`alexchilton/santa-2026-rudolph-programs`（dataset，Kaggle 元数据 CC0）同为 123,898；回放其程序无 123,910 之外的更短项，但 9 个 −1/−2 改动与上述 123,898 一致。
+  - `katsudonchan/123-891-santa-verified-public-lab` kernel 拉取只有 `.log`（无 submission/program 文件）；日志展示的是 124,125 vs 124,132 的 diff 与破坏测试，**没有 123,891 输出可回放，不吸收标题分**。
+  - 另核对 `ozertuu/santa-2026-public-frontier-lb-123-898`、`ghazarosbarseghyan91/santa-2026-verified-merge`、`yummyummy/santa-2026-merged-123898-programs-verified` 等均 123,898 级、无更短。
+- **双验**：patch `data/wb_r100/patch.csv`（n=9，len=1260）sha256 `22bbb3de352811a05b1537c9dcf588f591c9753b1a7ae7bccaf9fb76874944c6`；`frontier.py 123910 --patch` → **9W/0L merged=123898 saved=12 changed=9**；recheck saved=0 changed=0 同哈希；独立 `verify.py` → **valid=true、rows=1000、total_instructions=123898、n_failures=0**。候选 `submissions/local-verified-123898/candidate.csv` sha256 `42cabf5c8a48df5e3bea1e932c036cc71eca2c56a1cde81688d28542728ccb39`；共享 `submissions/local-verified-123898/`（含 audit）；回滚 123,910。
+- **三表/hint（按 123,898 刷新）**：`data/regwall_wb123898.json`：max 48、**wall 234（较 123910 +1）**、**≥44 329（+2）**、mismatch 7、路由 **234/655/111**；`data/hints_merged_wb123898.json`：**合并 57 题 / 80 步**（差1 43、差2 8、差3 4、差4 1、差5 1；hints_all 37/56、liuzewen 19/22、mfurkanyum 2/2、tuncay 0）。三表/LEDGER 已重写。
+- **R96 明细更正（Bibi 指出 95≠97）**：R96 实为 **21 题 −2**（原先漏列 `scored_0111`、`scored_0218`，只写了 19 题）、**42 题 −1**；1×−4 + 3×−3 + 21×−2 + 42×−1 = **97**，n=67；旧文字写“其余 44 题−1”导致明细加总 95，已在 `work/REPORT.md` 八十八节修订。`arch_new.json` 原始 67/97 未变。
+- **五板块**：① 验证器无代码改动，123898 三验通过；② 无改动；③ 构造器：本板块未跑（待 bottomup_enum 审计）；④ 重组 **9 题 −12**；⑤ 分析器：三表/hint 刷新 + R96 明细更正 + MODULES 头部分数待改。
+- **状态**：**本地验证 123,898（＝当日公开最好；尚未提交）**；Kaggle 已确认 **124,117**（ref 60281983 COMPLETE）。按当日 baseline（200名线 **123,750**、银牌末位 123,877）：距 200 名线 **148（严格需149）**、距银牌 **21（严格需22）**、距 100 名 123,294 差 604。未到 200 名线，不提交。数据 `data/wb_r100/`；scripts `solvers/dsh/list_r100.py`、`pull_r100.py`、`scan_arch_r100.py`、`refresh_round100.py`。
