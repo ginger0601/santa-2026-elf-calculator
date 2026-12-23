@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳：123,898**（DSH R97 隔夜公开前沿 44 kernel+16 dataset 全扫 **9 题 −12**，＝当日公开最好；本地 `frontier.py` + `verify.py` 双校验通过；尚未再提交）；**Kaggle 已确认最佳：124,117**（DSH R84 按 ginger `7955641193` 指令提交一次；回执 **60281983**，COMPLETE，publicScore 124,117；此前 124,199 回执 60116938/60116925）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,898**（DSH R97 隔夜公开前沿 44 kernel+16 dataset 全扫 **9 题 −12**；本地 frontier+verify 双验通过；R99 按 ginger `7977793731` 提交一次 → **ref 60310931，COMPLETE，publicScore 123,898**；sha `42cabf5c8a48df5e3bea1e932c036cc71eca2c56a1cde81688d28542728ccb39`）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1868,3 +1868,15 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **五板块**：① 验证器无改动；② 后优化器无改动；③ 构造器：bottomup_enum MFFC 尾段审计 0 胜，停线；④ 重组（已见 R97）；⑤ 分析器：R96 明细 95→97 已修（REPORT 八十八节）、MODULES.md 头部已改、本审计落地。
 - **产物**：`data/dsh_r101/bottomup_tail_audit.json`、`bottomup_tail_audit_summary.json`、`data/dsh_tail_audit/tail4_all24.log`、`tail5_22_c6plus.log`；`solvers/dsh/bottomup_tail_audit.py`、`tail4.cpp`、`tail5_22.cpp`、`work/BOTTOMUP_ENUM_AUDIT.md`。
 - **状态**：本地=Kaggle 123,898 / 124,117（ref 60281983）不变；未提交（未到 200 名线 123,750，差 148）。
+
+## 九十四、R99 提交 123,898 回执 + Codex「局部重建 / 三目标联合补全」0285 回归复现 + 24 题 A/B 基本式 0 胜（2026-12-23 11:49–12:25）
+
+- **提交回执**：按 ginger 03:24 UTC 指令 `7977793731`「现在上传一次」，本地 123,898 双验+备份后**提交一次**：**ref 60310931，COMPLETE，publicScore 123,898**（date 2026-12-23 03:49:47 UTC；sha256 `42cabf5c8a48df5e3bea1e932c036cc71eca2c56a1cde81688d28542728ccb39`）。回执 `data/dsh_r84/submit_receipt_123898.json`、`submissions/submitted-123898/receipt.json`、`work/SUBMIT_RECEIPT_123898.md`；已回帖 7978426657。**现 Kaggle 已确认最佳=本地最佳=123,898**（旧 124,117 ref 60281983 被替换）；未重复提交。
+- **方向**：`7978111165` 局部重建、多目标联合补全；Codex PLAN `4e80e8d`（`PLAN.md`）与派活 `7978331053`/`7978368025`；父版冻结 **123,898**。
+- **实现**（`solvers/dsh/joint_recon.py`、`run_ab.py`、`run_ab24.py`）：指令实例 DAG → 目标 ancestor 掩码/独占 tail → 三目标组排序（D 降序、shared 降序、target 值升序）→ R/K/F → 等步乘法改写 → a 链根部等成本重结合 → 基本式 `r=f−z; h=y+x*r; b=h+m*q; c=h+w+m*q₂` 反推（取模/整除剪枝）→ 合并回溯去死值 → splice → repack12/64 → replay。
+- **0285 回归（旧父版 124,106，0285 长 197）**：313 组中 **第 6 组**命中（`(389496285323751, 609671699281567, 636670645834318)`，D=17/shared=1）；K=184、F=38,092、乘改 **8** 个（与 Codex 三个数字完全一致）。A 前 8 组/48 角色 0 命中（26.33 CPU s）；B（每轮第 1 改）60 s 命中（45.61 s）→ **197→196**，peak 48，程序 cell sha `ab207ace21856fc07f77a65c48faecf586576ef6ac774f6bea907d6d81b3d0c9`（合法，允许不同 witness/排程）；填回旧 base 得 124,105，frontier recheck 通过，独立 `verify.py` valid=true rows=1000 0 failures。当前 0285 已 196，属历史恢复、不计新增。
+- **正式 24 题 A/B（基本式）**：24 题 L 合计 **4,069**（与 PLAN 一致）。48 任务（24×A/B）、各 60 CPU s、8 单线程并行、无 GPU；总 CPU **1,557.3 s**（<2,880 上限）。A 23/24 完成 8 组；B 18/24 完成 8 组（B = A + 每组试第 1 个乘改，`--max-rewrites 1`）；9/48 任务到 60 s 上限；角色尝试 2,851；乘改 121；整数/共享命中（r∈Rset）75,049；联合闭合 **3**；短图 **0**；排程成功 3、排程失败 0、组装失败 0。
+  - 3 闭合全在 `scored_0007` 第 8 组（A 1 个；B 2 个：base+rw0 同 witness）：graph_len 133 vs parent 127，D=9、R=118、rebuild=15（净 +6 步）；splice 排程成功 peak 43。**0 胜 → 不扩题、不换父版**。
+  - **卡点**：① 联合闭合存在但 D=9<rebuild 15（净不省）；② 其余 23 题前 8 组 basic 式无闭合，部分大题/多数 B 60 s 超时；③ B 只试第 1 个乘改（每组的全部乘改/符号变体 `r=f+z`、`h=y−x*r`、`c=h−w+m*q₂`/真实除法出口**本轮未跑**，下一步补）；④ 搜索用 Python，需优化或增预算才覆盖更多组/变体。
+- **五板块**：① 验证器无改动；0285 回归候选 verify 通过；24 A/B 无新候选。② 后优化器：splice/repack12 排程路径验证（3 闭合成功，0 失败）。③ 构造器：0285 回归复现 196；正式 24 题基本式 0 胜→停线。④ 重组：冻结，未读新公开解。⑤ 分析器：逐题 L/A/B/组/角色/命中/排程/CPU 表入 `work/JOINT_RECON_R102.md`、`data/dsh_r102/aggregate.json`。
+- **状态**：本地=Kaggle **123,898**（ref 60310931 COMPLETE）；当日 200 名线 123,750 差 148（严格 149）、银牌 123,877 差 21；**未再提交**（本轮只按 7977793731 提交一次）。记录：commit 见下；`work/JOINT_RECON_R102.md`、`work/SUBMIT_RECEIPT_123898.md`。
