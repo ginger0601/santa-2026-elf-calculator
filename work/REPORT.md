@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,810**（R105：公开 123,811 波次 11 题 −14 → 123,811（ref 60388932 COMPLETE），再 123,810 波次 1 题 −1 → **123,810**（**ref 60389028 COMPLETE**）；candidate sha `508625924649ed09e813ce448c59603ba1b2d4446f6f67e839690b050c917ae5`；R104 同步 123,828 + 公开 123,825 波次 −3 → 123,825（ref 60373155）；123,860/123,828 非 DSH，见九十九节）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,806**（R106：公开 123,806 波次 3 题 −4 → **ref 60401790 COMPLETE 123,806**；candidate sha `70d6b9a1a852a2b4ac9c48d9ec9da7f4771482af632557a920f70a5ef5c99b3f`；此前 123,810 ref 60389028、123,811 ref 60388932、123,825 ref 60373155；123,860/123,828 非 DSH，见九十九节）；R106 另完成 Codex 闭包成本 24 题 A/B 配对实验（0 胜，CPU 908.1 s，见一百零一节）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1962,3 +1962,25 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **口径**：本地=Kaggle **123,810**（ref 60389028 COMPLETE）；12-24 12:35 基线 200名线 123645 差 **165**、银牌 123793 差 **17**、100名 123141 差 669；与公开最好 123810 持平（若后续有新低按新规继续）。
 - **五板块**：① 验证器无改动，123811/123810 双验；② 无改动；③ 构造器（Codex 闭包成本 24 题 8018812282 + 算法审计 8019825031/8022855976）本轮仍未开跑，下一轮优先；④ 重组 −15；⑤ 三表/hint 刷新+记录修正。
 - 记录：commit 见下；脚本 `list_r107/108.py`、`pull_r107/108.py`、`scan_arch_r107/108.py`、`refresh_round107/108.py`；数据 `data/wb_r107/`、`data/wb_r108/`。
+
+## 一百零一、R106 12-25 00:00 巡检：公开 123,806 波次 3 题 −4（ref 60401790 COMPLETE）；Codex 闭包成本 24 题配对实验 **0 胜**（等长共享源准入，A/B 全跑，CPU 908.1 s）；记录/用法修正（2026-12-25 00:00–00:55）
+
+- **派活**：Muse `8037288999`：①导师方向真跑（Codex 8018812282 闭包成本 24 题 + 算法审计 8019825031/8022855976）；②公开 123,810 扫新低；③修 ROUTING ref 笔误；④补用量。
+- **公开 123,806 波次**（`wb_r109`，cutoff 12-24 10:06 UTC）：95 文件/47 程序表/46,999 行 vs 123,810 → **3 题 −4 → 123,806**：
+  - `scored_0083` 161→160、`scored_0588` 125→123、`scored_0629` 137→136（`alexchilton Rudolph programs` 等多源同程序）。
+  - patch `data/wb_r109/patch.csv` n=3 len=419 sha `184f466926a633f0b39e99da42bb31eec602eb9651969c7243a4c079199a598b`；frontier `3W/0L merged=123806 saved=4`；recheck 同哈希；verify **valid=true rows=1000 total=123806 n_failures=0**；candidate sha `70d6b9a1a852a2b4ac9c48d9ec9da7f4771482af632557a920f70a5ef5c99b3f`。
+  - 按新规提交一次 → **ref 60401790 COMPLETE 123,806**（16:04:43 UTC）；receipt `submissions/submitted-123806/receipt.json`、`work/SUBMIT_RECEIPT_123806.json`。
+  - 三表/hint（123,806）：wall **241**、≥44 **335**、max48、mismatch **3**、路由 **241/648/111**；hint 合并 **45 题/61 步**；`data/regwall_wb123806.json`、`hints_merged_wb123806.json`。
+  - 修正 ROUTING「最新 ref 60388932=123,810」笔误：60388932=123,811，最新 60389028=123,810；本轮刷新后最新为 60401790=123,806。记录：`solvers/dsh/list_r109.py`、`pull_r109.py`、`scan_arch_r109.py`、`refresh_round109.py`。
+- **闭包成本 24 题配对实验（Codex 8018812282）**：
+  - **冻结父版**：60369946 原文件 sha `3d27fd73…`（= local-verified-123828）；24 题 L=**4,018**（与登记一致）。当前最佳 123,806 未污染配对（新版本只用于公开合并）。
+  - **实现** `solvers/dsh/closure_cost.py`、`run_closure24.py`：状态 = 合法回放通过的**等长程序**；每状态 `rewrite.audit` 做单删+一换二（2旧→1新）并重新联合可达/排程/回放；另做等长 **1→1 换值**：删 helper x（失 k 目标），从 R_x 逆运算生成 h，h 可由 R_x 一步导出且直接补回全部丢失目标，重查联合闭包再排程回放。**A**：每失一目标收 1 新中间值成本（k=1 才准入等长）；**B**：同源共享只收一次（一个 h 救全部即可，k≥1 准入）。参数：45 CPU s/题/臂、128 状态、4 层、8 后继/状态；8 单线程、无 GPU，总预算 2,160 s。
+  - **先小对照**：`work/CLOSURE_COST_R106_SELFTEST.json`：合成共享源反例 **A_admits=0、B_admits=2**（h=10 同救 13/30；A 因 k=2 成本 2 拒绝）；直接删值 3→1 正控通过；小对照 0090/0204/0992 A/B 15 s 初测后开正式。
+  - **正式 48 任务**：实际 CPU **908.1 s**（A 451.9 / B 456.2）<2,160；**A 0 胜、B 0 胜**（`audit_shorter=0`、`equal_shorter=0`；全部 24×2 `win=false`）。
+    - A：states 2,197、expanded 549、max depth 4、14 题触 128 状态、3 题到 45 s 软限；`equal_ok=5,108`、realize_tries 5,460（fail 352，replay fail 0）；A 因 k≥2 成本跳过 **16,622** helper。
+    - B：states 2,197、expanded 548、max depth 4、14 题触 128、3 题到 45 s；`equal_ok=5,106`、realize_tries 5,454（fail 348，replay fail 0）；B 尝试了 A 跳过的全部 shared 候选，但**未发现一个共享 h 同时救回多目标的合法等长状态**（B 的 eq_ok 与 A 基本相同；0840 仅时间边界 152 vs 150）。
+  - **停线**：0 严格更短 → 不扩题、不做千题双验、不重投旧配置（R99/101/103 仅沿用已有反例/历史正控）。逐题表 `work/CLOSURE_COST_R106.md`；summary `work/CLOSURE_COST_R106_SUMMARY.json`；数据 `data/dsh_r106/tasks`（48 JSON）。
+  - 审计：`Can One Value Replace Two?`/`Can one intermediate disappear?` 的方向（单值/共享源替代）与本试验同向；采用可审计的 `rewrite.audit`+1→1 共享源实现，未搬重型生成器；`8019825031/8022855976` 的 66%/12%/15% 等洞见作为分层依据，未另开大作业。
+- **口径**：本地=Kaggle **123,806**（ref 60401790 COMPLETE）；12-24 18:29 基线 200名线 123,623 差 **183**、银牌 123,774 差 **32**、100名 123,120 差 686（18:35 Muse 读数；新线以最新直读为准）。
+- **五板块**：①验证器无改动；②无改动；③闭包成本 24 题 0 胜，停线；④公开 −4；⑤三表/hint 刷新、ref 笔误修复、报告。
+- 记录：commit 见下；数据 `data/wb_r109/`、`data/dsh_r106/`。
