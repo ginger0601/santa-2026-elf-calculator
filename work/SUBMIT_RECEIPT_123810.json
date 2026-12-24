@@ -1,0 +1,9 @@
+{
+ "ref": 60389028,
+ "status": "SubmissionStatus.COMPLETE",
+ "public_score": "123810",
+ "private_score": "",
+ "date": "2026-12-24 10:06:14.347000",
+ "description": "R105b DSH: 123810 = 123811 + public 123810 wave scored_0879 96->95; patch 25044bac... n=1 gain=1; frontier 1W/0L + recheck same sha; verify valid=true 1000 rows 0 fail; sha256 508625924649ed09e813ce448c59603ba1b2d4446f6f67e839690b050c917ae5; submit once per ginger new-low rule 8019864361.",
+ "total_bytes": 1982665
+}

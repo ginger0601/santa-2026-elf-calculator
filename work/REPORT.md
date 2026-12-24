@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,825**（R104：同步既有提交 60369946 的 123,828 + 公开 123,825 波次 2 题 −3；按 ginger 新规 8019864361 提交一次 → **ref 60373155，COMPLETE，publicScore 123,825**；sha `266b9bf7c0f4a948d18d00cf13f23657ef33a43661b2b3d56ab263ea094185e7`；123,860/123,828 非 DSH 提交，见九十九节）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,810**（R105：公开 123,811 波次 11 题 −14 → 123,811（ref 60388932 COMPLETE），再 123,810 波次 1 题 −1 → **123,810**（**ref 60389028 COMPLETE**）；candidate sha `508625924649ed09e813ce448c59603ba1b2d4446f6f67e839690b050c917ae5`；R104 同步 123,828 + 公开 123,825 波次 −3 → 123,825（ref 60373155）；123,860/123,828 非 DSH，见九十九节）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1946,3 +1946,19 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **口径**：本地=Kaggle **123,825**（ref 60373155 COMPLETE）；12-24 10:09 基线 200 名线 123,652 差 173、银牌 123,801 差 24、100 名 123,150 差 675。新本地低于公开最好 123,833 8 步。
 - **五板块**：① 验证器无改动；123,860/123,828/123,825 均双验；② 无改动；③ 构造器 R103 停线，Codex 新「闭包成本」24 题任务（8018812282）**尚未开跑**（下一轮）；④ 重组 123,828→123,825（+同步 123,828）；⑤ 三表/hint 刷新 + JOINT_CUT 口径修正。
 - 记录：commit 见下；scripts `list_r106.py`、`pull_r106.py`、`scan_arch_r106.py`、`refresh_round106.py`；数据 `data/wb_r106/`、`data/submissions_sync/`。
+
+## 一百、R105 12-24 18:00 巡检：公开 123,811→123,810 两波连并（−15），按新规各提交一次：ref 60388932（123,811）、ref 60389028（123,810）；三表记录滞后修复（2026-12-24 18:00–18:20）
+
+- **派活**：Muse `8022642172`（R104 一审通过；公开 123,824/123,823 立刻合并；记录滞后修；导师方向下一轮真跑）与 `8022855976`（单题66%/共享helper12%/重建组15%；寄存器感知 cross-puzzle beam/退化；验证器 sample 1490379 校准；公开 123823 合并提交）。
+- **公开 123,811 波次**：`wb_r107` 43 kernel+12 dataset（1 dataset 404、1 kernel no files 失败）；`pull_r107` 全量；`scan_arch_r107` 扫 **102 文件/58 程序表/57,990 行** vs 123,825 → **11 题 −14 → 123,811**：
+  - `goodpjw2008 gap-guided-gpu-rebuild-lb-123-811`：0083 162→161、0098 173→172、0217 206→203、0434 96→95；
+  - `ghazarosbarseghyan91 verified-merge`：0242 148→147、0257 166→165、0546 134→133、0604 104→103、0629 139→137、0716 105→104、0815 183→182。
+  - patch `data/wb_r107/patch.csv` n=11 len=1602 sha `4f5e4e699da15b798357f13ea606dae5616bfea45c5cdf7e257b0c2b7571d484`；frontier `11W/0L merged=123811 saved=14`；recheck 同哈希；verify valid=true 1000 行 0 失败；candidate sha `6ee86dcf023e381e3bc286272e4d155034c4c475cd1a0815b34ed58134492ae8`；回滚 123,825。
+  - 按新规提交一次 → **ref 60388932 COMPLETE 123,811**（10:04:08 UTC）。
+- **公开 123,810 新波次**（10:03–10:04 UTC 更新）：`wb_r108` 11 文件/6 程序表/6,000 行（2 个 dataset 404、1 kernel 空 fails）；vs 123,811 → **1 题 −1 → 123,810**：`scored_0879` 96→95（`siemmebrahtu lb-123-810-verified-public-merge` 等 3 源同程序）。patch `data/wb_r108/patch.csv` n=1 len=95 sha `25044bacb39dd3cc4f07f7bac843d6dd1be06272925d0afa02cd6cc1ed754f78`；candidate sha `508625924649ed09e813ce448c59603ba1b2d4446f6f67e839690b050c917ae5`；verify valid=true 1000 行 0 失败。按新规提交一次 → **ref 60389028 COMPLETE 123,810**（10:06:14 UTC）。回滚 123,811。
+- **本轮净降**：123,825 → 123,810 = **−15**（12 题；其中 123,811 波次 −14、123,810 波次 −1）；两份提交均只提交一次，回执 `submissions/submitted-123811/receipt.json`、`submissions/submitted-123810/receipt.json`、`work/SUBMIT_RECEIPT_123810.json`、`data/dsh_r84/submit_receipt_123810.json`。
+- **三表/hint（按 123,810）**：wall **240**、≥44 **334**、max48、mismatch **1**；路由 **240/649/111**；hint 合并 **45 题/61 步**（hints_all 30/43、liuzewen 14/17、mfurkanyum 1/1）。`data/regwall_wb123810.json`、`hints_merged_wb123810.json`。
+- **记录滞后修（Muse 8022642172 第3项）**：LEDGER 第2行从 123898 统计改为 123810（hint45/61、wall240/334、routing240/649/111）；ROUTING/TIER1 表头基线路径 `local-verified-123878` → `local-verified-123810`（已 grep 无残留）；ROUTING「未提交 Kaggle」→「R104/R105 已按新规提交，最新 ref 60389028=123,810」。
+- **口径**：本地=Kaggle **123,810**（ref 60389028 COMPLETE）；12-24 12:35 基线 200名线 123645 差 **165**、银牌 123793 差 **17**、100名 123141 差 669；与公开最好 123810 持平（若后续有新低按新规继续）。
+- **五板块**：① 验证器无改动，123811/123810 双验；② 无改动；③ 构造器（Codex 闭包成本 24 题 8018812282 + 算法审计 8019825031/8022855976）本轮仍未开跑，下一轮优先；④ 重组 −15；⑤ 三表/hint 刷新+记录修正。
+- 记录：commit 见下；脚本 `list_r107/108.py`、`pull_r107/108.py`、`scan_arch_r107/108.py`、`refresh_round107/108.py`；数据 `data/wb_r107/`、`data/wb_r108/`。
