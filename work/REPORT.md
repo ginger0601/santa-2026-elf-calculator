@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳：123,878**（DSH R102 公开 123,878 波次补扫 **1 题 −1**，＝公开最好；本地 frontier+verify 双验通过；尚未再提交）；**Kaggle 已确认最佳：123,898**（R99 按 ginger `7977793731` 提交一次 → **ref 60310931，COMPLETE，publicScore 123,898**；sha `42cabf5c8a48df5e3bea1e932c036cc71eca2c56a1cde81688d28542728ccb39`）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,825**（R104：同步既有提交 60369946 的 123,828 + 公开 123,825 波次 2 题 −3；按 ginger 新规 8019864361 提交一次 → **ref 60373155，COMPLETE，publicScore 123,825**；sha `266b9bf7c0f4a948d18d00cf13f23657ef33a43661b2b3d56ab263ea094185e7`；123,860/123,828 非 DSH 提交，见九十九节）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1933,3 +1933,16 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **五板块**：① 验证器无改动；0725 回归 verify 通过；② 排程 splice/repack 路径沿用；③ 构造器 R103 0 胜、回归通过；④ 重组无新动作；⑤ `work/JOINT_CUT_R105.md` 逐题表与回归记录。
 - 产物：`data/dsh_r105/tasks/`（48 JSON + summary）、`data/dsh_r105/regression/`；`solvers/dsh/cut_rejoin.py`、`run_cut_task.py`、`run_cut24.py`、`regress_r101_counterexamples.py`、`joint_recon.py`（二审修正）；commit 见下。
 - 另：Muse `7986680252` 的「论文/开源/公式逐个审计」研究线尚未展开（先完成 Codex PLAN ③）；可作为下一轮。
+
+## 九十九、R104 12-24 巡检：123,860/123,828 非 DSH 提交说明+同步；公开 123,825 波次合并 → **123,825**，按新规提交一次 ref 60373155 COMPLETE（2026-12-24 12:10–12:35）
+
+- **123,860 异常说明（Muse 8018554507 要求）**：**60326180=123,877、60346967=123,860、60369946=123,828 都不是 DSH 提交。** DSH 接执行后（R80 起）只提交过 **60281983（124,117，12-22 14:57 UTC）**、**60310931（123,898，12-23 03:49 UTC）** 和本轮 60373155（123,825）。Kaggle API 的 submissions 记录显示：60326180 于 12-23 09:06:15 UTC，描述「Notebook Santa 2026 | Triwalk Live Annealing | LB 123,877 | Version 1」；60346967 于 12-23 17:35:44 UTC，描述空，文件 sha `7d421015...`；60369946 于 12-24 03:04:01 UTC，描述「Notebook Santa 2026 Elf Calculator Public Merge | Version 1」，文件 sha `3d27fd73...`。API 不暴露操作者；同一 jiangyunsheng 账号（Entries 29）为共享账号，描述/时间指向其他协作者的 Notebook/GPU 提交，**请 WorkBuddy/ginger 确认操作者**。DSH 工作区、Issue、回执中此前均无这三条记录；过去 ~18h DSH 的 6h 自动任务未在 00:00/06:00 触发，本轮 12:10 才收到提醒，故未先回报。
+- **下载+双验+同步**：用 `competition_download_submission` 下载原文件：60326180 sha `e22840feeabe8eef...` 123,877；60346967 sha `7d421015f2e1571d...` 123,860；60369946 sha `3d27fd73bdfef60f...` 123,828。三者 frontier 1,000 题 / verify 全过 0 失败。同步本地：`submissions/local-verified-123860/`、`local-verified-123828/`、`local-verified-123877/`。
+  - 123,860 vs 123,878：**13 题 −18，0 退化**；123,828 vs 123,878：**32 题 −50，0 退化**（R100/R102 公开合并 20 步另计；12-23→12-24 既有提交同步 50 步归既有提交）。
+- **R104 公开 123,825 波次**：`list_r106` 63 kernel+24 dataset；`pull_r106` 全量；`scan_arch_r106` 扫 **254 文件/180 程序表/150,143 行** vs 123,828 → **2 题 −3 → 123,825**：`scored_0275` 135→133、`scored_0609` 134→133（alexchilton Rudolph dataset 等多源同程序；实测回放才吸收）。patch `data/wb_r106/patch.csv` n=2 len=266 sha `a056e0059ea09d801ba0b61b33c2cd861e8dbc82d3ac3b8e6efb6492323c3159`；frontier `2W/0L merged=123825 saved=3`；recheck 同哈希；verify **valid=true rows=1000 total=123825 n_failures=0**；candidate sha `266b9bf7c0f4a948d18d00cf13f23657ef33a43661b2b3d56ab263ea094185e7`；回滚 123,828。
+- **新规提交**：按 ginger 8019864361「每6小时找最新公开最好…合并出新低就提交一次」：备份 `submissions/submitted-123825/` 后提交**一次** → **ref 60373155，COMPLETE，publicScore 123,825**（2026-12-24 04:18:02 UTC；receipt `submissions/submitted-123825/receipt.json`、`data/dsh_r84/submit_receipt_123825.json`）。**现本地=Kaggle 已确认最佳 123,825**；未重复提交。
+- **三表/hint（按 123,825）**：wall **241**、≥44 **334**、max 48、mismatch 46、路由 241/648/111；hint 合并 **47 题/63 步**（hints_all 30/43、liuzewen 16/19、mfurkanyum 1/1）；`data/regwall_wb123825.json`、`data/hints_merged_wb123825.json`。
+- **分析器**：已更正 `work/JOINT_CUT_R105.md` 首行口径（R103 当时本地 123,878 未提交，非本地=Kaggle；榜上 123,860/123,828 非 DSH；R104 已同步到 123,825）。
+- **口径**：本地=Kaggle **123,825**（ref 60373155 COMPLETE）；12-24 10:09 基线 200 名线 123,652 差 173、银牌 123,801 差 24、100 名 123,150 差 675。新本地低于公开最好 123,833 8 步。
+- **五板块**：① 验证器无改动；123,860/123,828/123,825 均双验；② 无改动；③ 构造器 R103 停线，Codex 新「闭包成本」24 题任务（8018812282）**尚未开跑**（下一轮）；④ 重组 123,828→123,825（+同步 123,828）；⑤ 三表/hint 刷新 + JOINT_CUT 口径修正。
+- 记录：commit 见下；scripts `list_r106.py`、`pull_r106.py`、`scan_arch_r106.py`、`refresh_round106.py`；数据 `data/wb_r106/`、`data/submissions_sync/`。

@@ -1,0 +1,9 @@
+{
+ "ref": 60373155,
+ "status": "SubmissionStatus.COMPLETE",
+ "public_score": "123825",
+ "private_score": "",
+ "date": "2026-12-24 04:18:02.747000",
+ "description": "R104 DSH: 123825 = synced existing 123828 (ref 60369946; sha 3d27fd73...) + 2 public 123825 wins: scored_0275 135->133, scored_0609 134->133; patch a056e005... n=2 gain=3; frontier 2W/0L + recheck same sha; verify valid=true 1000 rows 0 fail; sha256 266b9bf7c0f4a948d18d00cf13f23657ef33a43661b2b3d56ab263ea094185e7; submit once per ginger rule 8019864361 (new low -> submit once).",
+ "total_bytes": 1982885
+}
