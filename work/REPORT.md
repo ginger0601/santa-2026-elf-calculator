@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,806**（R106：公开 123,806 波次 3 题 −4 → **ref 60401790 COMPLETE 123,806**；candidate sha `70d6b9a1a852a2b4ac9c48d9ec9da7f4771482af632557a920f70a5ef5c99b3f`；此前 123,810 ref 60389028、123,811 ref 60388932、123,825 ref 60373155；123,860/123,828 非 DSH，见九十九节）；R106 另完成 Codex 闭包成本 24 题 A/B 配对实验（0 胜，CPU 908.1 s，见一百零一节）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,798**（R107：公开 123,798 波次 5 题 −8 → **ref 60411731 COMPLETE 123,798**；candidate sha `9b5108330ab133e21c7ceceeddb7190326fde43f17f3bdf653a15f3025b6bbeb`；此前 123,806 ref 60401790、123,810 ref 60389028、123,811 ref 60388932、123,825 ref 60373155）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1984,3 +1984,16 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **口径**：本地=Kaggle **123,806**（ref 60401790 COMPLETE）；12-24 18:29 基线 200名线 123,623 差 **183**、银牌 123,774 差 **32**、100名 123,120 差 686（18:35 Muse 读数；新线以最新直读为准）。
 - **五板块**：①验证器无改动；②无改动；③闭包成本 24 题 0 胜，停线；④公开 −4；⑤三表/hint 刷新、ref 笔误修复、报告。
 - 记录：commit 见下；数据 `data/wb_r109/`、`data/dsh_r106/`。
+
+## 一百零二、R107 12-25 06:00 巡检：公开 123,798 波次 5 题 −8 → **123,798**；ref 60411731 COMPLETE；三表/hint 刷至 123,798（2026-12-25 06:00–06:15）
+
+- 06:00 自动巡检：`git fetch` 无新提交/无新 Issue 派活（最新仍 R106 回报 `8038979911`）；无导师方向新派活，按③做公开前沿增量。
+- **公开 123,798 波次**（`wb_r110`，cutoff 12-24 16:06 UTC）：**102 文件/49 程序表/61,850 行** vs 123,806 → **5 题 −8 → 123,798**：
+  - `georgymamarin two-program-lineages`：`scored_0071` 101→100、`scored_0242` 147→145、`scored_0608` 135→133；
+  - `ghazarosbarseghyan91 kg-state`：`scored_0411` 164→163、`scored_0671` 167→165。
+  - patch `data/wb_r110/patch.csv` n=5 len=706 sha `8c85b878a1a8f1da8f4644689e41d29bacabd08e11c759c85eb3698491edf38e`；frontier `5W/0L merged=123798 saved=8`；recheck 同哈希；verify **valid=true rows=1000 total=123798 n_failures=0**；candidate sha `9b5108330ab133e21c7ceceeddb7190326fde43f17f3bdf653a15f3025b6bbeb`；回滚 123,806。
+  - 按新规提交一次 → **ref 60411731 COMPLETE 123,798**（2026-12-24 22:03:21 UTC）；receipt `submissions/submitted-123798/receipt.json`、`work/SUBMIT_RECEIPT_123798.json`。
+- **三表/hint（按 123,798）**：wall **242**、≥44 **334**、max48、mismatch **5**、路由 **242/647/111**；hint 合并 **43 题/59 步**；`data/regwall_wb123798.json`、`hints_merged_wb123798.json`。ROUTING/TIER1 已同步至 `submissions/local-verified-123798/candidate.csv`、最新 ref 60411731=123,798。
+- **口径**：本地=Kaggle **123,798**（ref 60411731 COMPLETE）；18:35 基线 200名线 123,623 差 **175**、银牌 123,774 差 **24**、100名 123,120 差 678。公开最好 123,798 已追平。
+- **五板块**：①验证器无改动；②无改动；③闭包成本 24 题 R106 已 0 胜停线，本轮无新构造；④重组 −8；⑤三表/hint 刷新、报告。
+- 记录：`solvers/dsh/list_r110.py`、`pull_r110.py`、`scan_arch_r110.py`、`refresh_round110.py`；数据 `data/wb_r110/`；commit 见下。
