@@ -1,0 +1,19 @@
+{
+ "base": "D:\\Users\\lenovo\\Documents\\deepseek-harness\\default-workspace\\santa-2026-elf-calculator\\submissions\\local-verified-123796\\candidate.csv",
+ "n": 1000,
+ "saved_puzzles": 0,
+ "saved_steps": 0,
+ "saved_sum": 0,
+ "sum_stats": {
+  "steps": 123796,
+  "helpers": 96897,
+  "direct": 0,
+  "new_values": 22638169,
+  "useful_pairs": 669033,
+  "simultaneous_tests": 148,
+  "feasible": 1,
+  "saved": 0
+ },
+ "cpu_total": 36.39,
+ "finished_at": "2026-12-25 12:04:54"
+}

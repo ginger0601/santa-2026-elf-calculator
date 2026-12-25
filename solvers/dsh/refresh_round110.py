@@ -20,6 +20,7 @@ BEST = REPO / 'submissions' / 'local-verified-123798' / 'candidate.csv'
 OLD_REGWALL = LOCAL / 'data' / 'regwall_wb123806.json'
 PREV_TOTAL = 123806
 NEW_TOTAL = 123798
+LATEST_REF = '60411731'
 SHA = hashlib.sha256(BEST.read_bytes()).hexdigest()
 assert SHA == '9b5108330ab133e21c7ceceeddb7190326fde43f17f3bdf653a15f3025b6bbeb', SHA
 
@@ -122,7 +123,7 @@ chg_txt = '、'.join(f"{c['id']} {c['old_len']}→{c['new_len']}（peak {c['old_
 hdr = f"""# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 123,798）
 
 > 来源：`data/regwall_wb123798.json`（以 123,798 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-123798/candidate.csv`，SHA-256 `{SHA}`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
-> 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；本表仅作路由建议；R104/R105 已按 ginger 新规提交（最新 ref 60388932=123,798）。
+> 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；本表仅作路由建议；R104/R105 已按 ginger 新规提交（最新 ref {LATEST_REF}=123,798）。
 
 刷新统计（基于 123,798；DSH R110）：max peak_live={rw['max_peak_live']}；**{wall} 题顶满 48（register-bound）**、**{near} 题 ≥44**；与 123,806 快照相比变化题：{chg_txt}，逐题明细见 `data/regwall_wb123798.json`。
 
@@ -144,7 +145,7 @@ t1 = {r['id']: r for r in csv.DictReader(open(LOCAL / 'data/tier1-wb1218/tier1_r
 feat = {f['id']: f for f in json.load(open(LOCAL / 'data/tier1-wb1218/features.json', encoding='utf-8'))['features']}
 algos = ['gc', 'triwalk', 'grasp', 'cpsat_cg', 'radix_hub', 'rewrite', 'splice', 'peephole2']
 out = ["# Santa 2026 三档全扫 · 首档逐题算法台账（1000 题 × 8 算法）", "",
-       f"> 刷新口径（DSH R110）：算法列保留首档原始运行记录（父版本 124,177，预算 3s/题/算法，首档原始记录全部本地运行；最新结果已按新规提交 ref 60388932=123,798）；`当前长度`/`peak_live` 已按本地验证最佳 **123,798**（`submissions/local-verified-123798/candidate.csv`，SHA-256 `{SHA}`）刷新；`merged_hint_gap` 为四源合并提示差（2026-12-22 DSH 重算，0989 已按 74→74 修正为 0）。",
+       f"> 刷新口径（DSH R110）：算法列保留首档原始运行记录（父版本 124,177，预算 3s/题/算法，首档原始记录全部本地运行；最新结果已按新规提交 ref {LATEST_REF}=123,798）；`当前长度`/`peak_live` 已按本地验证最佳 **123,798**（`submissions/local-verified-123798/candidate.csv`，SHA-256 `{SHA}`）刷新；`merged_hint_gap` 为四源合并提示差（2026-12-22 DSH 重算，0989 已按 74→74 修正为 0）。",
        "> 列含义：算法列写该算法返回状态，等长/更长/胜出时括号内为返回长度；`最佳算法` 为该题在首档 8 算法中与当前等长或更短的最短者（首档 0 题变短，虚拟最佳总量 124,177）。", "",
        "| id | 当前长度 | peak_live | hint_gap | merged_hint_gap | " + " | ".join(algos) + " | 最佳算法 |",
        "|---|---:|---:|---:|---:|" + "---|" * len(algos) + "---|"]

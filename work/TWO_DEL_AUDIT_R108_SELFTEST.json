@@ -1,0 +1,43 @@
+{
+ "direct_positive": {
+  "saved": 1,
+  "bestlen": 1,
+  "replay_ok": true
+ },
+ "two_del_positive": {
+  "stats": {
+   "steps": 4,
+   "repeats": 0,
+   "helpers": 2,
+   "direct": 0,
+   "new_values": 52,
+   "useful_pairs": 20,
+   "simultaneous_tests": 3,
+   "feasible": 1,
+   "saved": 1
+  },
+  "len0": 4,
+  "len1": 3,
+  "replay_ok": true,
+  "program": [
+   [
+    "+",
+    3,
+    2,
+    2
+   ],
+   [
+    "-",
+    2,
+    0,
+    3
+   ],
+   [
+    "*",
+    2,
+    1,
+    4
+   ]
+  ]
+ }
+}

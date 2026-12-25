@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,798**（R107：公开 123,798 波次 5 题 −8 → **ref 60411731 COMPLETE 123,798**；candidate sha `9b5108330ab133e21c7ceceeddb7190326fde43f17f3bdf653a15f3025b6bbeb`；此前 123,806 ref 60401790、123,810 ref 60389028、123,811 ref 60388932、123,825 ref 60373155）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,796**（R108：公开 123,796 波次 2 题 −2 → **ref 60425664 COMPLETE 123,796**；candidate sha `02bbfb80875577857837fd70d5e46b57616f40726bbf42f50caa45b3b35a18b1`；此前 123,798 ref 60411731、123,806 ref 60401790、123,810 ref 60389028、123,811 ref 60388932）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -1997,3 +1997,21 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **口径**：本地=Kaggle **123,798**（ref 60411731 COMPLETE）；18:35 基线 200名线 123,623 差 **175**、银牌 123,774 差 **24**、100名 123,120 差 678。公开最好 123,798 已追平。
 - **五板块**：①验证器无改动；②无改动；③闭包成本 24 题 R106 已 0 胜停线，本轮无新构造；④重组 −8；⑤三表/hint 刷新、报告。
 - 记录：`solvers/dsh/list_r110.py`、`pull_r110.py`、`scan_arch_r110.py`、`refresh_round110.py`；数据 `data/wb_r110/`；commit 见下。
+
+## 一百零三、R108 12-25 12:00 巡检：公开 123,796 波次 2 题 −2（ref 60425664 COMPLETE）；导师方向新变体「两删一共享修复」全 1000 题审计 **0 胜**（CPU 36.4 s）；ROUTING ref 笔误源头修复（2026-12-25 12:00–12:20）
+
+- **派活**：Muse `8052599643`：①导师方向真跑下个未测变体；②公开 <123,798 新低合并；③修 ROUTING/TIER1 hardcode ref 源头。最新基线（06:29–06:30）：200 名线 **123,599**、银牌 **123,758**、100 名 123,034；我们 123,798 第 849 名 Entries 36，距银牌 40、距 200 名 199。
+- **公开 123,796 波次**（`wb_r112`，cutoff 12-24 22:04 UTC）：337 文件/100 程序表/64,793 行 vs 123,798 → **2 题 −2 → 123,796**：
+  - `scored_0224` 166→165、`scored_0379` 103→102（`goodpjw2008 dag-lns-programs/our_programs.csv` 等多源同程序）。
+  - patch `data/wb_r112/patch.csv` n=2 len=267 sha `65510963adda32577f881b81c6b09b58e364954cc27117cfff91e2450bcd455c`；frontier `2W/0L merged=123796`；recheck 同哈希；verify **valid=true rows=1000 total=123796 n_failures=0**；candidate sha `02bbfb80875577857837fd70d5e46b57616f40726bbf42f50caa45b3b35a18b1`；回滚 123,798。
+  - 按新规提交一次 → **ref 60425664 COMPLETE 123,796**（2026-12-25 04:03:13 UTC）；receipt `submissions/submitted-123796/receipt.json`、`work/SUBMIT_RECEIPT_123796.json`。
+  - 三表（123,796）：wall **241**、≥44 **334**、max48、mismatch **2**、路由 **241/648/111**；hint **43 题/59 步**；`data/regwall_wb123796.json`、`hints_merged_wb123796.json`。
+- **ROUTING/TIER1 ref 笔误源头修复**：`refresh_round110.py` 的「最新 ref」写死为 `60388932=...`（60388932 实际是 123,811）；已改为常量 `LATEST_REF` 并令 `refresh_round111.py` 设 `LATEST_REF='60425664'`。本表刷新后 ROUTING/TIER1 均显示「最新 ref 60425664=123,796」，grep 无 60388932 残留；后续刷新从 `LATEST_REF` 继承，不再每次手改表头。
+- **导师方向新变体：Two Deletions, One Shared Repair 全 1000 题审计**（对应公开 `avazaku/elf-calc-two-deletions-one-shared-repair` 的后续变体）：
+  - 审计公开方法：其只对 123,798 波次 5 个变短程序（0071/0242/0411/0608/0671）做两删+1 共享 h 测试，32,418 对 / 8,094 次检查 / 0 hit，并明确「两删+2 个以上新整数仍可能」。
+  - 本轮把同一方向在**当前 123,796 全 1000 题**上全量跑（`rewrite.audit`：直接单删 + 两旧 helper → 一新 h；联合可达性/排程/回放；不搬生成器、不重跑 R99/101/103/闭包成本）。
+  - **小对照**（`work/TWO_DEL_AUDIT_R108_SELFTEST.json`）：直接单删 3→1 正控 saved=1、replay ok；两删一共享正控（start [2,4,5,10]，goals{13,60}，原 4 步 →3 步，h=15 同救 13=15−2、60=15×4；direct=0、simultaneous_tests=3、feasible=1、saved=1、replay ok）证明入口能触发 2→1 分支。
+  - **全量结果**（8 shards，CPU **36.39 s**，远低于预算）：1000 题全部 `direct=0`；helpers 96,897、new_values 22,638,169、useful_pairs 669,033、**simultaneous_tests 148**；feasible 1（`scored_0051` repeats=1，重复值等长实现，saved0）；**saved=0、0 胜**。→ 该方向在 123,796 全量停线，不扩题、不提交。数据 `data/dsh_r108/two_del_audit/`；逐题 stats 1000 行。
+- **口径**：本地=Kaggle **123,796**（ref 60425664 COMPLETE）；最新 06:29 基线 200 名线 123,599 差 **197**、银牌 123,758 差 **38**、100 名 123,034 差 762（以最新直读为准）；公开最好 123,796 已追平。
+- **五板块**：①验证器无改动；②后优化器：两删一共享修复全 1000 题 0 胜，停线；③构造器：本轮无新构造（闭包成本 0 胜已停）；④重组 −2；⑤三表/hint 刷新、ref 源头修复、审计档案。
+- 记录：`solvers/dsh/audit_two_deletions.py`、`run_two_del_audit.py`、`list_r112.py`、`pull_r112.py`、`scan_arch_r112.py`、`refresh_round111.py`；commit 见下。
