@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,788**（R110：公开波次 4 题 −4 → **ref 60452948 COMPLETE 123,788**；candidate sha `abfe9ebb93a307e91b8c8efb69b1844d810c52f8becd62ac266f64a327c762f9`；此前 123,792 ref 60440533、123,796 ref 60425664、123,798 ref 60411731）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,780**（R111：公开 123,780 波次 8 题 −8 → **ref 60463038 COMPLETE 123,780**；candidate sha `e33040fa64b180054b02a6c912265cfadaed0c9c3fd6abb1d03c0b34ab0d9a75`；此前 123,788 ref 60452948、123,792 ref 60440533、123,796 ref 60425664、123,798 ref 60411731）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -2034,3 +2034,15 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 口径：本地=Kaggle **123,788**；18:30 线 200 名线 123,559 差 **229**、银牌 123,744 差 **44**、100 名 122,966 差 822（不用更旧线）。
 - 五板块：①无；②无；③两删+2新 0 胜停；④重组 −4；⑤三表/report。
 
+## 一百零六、R111 12-26 06:00 巡检：公开 123,780 波次 8 题 −8 → **123,780**；ref 60463038 COMPLETE；三表/hint 刷至 123,780（2026-12-26 06:00–06:15）
+
+- 06:00 自动巡检：`git fetch` 无新 commit（HEAD a6b0dae）、Issue #1 无新派活（最新仍 R110 回报 `8070697269`）；无新导师变体派活，按规则做公开前沿增量，未重跑任何已停 0 胜变体。
+- **公开 123,780 波次**（`wb_r115`，cutoff 12-25 16:06 UTC）：165 文件/109 程序表/83,134 行 vs 123,788 → **8 题 −8 → 123,780**：
+  - `0049` 137→136、`0105` 136→135、`0131` 87→86、`0238` 128→127、`0291` 148→147、`0629` 136→135、`0634` 155→154、`0979` 155→154。
+  - 来源 `goodpjw2008 dag-lns-programs/our_programs.csv`（0049/0105/0238/0291/0629/0634）与 `georgymamarin two-program-lineages`（0131/0979）等多源同程序。
+  - patch `data/wb_r115/patch.csv` n=8 len=1074 sha `0b5aeee14654735e67756a476c4480978e9c14de9dbab1a51e576c92ad311953`；frontier `8W/0L merged=123780 saved=8`；recheck 同哈希；verify **valid=true rows=1000 total=123780 n_failures=0**；candidate sha `e33040fa64b180054b02a6c912265cfadaed0c9c3fd6abb1d03c0b34ab0d9a75`；回滚 123,788。
+  - 按新规提交一次 → **ref 60463038 COMPLETE 123,780**（2026-12-25 22:03:38 UTC）；receipt `submissions/submitted-123780/receipt.json`、`work/SUBMIT_RECEIPT_123780.json`。
+- **三表/hint（123,780）**：wall **241**、≥44 **332**、max48、mismatch **6**、路由 **241/648/111**；hint 合并 **41 题/57 步**；`data/regwall_wb123780.json`、`hints_merged_wb123780.json`；LATEST_REF=60463038；ROUTING/TIER1/LEDGER 全部刷到 123,780。
+- **口径**：本地=Kaggle **123,780**（ref 60463038 COMPLETE）。最新可得榜线仍是 Bibi 12-25 18:30 直读：200 名线 **123,559** 差 **221**、银牌 **123,744** 差 **36**、100 名 122,966 差 814（无更新直读，旧线不再沿用之外的推算）。
+- **五板块**：①无改动；②无改动；③已停变体不重跑（R99/101/103/R106/R108/R109/R110 全停）；④重组 −8；⑤三表/hint/报告/用量。
+- 记录：`solvers/dsh/list_r115.py`、`pull_r115.py`、`scan_arch_r115.py`、`refresh_round114.py`；commit 见下。
