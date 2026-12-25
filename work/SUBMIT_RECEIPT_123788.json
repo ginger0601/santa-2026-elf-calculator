@@ -1,0 +1,9 @@
+{
+ "ref": 60452948,
+ "status": "SubmissionStatus.COMPLETE",
+ "public_score": "123788",
+ "private_score": "",
+ "date": "2026-12-25 16:04:51.980000",
+ "description": "R110 DSH: 123788 = 123792 + public wave 4 puzzles -4 (0265 173->172, 0508 174->173, 0625 86->85, 0648 89->88); patch a74d38d8... n=4 gain=4; frontier 4W/0L + recheck same sha; verify valid=true 1000 rows 0 fail; sha256 abfe9ebb93a307e91b8c8efb69b1844d810c52f8becd62ac266f64a327c762f9; submit once per ginger new-low rule 8019864361.",
+ "total_bytes": 1982269
+}

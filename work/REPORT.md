@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,792**（R109：公开 123,792 波次 4 题 −4 → **ref 60440533 COMPLETE 123,792**；candidate sha `27ef284e26bfa1c6fdb6c7fdfe28d112177057cf757b8a8cd00c88012be3a081`；此前 123,796 ref 60425664、123,798 ref 60411731、123,806 ref 60401790、123,810 ref 60389028）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,788**（R110：公开波次 4 题 −4 → **ref 60452948 COMPLETE 123,788**；candidate sha `abfe9ebb93a307e91b8c8efb69b1844d810c52f8becd62ac266f64a327c762f9`；此前 123,792 ref 60440533、123,796 ref 60425664、123,798 ref 60411731）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -2024,4 +2024,13 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **+1 helper 净省闭包审计**：乐观上界 D_x−k−2；R106 24 root 2,400 个 k≥2 helper，bound>0 2,227（max206）；当前 1000 题 70,253 个，bound>0 63,612（max230）；审计 CPU 6.88 s。**合成正控**：start[2,3,5,7] 原 5 步→两 helper h1=4,h2=9 得 4 步 peak3 replay ok，bound=1。**有界真实 pilot**：367/2,400 个有 H1 候选的 helper；one-helper cascade + two-helper rescue；H1 1,169、H2 10,693、realize tries 10,481、**wins=0**、CPU **79.36 s**（90 s 预算，0 timeout）。乐观口径虽过（松），真实小对照 0 胜 → **不跑 24 题 A/B、不扩、不重跑旧配置**。覆盖限制：仅 H1 直接目标逆推；2,033 个 H1=0 helper 未试。档案 `work/PLUS1_HELPER_R109.md`、`PLUS1_HELPER_R109_AUDIT.json`、`PLUS1_HELPER_R109_PILOT.json`、`PLUS1_HELPER_R109_SELFTEST.json`。
 - 口径：本地=Kaggle **123,792**；12:22 基线 200 名线 123,574 差 **218**、银牌 123,753 差 **39**、100 名 122,992 差 800（不再用 06:29 旧线）。
 - 五板块：①验证器无改动；②无；③构造器 +1 helper 小对照 0 胜停；④重组 −4；⑤三表/hint/报告+用量。
+
+## 一百零五、R110 12-26 00:00 巡检：公开波次 4 题 −4 → **123,788**（ref 60452948 COMPLETE）；导师方向「两删+2新整数」合成正控过、有界小对照 0 胜（pilot CPU 11.86 s，总 ~23.5 s），停该变体
+
+- 派活 Muse `8063558549`（Bibi 18:30 巡查）：先合并公开 123,791 波次；导师方向下一变体「两删+2新整数」小对照；距离只用 18:30 线。
+- **公开波次**（`wb_r114`，cutoff 10:04 UTC）：167 文件/119 程序表/80,288 行 vs 123,792 → **4 题 −4 → 123,788**：`0265` 173→172、`0508` 174→173、`0625` 86→85、`0648` 89→88（alexchilton Rudolph 多源同程序）。patch `data/wb_r114/patch.csv` n=4 len=518 sha `a74d38d87f405fc124f01735e630b0d69d9bb2718804f3530dff7f9f1796adb7`；candidate sha `abfe9ebb93a307e91b8c8efb69b1844d810c52f8becd62ac266f64a327c762f9`；verify valid=true rows=1000 total=123788 n_failures=0；提交一次 **ref 60452948 COMPLETE 123,788**（2026-12-25 16:04:51 UTC）。比 Bibi 18:30 报的 123,791 另多降 3。
+- 三表/hint（123,788）：wall 241、≥44 334、max48、mismatch 2、路由 241/648/111；hint 42 题/58 步；LATEST_REF=60452948。
+- **导师方向：两删+2新整数（2→2）**：父版 R106 冻结 24 题 123,828，L=4,018。合成正控 start[2,3,5,7] 原 5 步→两新 helper h1=10,h2=13 得 4 步 peak4 replay ok（k=2,D=5,bound=1）。小对照：top-D helper 对 240 对 H1 全 0；low-k 采样 360 对中 H1>0 79 对，h1 候选 249、h2 1,876、realize **2,113**、**wins=0**、pilot CPU 11.86 s（总 scan+pilot ≈23.5 s，90s 预算，0 timeout）。0 胜→停该变体、不跑长批次/24 题 A/B。覆盖限制：仅 top-D/low-k 对 + H1>0 79 对；纯中继级联/无 H1/多 helper 未试。
+- 口径：本地=Kaggle **123,788**；18:30 线 200 名线 123,559 差 **229**、银牌 123,744 差 **44**、100 名 122,966 差 822（不用更旧线）。
+- 五板块：①无；②无；③两删+2新 0 胜停；④重组 −4；⑤三表/report。
 
