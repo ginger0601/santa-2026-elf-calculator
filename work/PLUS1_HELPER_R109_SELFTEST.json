@@ -1,0 +1,59 @@
+{
+ "puzzle": {
+  "start": [
+   2,
+   3,
+   5,
+   7
+  ],
+  "limit": 1000,
+  "goal": [
+   20,
+   36
+  ]
+ },
+ "old_program": [
+  [
+   "*",
+   0,
+   1,
+   4
+  ],
+  [
+   "+",
+   4,
+   3,
+   5
+  ],
+  [
+   "+",
+   5,
+   2,
+   6
+  ],
+  [
+   "+",
+   6,
+   0,
+   7
+  ],
+  [
+   "*",
+   6,
+   0,
+   8
+  ]
+ ],
+ "old_len": 5,
+ "removed_x": 6,
+ "lost_targets": 2,
+ "optimistic_bound": 1,
+ "pilot_result": {
+  "kind": "two_helper_rescue",
+  "h1": 4,
+  "h2": 9,
+  "len": 4,
+  "peak": 3,
+  "replay_ok": true
+ }
+}
