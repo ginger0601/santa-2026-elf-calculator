@@ -1,0 +1,9 @@
+{
+ "ref": 60478135,
+ "status": "SubmissionStatus.COMPLETE",
+ "public_score": "123758",
+ "private_score": "",
+ "date": "2026-12-26 04:03:44.950000",
+ "description": "R112 DSH: 123758 = 123780 + public 123758 wave 19 puzzles -22 (0012 166->164,0058 246->245,0067 246->245,0114 158->156,0146 244->243,0148 154->153,0179 188->186,0336 136->135,0346 158->157,0417 160->159,0481 172->171,0691 119->118,0734 129->128,0756 135->134,0815 182->181,0847 161->160,0872 97->96,0884 96->95,0951 81->80); patch e6d3ebbc... n=19 gain=22; frontier 19W/0L + recheck same sha; verify valid=true 1000 rows 0 fail; sha256 f7978b5e7c95b7fda51fa7b293cb199dc8d0f62f42903493d9fa42c1be720c8c; submit once per ginger new-low rule.",
+ "total_bytes": 1981704
+}

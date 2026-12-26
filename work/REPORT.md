@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,780**（R111：公开 123,780 波次 8 题 −8 → **ref 60463038 COMPLETE 123,780**；candidate sha `e33040fa64b180054b02a6c912265cfadaed0c9c3fd6abb1d03c0b34ab0d9a75`；此前 123,788 ref 60452948、123,792 ref 60440533、123,796 ref 60425664、123,798 ref 60411731）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,758**（R112：公开 123,758 波次 19 题 −22 → **ref 60478135 COMPLETE 123,758**；candidate sha `f7978b5e7c95b7fda51fa7b293cb199dc8d0f62f42903493d9fa42c1be720c8c`；此前 123,780 ref 60463038、123,788 ref 60452948、123,792 ref 60440533、123,796 ref 60425664）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -2046,3 +2046,16 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **口径**：本地=Kaggle **123,780**（ref 60463038 COMPLETE）。最新可得榜线仍是 Bibi 12-25 18:30 直读：200 名线 **123,559** 差 **221**、银牌 **123,744** 差 **36**、100 名 122,966 差 814（无更新直读，旧线不再沿用之外的推算）。
 - **五板块**：①无改动；②无改动；③已停变体不重跑（R99/101/103/R106/R108/R109/R110 全停）；④重组 −8；⑤三表/hint/报告/用量。
 - 记录：`solvers/dsh/list_r115.py`、`pull_r115.py`、`scan_arch_r115.py`、`refresh_round114.py`；commit 见下。
+
+## 一百零七、R112 12-26 12:00 巡检：公开 123,758 波次 19 题 −22 → **123,758**；ref 60478135 COMPLETE；三表/hint 刷至 123,758（2026-12-26 12:00–12:20）
+
+- 12:00 自动巡检：`git fetch` 无新 commit（HEAD d739ed6）、Issue #1 无新派活（最新仍 R111 回报 `8077514822`）；无新导师派活，按规则做公开前沿增量，未重跑已停 0 胜变体。
+- **公开 123,758 波次**（`wb_r116`，cutoff 12-25 22:04 UTC）：105 文件/63 程序表/64,546 行 vs 123,780 → **19 题 −22 → 123,758**：
+  - `0012` 166→164、`0058` 246→245、`0067` 246→245、`0114` 158→156、`0146` 244→243、`0148` 154→153、`0179` 188→186、`0336` 136→135、`0346` 158→157、`0417` 160→159、`0481` 172→171、`0691` 119→118、`0734` 129→128、`0756` 135→134、`0815` 182→181、`0847` 161→160、`0872` 97→96、`0884` 96→95、`0951` 81→80。
+  - 来源 `georgymamarin two-program-lineages`（0012/0114/0179/0336/0346/0417/0481/0691/0734/0756/0815/0847/0872/0884/0951）与 `dennis6886 public-merge`（0058/0067/0146/0148）等多源同程序。
+  - patch `data/wb_r116/patch.csv` n=19 len=3006 sha `e6d3ebbc0df460f7adfd81ad911b4aff5db8311a1ae63095f22c8a39242f9ef8`；frontier `19W/0L merged=123758 saved=22`；recheck 同哈希；verify **valid=true rows=1000 total=123758 n_failures=0**；candidate sha `f7978b5e7c95b7fda51fa7b293cb199dc8d0f62f42903493d9fa42c1be720c8c`；回滚 123,780。
+  - 按新规提交一次 → **ref 60478135 COMPLETE 123,758**（2026-12-26 04:03:44 UTC）；receipt `submissions/submitted-123758/receipt.json`、`work/SUBMIT_RECEIPT_123758.json`。
+- **三表/hint（123,758）**：wall **238**、≥44 **330**、max48、mismatch **14**、路由 **238/651/111**；hint 合并 **41 题/57 步**；`data/regwall_wb123758.json`、`hints_merged_wb123758.json`；LATEST_REF=60478135。
+- **口径**：本地=Kaggle **123,758**（ref 60478135 COMPLETE）。最新可得榜线仍是 Bibi 12-25 18:30 直读：200 名线 **123,559** 差 **199**、银牌 **123,744** 差 **14**、100 名 122,966 差 792（无更新直读；下次 Bibi 复核以新线为准）。
+- **五板块**：①无；②无；③已停变体不重跑；④重组 −22；⑤三表/hint/报告/用量。
+- 记录：`solvers/dsh/list_r116.py`、`pull_r116.py`、`scan_arch_r116.py`、`refresh_round115.py`；commit 见下。
