@@ -1,0 +1,714 @@
+{
+ "base_sha256": "018c28154a5653b76994a537f9d8ecf336799bb0f6818aa486675d08d815e4b0",
+ "width": 4,
+ "room_rule": "need <= width-2 (true_livein)",
+ "total_width4_room_windows": 15236,
+ "puzzles_with_room": 941,
+ "seed": 20261227,
+ "sample_target": 240,
+ "sample_size": 240,
+ "completed": 77,
+ "wins": [],
+ "truncated_windows": 70,
+ "states_total": 491652,
+ "max_states": 177561,
+ "scan_cpu_s": 5.27,
+ "search_cpu_s": 84.97,
+ "total_cpu_s": 90.23,
+ "cpu_cap": 90.0,
+ "rows": [
+  {
+   "id": "scored_0869",
+   "pos": 59,
+   "need": 2,
+   "n_live": 25,
+   "states": 247,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0991",
+   "pos": 139,
+   "need": 2,
+   "n_live": 18,
+   "states": 826,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0889",
+   "pos": 86,
+   "need": 2,
+   "n_live": 14,
+   "states": 1012,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0767",
+   "pos": 88,
+   "need": 2,
+   "n_live": 10,
+   "states": 1577,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0968",
+   "pos": 136,
+   "need": 2,
+   "n_live": 13,
+   "states": 1491,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0140",
+   "pos": 117,
+   "need": 2,
+   "n_live": 33,
+   "states": 162,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0077",
+   "pos": 70,
+   "need": 2,
+   "n_live": 21,
+   "states": 359,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0631",
+   "pos": 53,
+   "need": 2,
+   "n_live": 27,
+   "states": 201,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0398",
+   "pos": 172,
+   "need": 2,
+   "n_live": 31,
+   "states": 199,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0133",
+   "pos": 159,
+   "need": 2,
+   "n_live": 29,
+   "states": 160,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0921",
+   "pos": 61,
+   "need": 2,
+   "n_live": 38,
+   "states": 108,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0893",
+   "pos": 57,
+   "need": 2,
+   "n_live": 34,
+   "states": 122,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0244",
+   "pos": 148,
+   "need": 2,
+   "n_live": 26,
+   "states": 302,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0854",
+   "pos": 96,
+   "need": 1,
+   "n_live": 32,
+   "states": 153,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0305",
+   "pos": 57,
+   "need": 2,
+   "n_live": 32,
+   "states": 135,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0445",
+   "pos": 209,
+   "need": 2,
+   "n_live": 7,
+   "states": 145469,
+   "truncated": false,
+   "win": false
+  },
+  {
+   "id": "scored_0274",
+   "pos": 47,
+   "need": 2,
+   "n_live": 29,
+   "states": 180,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0975",
+   "pos": 26,
+   "need": 2,
+   "n_live": 25,
+   "states": 245,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0104",
+   "pos": 68,
+   "need": 2,
+   "n_live": 45,
+   "states": 70,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0720",
+   "pos": 20,
+   "need": 2,
+   "n_live": 7,
+   "states": 177561,
+   "truncated": false,
+   "win": false
+  },
+  {
+   "id": "scored_0257",
+   "pos": 67,
+   "need": 2,
+   "n_live": 46,
+   "states": 66,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0714",
+   "pos": 74,
+   "need": 2,
+   "n_live": 41,
+   "states": 86,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0335",
+   "pos": 146,
+   "need": 2,
+   "n_live": 26,
+   "states": 223,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0434",
+   "pos": 50,
+   "need": 2,
+   "n_live": 23,
+   "states": 269,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0249",
+   "pos": 132,
+   "need": 2,
+   "n_live": 44,
+   "states": 77,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0672",
+   "pos": 39,
+   "need": 2,
+   "n_live": 6,
+   "states": 57662,
+   "truncated": false,
+   "win": false
+  },
+  {
+   "id": "scored_0586",
+   "pos": 73,
+   "need": 2,
+   "n_live": 4,
+   "states": 8285,
+   "truncated": false,
+   "win": false
+  },
+  {
+   "id": "scored_0420",
+   "pos": 48,
+   "need": 2,
+   "n_live": 28,
+   "states": 189,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0886",
+   "pos": 107,
+   "need": 2,
+   "n_live": 12,
+   "states": 1259,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0839",
+   "pos": 147,
+   "need": 2,
+   "n_live": 14,
+   "states": 1343,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0125",
+   "pos": 31,
+   "need": 2,
+   "n_live": 24,
+   "states": 320,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0283",
+   "pos": 42,
+   "need": 2,
+   "n_live": 30,
+   "states": 166,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0724",
+   "pos": 62,
+   "need": 2,
+   "n_live": 38,
+   "states": 109,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0217",
+   "pos": 159,
+   "need": 2,
+   "n_live": 45,
+   "states": 78,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0447",
+   "pos": 86,
+   "need": 2,
+   "n_live": 45,
+   "states": 70,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0362",
+   "pos": 59,
+   "need": 2,
+   "n_live": 26,
+   "states": 225,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0971",
+   "pos": 13,
+   "need": 2,
+   "n_live": 4,
+   "states": 8913,
+   "truncated": false,
+   "win": false
+  },
+  {
+   "id": "scored_0491",
+   "pos": 68,
+   "need": 2,
+   "n_live": 44,
+   "states": 71,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0498",
+   "pos": 75,
+   "need": 2,
+   "n_live": 30,
+   "states": 161,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0185",
+   "pos": 48,
+   "need": 2,
+   "n_live": 26,
+   "states": 226,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0074",
+   "pos": 136,
+   "need": 1,
+   "n_live": 46,
+   "states": 75,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0526",
+   "pos": 86,
+   "need": 2,
+   "n_live": 46,
+   "states": 71,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0553",
+   "pos": 97,
+   "need": 2,
+   "n_live": 29,
+   "states": 172,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0107",
+   "pos": 91,
+   "need": 2,
+   "n_live": 43,
+   "states": 76,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0524",
+   "pos": 55,
+   "need": 2,
+   "n_live": 28,
+   "states": 193,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0895",
+   "pos": 63,
+   "need": 2,
+   "n_live": 34,
+   "states": 118,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0379",
+   "pos": 30,
+   "need": 2,
+   "n_live": 20,
+   "states": 481,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0570",
+   "pos": 73,
+   "need": 2,
+   "n_live": 4,
+   "states": 4762,
+   "truncated": false,
+   "win": false
+  },
+  {
+   "id": "scored_0022",
+   "pos": 83,
+   "need": 2,
+   "n_live": 16,
+   "states": 768,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0773",
+   "pos": 28,
+   "need": 2,
+   "n_live": 11,
+   "states": 2087,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0261",
+   "pos": 150,
+   "need": 2,
+   "n_live": 13,
+   "states": 1699,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0933",
+   "pos": 56,
+   "need": 2,
+   "n_live": 30,
+   "states": 155,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0294",
+   "pos": 80,
+   "need": 2,
+   "n_live": 31,
+   "states": 146,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0609",
+   "pos": 112,
+   "need": 2,
+   "n_live": 22,
+   "states": 419,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0452",
+   "pos": 182,
+   "need": 2,
+   "n_live": 13,
+   "states": 1502,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0903",
+   "pos": 103,
+   "need": 2,
+   "n_live": 26,
+   "states": 267,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0945",
+   "pos": 20,
+   "need": 2,
+   "n_live": 9,
+   "states": 2111,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0150",
+   "pos": 37,
+   "need": 2,
+   "n_live": 33,
+   "states": 125,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0263",
+   "pos": 181,
+   "need": 2,
+   "n_live": 20,
+   "states": 588,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0346",
+   "pos": 136,
+   "need": 2,
+   "n_live": 26,
+   "states": 327,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0367",
+   "pos": 92,
+   "need": 2,
+   "n_live": 13,
+   "states": 1120,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0231",
+   "pos": 123,
+   "need": 2,
+   "n_live": 40,
+   "states": 112,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0817",
+   "pos": 137,
+   "need": 2,
+   "n_live": 15,
+   "states": 1102,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0751",
+   "pos": 134,
+   "need": 2,
+   "n_live": 32,
+   "states": 139,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0572",
+   "pos": 130,
+   "need": 2,
+   "n_live": 45,
+   "states": 77,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0657",
+   "pos": 28,
+   "need": 2,
+   "n_live": 24,
+   "states": 308,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0515",
+   "pos": 18,
+   "need": 2,
+   "n_live": 11,
+   "states": 1497,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0964",
+   "pos": 170,
+   "need": 2,
+   "n_live": 18,
+   "states": 696,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0564",
+   "pos": 19,
+   "need": 2,
+   "n_live": 6,
+   "states": 57328,
+   "truncated": false,
+   "win": false
+  },
+  {
+   "id": "scored_0101",
+   "pos": 29,
+   "need": 2,
+   "n_live": 25,
+   "states": 237,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0563",
+   "pos": 74,
+   "need": 2,
+   "n_live": 18,
+   "states": 589,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0225",
+   "pos": 47,
+   "need": 2,
+   "n_live": 28,
+   "states": 187,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0038",
+   "pos": 62,
+   "need": 2,
+   "n_live": 36,
+   "states": 126,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0543",
+   "pos": 35,
+   "need": 2,
+   "n_live": 27,
+   "states": 207,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0678",
+   "pos": 133,
+   "need": 2,
+   "n_live": 15,
+   "states": 1051,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0203",
+   "pos": 96,
+   "need": 2,
+   "n_live": 46,
+   "states": 64,
+   "truncated": true,
+   "win": false
+  },
+  {
+   "id": "scored_0059",
+   "pos": 91,
+   "need": 2,
+   "n_live": 23,
+   "states": 293,
+   "truncated": true,
+   "win": false
+  }
+ ]
+}

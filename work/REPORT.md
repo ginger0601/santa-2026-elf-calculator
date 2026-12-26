@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,735**（R113：公开 19 题 −23 → **ref 60493486 COMPLETE 123,735**；candidate sha `5e31387718bdede3800c45bf01b8c8823098536c1ead090b9d074ddb55f3b4e3`；此前 123,758 ref 60478135、123,780 ref 60463038、123,788 ref 60452948、123,792 ref 60440533）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,728**（R114：公开 5 题 −7 → **ref 60507466 COMPLETE 123,728**；candidate sha `018c28154a5653b76994a537f9d8ecf336799bb0f6818aa486675d08d815e4b0`；此前 123,735 ref 60493486、123,758 ref 60478135、123,780 ref 60463038、123,788 ref 60452948）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -2078,3 +2078,16 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **分析器**：`MODULES.md` 头部基线更新为 12-26 12:29–12:31 线（200 123,501 / 银牌 123,707 / 100 122,863 / 金牌 121,248；12:29 时我们 123,758 第776 Entries41）；`PER_PUZZLE_ROUTING.md` 表头「与 123,792 快照相比」改「与 123,780 快照相比」；本地 123,735 距 200 名 **234**、距银牌 **28**、距 100 名 **872**。
 - **五板块**：①无；②无；③窗口重合成 0 胜停；④重组 −23；⑤三表/hint/基线修/许可证补注/报告。
 - 记录：`solvers/dsh/list_r117.py`、`pull_r117.py`、`scan_arch_r117.py`、`refresh_round116.py`、`window_resynth.py`；commit 见下。
+
+## 一百零九、R114 12-27 00:00 巡检：公开 5 题 −7 → **123,728**（ref 60507466 COMPLETE）；修正版窗口重合成主线：宽度4 room 240 窗抽样，90s 内 77 attempted / 7 全穷尽 / 70 截断 / 0 胜（未达240全穷尽门槛，不宣称停线）
+
+- 派活 Muse `8091898595`（18:30 巡查，后被告知被修正版取代）与 `8092074562`/`8092129707`（修正版窗口重合成：删全入口值臂/borderline/width8–12；主线 true_livein width4 room 抽 240 窗穷尽，90s cap；副线 width5 双向先正控再跑 0831/0916，60s）。
+- **公开波次**（`wb_r118`，cutoff 10:04 UTC）：127 文件/58 表/64,380 行 vs 123,735 → **5 题 −7 → 123,728**：0161 139→137、0441 157→156、0747 136→134、0756 134→133、0964 183→182（georgymamarin two-program-lineages 等多源同程序；其 sources 版权 CC0/Apache/see source）。patch `data/wb_r118/patch.csv` n=5 len=742 sha `65bf0bcaf3ac4a0ab24c7d00c25b010a939bedea6e9cdc78d9c51d5ca4eb3425`；candidate sha `018c28154a5653b76994a537f9d8ecf336799bb0f6818aa486675d08d815e4b0`；verify valid=true rows=1000 total=123728 n_failures=0；提交一次 **ref 60507466 COMPLETE 123,728**（2026-12-26 16:04:15 UTC）。
+- 三表/hint（123,728）：wall 234、≥44 327、max48、mismatch 3、路由 234/655/111；hint 39 题/54 步。
+- **修正版窗口重合成主线**：width4 room（true_livein，need≤2）全量统计 **15,236 窗/941 题**（上一版 15,201/941 on 123,758）；seed 20261227 抽 240 个不同题各 1 窗；exhaustive BFS 深度3，单窗 200k 状态 cap，总 CPU 90s cap。
+  - 合成正控：live_in{2,3}, required{5,6}, need2 → 2 步替换（2+3,2×3），replay_ok。
+  - 正式：attempted 77、**fully exhaustive 7**、truncated 70、未轮到163；states 491,652、max 177,561；**wins 0**；CPU scan5.27+search84.97=**90.23 s**。开发期两次未限/校准试跑 121.36s、96.95s 已弃用（如实披露）。
+  - **未达「240窗全穷尽0胜」停线门槛**：不宣称该线正式停线、不扩1000题；90s 内只覆盖77/240。副线 width5 双向未跑（主线上限用满、顺序执行）。
+- 分析器：MODULES 头部 → 18:31–18:35 线（200 123,462、银牌 123,688、100 122,860、金牌 121,248；18:35 我们 123,735 第780 Entries42）；本地 123,728 距 200 名 **266**、距银牌 **40**、距 100 名 868。ROUTING「与123,780快照」→「与123,758快照」（19题清单相对123,758）。
+- 五板块：①无；②无；③窗口4 主线 0 胜但覆盖未达门槛、副线未跑；④重组 −7；⑤三表/基线/报告。
+
