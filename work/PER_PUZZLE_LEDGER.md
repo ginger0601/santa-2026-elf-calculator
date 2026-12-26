@@ -1,8 +1,9 @@
-> 当前最佳（本地=Kaggle 已确认；ref 60507466 COMPLETE，publicScore 123,728）：**123,728**（`submissions/local-verified-123728/candidate.csv`，SHA-256 `018c28154a5653b76994a537f9d8ecf336799bb0f6818aa486675d08d815e4b0`；R114 公开 5题−7；回执 `submissions/submitted-123728/receipt.json`；回滚 123,735/123,758）。
-> 逐题最新台账：`work/TIER1_RECORDS.md`（三档全扫首档 1000 题 × 8 算法，按 123,728 刷新；`merged_hint_gap` 四源合并 **39 题/54 步**）与 `work/PER_PUZZLE_ROUTING.md`（按 123,728 重算：**234 题 peak=48 / 327 题 ≥44** / max 48；路由 234/655/111；相对 123,758 变化 24 题）。本文件下方为 C1–C3 批次（124,209 时点）历史台账，仅作历史保留。
+> 当前最佳（本地=Kaggle 已确认；ref 60519160 COMPLETE，publicScore 123,719）：**123,719**（`submissions/local-verified-123719/candidate.csv`，SHA-256 `c9eff4bad732dca49d86fdf91c1a9fa8d8839bc12b6c3096260dfd0469680851`；R115 公开 7题−9；回执 `submissions/submitted-123719/receipt.json`；回滚 123,728/123,735）。
+> 逐题最新台账：`work/TIER1_RECORDS.md`（三档全扫首档 1000 题 × 8 算法，按 123,719 刷新；`merged_hint_gap` 四源合并 **39 题/54 步**）与 `work/PER_PUZZLE_ROUTING.md`（按 123,719 重算：**233 题 peak=48 / 326 题 ≥44** / max 48；路由 233/656/111；相对 123,758 变化 31 题）。本文件下方为 C1–C3 批次（124,209 时点）历史台账，仅作历史保留。
 
 > R85（2026-12-22，DSH 接执行第 6 轮）：前沿补扫 wb_r85 5 kernel+3 dataset / 8,000 行 0 更短；tailbeam 加宽加深（beam256/depth6，24 题 104 试）0 胜；GPU 长批次仍 QUEUED；本地=Kaggle 124,117（60281983）不变；详见 work/REPORT.md 七十九节。
 > R84（2026-12-22，DSH 接执行第 5 轮）：按 ginger `7955641193` 双验+备份后**提交 Kaggle 一次，ref 60281983 = 124,117 COMPLETE**（旧 124,199，−82）；triwalk 长预算 24×300s 0 胜（10 等长变体）；GPU 长批次 kernel `santa-2026-dsh-gpu-02` 已推送排队（待收）；详见 work/REPORT.md 七十八节与 work/ROUNDS.md R84。
+> R115（2026-12-27，DSH 接执行第 36 轮）：公开7题−9 → ref 60519160 COMPLETE 123719；窗口4 room 续扫：新增75 attempted/7 exhaustive/68 truncated/0 wins CPU91.11s；累计152/240、14 exhaustive、138 truncated、0 wins、CPU181.34s；未达停线门槛不扩；三表 wall233/≥44326/mismatch6/hint39-54。
 > R114（2026-12-27，DSH 接执行第 35 轮）：公开5题−7 → ref 60507466 COMPLETE 123728；修正版窗口4 room 240抽样（seed20261227，15236窗/941题）：77 attempted/7全穷尽/70截断/163未到，wins0，CPU90.23s（试跑121.36/96.95弃用）；未达240全穷尽不宣称停线、不扩1000；width5双向未跑。三表 wall234/≥44327/mismatch3/hint39-54。
 > R113（2026-12-26，DSH 接执行第 34 轮）：公开19题−23 → ref 60493486 COMPLETE 123735；连续窗口精确重合成小对照 0 胜（288窗/257处理/192试/128截断/64跳过/CPU90.0s）停；三表 wall234/≥44328/mismatch12/路由234-655-111，hint41/56。
 > R112（2026-12-26，DSH 接执行第 33 轮）：公开123758波次19题−22 → ref 60478135 COMPLETE 123758；三表 wall238/≥44330/max48/mismatch14/路由238-651-111，hint41/57；无新派活，不重跑旧变体。

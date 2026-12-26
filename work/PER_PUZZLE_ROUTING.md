@@ -1,9 +1,9 @@
 # Santa 2026 逐题算法路由表（Portfolio，基于本地验证 123,735）
 
-> 来源：`data/regwall_wb123728.json`（以 123,735 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-123728/candidate.csv`，SHA-256 `018c28154a5653b76994a537f9d8ecf336799bb0f6818aa486675d08d815e4b0`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
-> 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；本表仅作路由建议；R104/R105 已按 ginger 新规提交（最新 ref 60507466=123,735）。
+> 来源：`data/regwall_wb123719.json`（以 123,735 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-123719/candidate.csv`，SHA-256 `c9eff4bad732dca49d86fdf91c1a9fa8d8839bc12b6c3096260dfd0469680851`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
+> 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；本表仅作路由建议；R104/R105 已按 ginger 新规提交（最新 ref 60519160=123,735）。
 
-刷新统计（基于 123,735；DSH R117）：max peak_live=48；**234 题顶满 48（register-bound）**、**327 题 ≥44**；与 123,758 快照相比变化题：scored_0161 139→137（peak 45→44）、scored_0441 157→156（peak 40→42）、scored_0747 136→134（peak 44→38）、scored_0756 134→133（peak 48→48）、scored_0964 183→182（peak 48→48），逐题明细见 `data/regwall_wb123728.json`。
+刷新统计（基于 123,735；DSH R118）：max peak_live=48；**233 题顶满 48（register-bound）**、**326 题 ≥44**；与 123,758 快照相比变化题：scored_0062 133→132（peak 42→36）、scored_0078 98→96（peak 35→28）、scored_0458 133→132（peak 48→38）、scored_0489 130→128（peak 41→39）、scored_0605 144→143（peak 36→42）、scored_0827 165→164（peak 48→48）、scored_0843 132→131（peak 42→43），逐题明细见 `data/regwall_wb123719.json`。
 
 | id | len | peak_live | register_wall | smooth1000/goals | route |
 |---|---:|---:|---|---:|---|
@@ -68,7 +68,7 @@
 | scored_0059 | 122 | 36 |  | 1/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0060 | 238 | 48 | Y | 0/29 | 窗口合成/精确打包（寄存器墙） |
 | scored_0061 | 4 | 3 |  | 4/4 | 光滑数/Pollard-Rho（乘法侧） |
-| scored_0062 | 133 | 42 |  | 4/28 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0062 | 132 | 36 |  | 4/28 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0063 | 100 | 32 |  | 6/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0064 | 107 | 35 |  | 1/32 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0065 | 34 | 14 |  | 5/12 | gc/triwalk 长预算 + 窗口改写 |
@@ -84,7 +84,7 @@
 | scored_0075 | 240 | 48 | Y | 0/29 | 窗口合成/精确打包（寄存器墙） |
 | scored_0076 | 128 | 35 |  | 6/30 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0077 | 95 | 30 |  | 12/30 | gc/triwalk 长预算 + 窗口改写 |
-| scored_0078 | 98 | 35 |  | 8/31 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0078 | 96 | 28 |  | 8/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0079 | 127 | 44 |  | 4/32 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0080 | 135 | 38 |  | 1/30 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0081 | 109 | 33 |  | 2/29 | gc/triwalk 长预算 + 窗口改写 |
@@ -464,7 +464,7 @@
 | scored_0455 | 25 | 11 |  | 3/7 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0456 | 102 | 30 |  | 6/30 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0457 | 109 | 36 |  | 0/30 | gc/triwalk 长预算 + 窗口改写 |
-| scored_0458 | 133 | 48 | Y | 4/30 | 窗口合成/精确打包（寄存器墙） |
+| scored_0458 | 132 | 38 |  | 4/30 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0459 | 77 | 19 |  | 13/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0460 | 151 | 38 |  | 0/28 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0461 | 28 | 15 |  | 9/11 | 光滑数/Pollard-Rho（乘法侧） |
@@ -495,7 +495,7 @@
 | scored_0486 | 95 | 29 |  | 7/28 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0487 | 25 | 12 |  | 3/7 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0488 | 121 | 37 |  | 3/32 | gc/triwalk 长预算 + 窗口改写 |
-| scored_0489 | 130 | 41 |  | 2/29 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0489 | 128 | 39 |  | 2/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0490 | 4 | 3 |  | 3/3 | 光滑数/Pollard-Rho（乘法侧） |
 | scored_0491 | 165 | 48 | Y | 1/32 | 窗口合成/精确打包（寄存器墙） |
 | scored_0492 | 31 | 14 |  | 4/9 | gc/triwalk 长预算 + 窗口改写 |
@@ -611,7 +611,7 @@
 | scored_0602 | 91 | 34 |  | 10/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0603 | 115 | 34 |  | 3/32 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0604 | 103 | 25 |  | 3/31 | gc/triwalk 长预算 + 窗口改写 |
-| scored_0605 | 144 | 36 |  | 2/31 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0605 | 143 | 42 |  | 2/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0606 | 142 | 39 |  | 0/32 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0607 | 102 | 37 |  | 2/28 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0608 | 133 | 39 |  | 3/28 | gc/triwalk 长预算 + 窗口改写 |
@@ -833,7 +833,7 @@
 | scored_0824 | 114 | 33 |  | 5/32 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0825 | 107 | 31 |  | 5/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0826 | 184 | 45 |  | 0/28 | gc/triwalk 长预算 + 窗口改写 |
-| scored_0827 | 165 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
+| scored_0827 | 164 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
 | scored_0828 | 31 | 12 |  | 3/9 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0829 | 156 | 47 |  | 0/30 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0830 | 91 | 29 |  | 6/28 | gc/triwalk 长预算 + 窗口改写 |
@@ -849,7 +849,7 @@
 | scored_0840 | 213 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
 | scored_0841 | 114 | 33 |  | 0/30 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0842 | 25 | 10 |  | 10/11 | 光滑数/Pollard-Rho（乘法侧） |
-| scored_0843 | 132 | 42 |  | 3/28 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0843 | 131 | 43 |  | 3/28 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0844 | 240 | 48 | Y | 0/29 | 窗口合成/精确打包（寄存器墙） |
 | scored_0845 | 201 | 48 | Y | 0/30 | 窗口合成/精确打包（寄存器墙） |
 | scored_0846 | 87 | 28 |  | 6/29 | gc/triwalk 长预算 + 窗口改写 |
@@ -1008,4 +1008,4 @@
 | scored_0999 | 95 | 35 |  | 4/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_1000 | 218 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
 
-路由统计：共 1000 题；窗口合成/精确打包（寄存器墙，peak=48） 234 题；光滑数/Pollard-Rho（乘法侧，1000-光滑占比≥50%） 111 题；其余 655 题为 gc/triwalk 长预算 + 窗口改写。
+路由统计：共 1000 题；窗口合成/精确打包（寄存器墙，peak=48） 233 题；光滑数/Pollard-Rho（乘法侧，1000-光滑占比≥50%） 111 题；其余 656 题为 gc/triwalk 长预算 + 窗口改写。
