@@ -1,0 +1,8 @@
+{
+ "exact5_to": 4,
+ "exact6_to": 3,
+ "optimal_none": true,
+ "bounded_5_to": 4,
+ "bounded_truncated": false,
+ "bounded_values_ok": true
+}

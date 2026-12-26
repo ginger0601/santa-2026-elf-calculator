@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,758**（R112：公开 123,758 波次 19 题 −22 → **ref 60478135 COMPLETE 123,758**；candidate sha `f7978b5e7c95b7fda51fa7b293cb199dc8d0f62f42903493d9fa42c1be720c8c`；此前 123,780 ref 60463038、123,788 ref 60452948、123,792 ref 60440533、123,796 ref 60425664）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,735**（R113：公开 19 题 −23 → **ref 60493486 COMPLETE 123,735**；candidate sha `5e31387718bdede3800c45bf01b8c8823098536c1ead090b9d074ddb55f3b4e3`；此前 123,758 ref 60478135、123,780 ref 60463038、123,788 ref 60452948、123,792 ref 60440533）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -2059,3 +2059,22 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **口径**：本地=Kaggle **123,758**（ref 60478135 COMPLETE）。最新可得榜线仍是 Bibi 12-25 18:30 直读：200 名线 **123,559** 差 **199**、银牌 **123,744** 差 **14**、100 名 122,966 差 792（无更新直读；下次 Bibi 复核以新线为准）。
 - **五板块**：①无；②无；③已停变体不重跑；④重组 −22；⑤三表/hint/报告/用量。
 - 记录：`solvers/dsh/list_r116.py`、`pull_r116.py`、`scan_arch_r116.py`、`refresh_round115.py`；commit 见下。
+
+## 一百零八、R113 12-26 18:00 巡检：公开波次 19 题 −23 → **123,735**（ref 60493486 COMPLETE）；导师方向「连续窗口精确重合成」合成正控过、有界小对照 0 胜（CPU 90.0 s），停该变体；MODULES/ROUTING 基线修
+
+- **派活**：Muse `8084711932`/`8084959304`（紧急：立刻真跑连续窗口精确重合成小对照；公开 123754 合并并行/紧随）；最新线 12-26 12:29–12:31：榜首 118,211、100 名 122,863、**200 名线 123,501**、**银牌末位378名 123,707**、金牌 121,248；12:29 时我们 123,758 第776 Entries41。
+- **公开波次**（`wb_r117`，cutoff 12-26 04:04 UTC）：19 题 −23 → **123,735**（比 Bibi 12:30 报的 123,754 又低 19）：
+  - `0098` 172→171、`0105` 135→134、`0114` 156→155、`0179` 186→185、`0242` 145→144、`0265` 172→171、`0375` 188→184、`0403` 203→202、`0417` 159→158、`0459` 78→77、`0481` 171→169、`0493` 208→207、`0502` 149→148、`0606` 143→142、`0621` 158→157、`0836` 171→170、`0857` 190→189、`0861` 143→142、`0964` 184→183。
+  - 来源：`georgymamarin two-program-lineages`（0098/0114/0179/0403/0417/0493/0857 等；其 CREDITS/sources.csv 列各源 CC0 1.0 / Apache 2.0 / see source）、`ghazarosbarseghyan91 kg-state`（0459/0481/0502/0606/0621/0861/0964 等，公开 Kaggle 数据集，随包 credits 未单列许可证）、`gamerdsinghvi/...triwalk-live-annealing-lb-123-739`（0836，Apache 2.0）等多源同程序。**R112 来源许可证补注**：georgymamarin（CC0 1.0/Apache 2.0/see source，见其 sources.csv）、dennis6886 public-merge（per_puzzle_sources 指向 gamerdsinghvi 等 Apache 2.0 源）、gamerdsinghvi（Apache 2.0）。
+  - patch `data/wb_r117/patch.csv` n=19 len=3088 sha `52511c32ec5b07ade44fda2ce74868abb05155ce462cfc5f6ba0ee28f72b8dbd`；frontier 19W/0L；recheck 同哈希；verify **valid=true rows=1000 total=123735 n_failures=0**；candidate sha `5e31387718bdede3800c45bf01b8c8823098536c1ead090b9d074ddb55f3b4e3`；回滚 123,758。
+  - 按新规提交一次 → **ref 60493486 COMPLETE 123,735**（2026-12-26 10:04:38 UTC）；receipt `submissions/submitted-123735/receipt.json`、`work/SUBMIT_RECEIPT_123735.json`。
+  - 三表/hint（123,735）：wall **234**、≥44 **328**、max48、mismatch **12**、路由 **234/655/111**；hint **41 题/56 步**；`data/regwall_wb123735.json`、`hints_merged_wb123735.json`；LATEST_REF=60493486。
+- **导师方向新变体：连续窗口精确重合成（小对照，≤90 CPU s）**：
+  - 父版 R106 冻结 24 题（123828，L=4,018）。连续窗口 length ∈ {8,10,12} × positions {0,.25,.5,.75}，共 **288 windows**；`live_in`=窗口前产生且窗口/之后仍被读的值；`required`=窗口产出且之后被读或目标的值；替换须用 `live_in` 覆盖 required、长度 ≤w−1，且 `|live_in|+repl ≤48` 的寄存器上界检查（未做完整重排/回放）。
+  - **合成正控**（`work/WINDOW_RESYNTH_R111_SELFTEST.json`）：现有 exact BFS 5→4、6→3、已最优窗不误压；bounded BFS 5→4 values ok。
+  - **有界 pilot**（`window_resynth.py`，bounded BFS state_cap6000/branch32/90s 预算）：**windows 257**（90s 截止，样本共288）、**tried 192**、truncated **128**、skipped `|live_in|+w−1>48` **64**、**wins=0**、**CPU 90.02 s**。另两档小预算（state_cap400/branch16：288窗口/220 tried/11.52s；1500/24：288/220/30.66s）同样 0 胜。
+  - **0 胜→停该变体、不扩 1000 题**；覆盖限制：每窗 BFS 状态/分支有界（128/192 截断）、288 窗口中 31 个未轮到、64 个跳过；仅 value-set + 寄存器上界，未做完整 48-reg 调度；未试 >12 窗或长链级联。
+  - 档案 `work/WINDOW_RESYNTH_R111.md`、`_SELFTEST.json`、`_PILOT.json`；脚本 `solvers/dsh/window_resynth.py`；数据 `data/dsh_r111/`。
+- **分析器**：`MODULES.md` 头部基线更新为 12-26 12:29–12:31 线（200 123,501 / 银牌 123,707 / 100 122,863 / 金牌 121,248；12:29 时我们 123,758 第776 Entries41）；`PER_PUZZLE_ROUTING.md` 表头「与 123,792 快照相比」改「与 123,780 快照相比」；本地 123,735 距 200 名 **234**、距银牌 **28**、距 100 名 **872**。
+- **五板块**：①无；②无；③窗口重合成 0 胜停；④重组 −23；⑤三表/hint/基线修/许可证补注/报告。
+- 记录：`solvers/dsh/list_r117.py`、`pull_r117.py`、`scan_arch_r117.py`、`refresh_round116.py`、`window_resynth.py`；commit 见下。

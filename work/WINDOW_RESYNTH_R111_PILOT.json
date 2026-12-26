@@ -1,0 +1,121 @@
+{
+ "windows": 257,
+ "tried": 192,
+ "truncated_windows": 128,
+ "skipped_peak_gt48": 64,
+ "wins": [],
+ "per_pid": {
+  "scored_0090": {
+   "windows": 12,
+   "tried": 10,
+   "wins": 0
+  },
+  "scored_0174": {
+   "windows": 12,
+   "tried": 12,
+   "wins": 0
+  },
+  "scored_0204": {
+   "windows": 12,
+   "tried": 11,
+   "wins": 0
+  },
+  "scored_0275": {
+   "windows": 12,
+   "tried": 12,
+   "wins": 0
+  },
+  "scored_0292": {
+   "windows": 12,
+   "tried": 12,
+   "wins": 0
+  },
+  "scored_0411": {
+   "windows": 12,
+   "tried": 11,
+   "wins": 0
+  },
+  "scored_0441": {
+   "windows": 12,
+   "tried": 12,
+   "wins": 0
+  },
+  "scored_0576": {
+   "windows": 12,
+   "tried": 12,
+   "wins": 0
+  },
+  "scored_0797": {
+   "windows": 12,
+   "tried": 12,
+   "wins": 0
+  },
+  "scored_0965": {
+   "windows": 12,
+   "tried": 10,
+   "wins": 0
+  },
+  "scored_0993": {
+   "windows": 12,
+   "tried": 8,
+   "wins": 0
+  },
+  "scored_0442": {
+   "windows": 12,
+   "tried": 8,
+   "wins": 0
+  },
+  "scored_0580": {
+   "windows": 12,
+   "tried": 9,
+   "wins": 0
+  },
+  "scored_0992": {
+   "windows": 12,
+   "tried": 3,
+   "wins": 0
+  },
+  "scored_0207": {
+   "windows": 12,
+   "tried": 9,
+   "wins": 0
+  },
+  "scored_0400": {
+   "windows": 12,
+   "tried": 3,
+   "wins": 0
+  },
+  "scored_0497": {
+   "windows": 12,
+   "tried": 8,
+   "wins": 0
+  },
+  "scored_0581": {
+   "windows": 12,
+   "tried": 4,
+   "wins": 0
+  },
+  "scored_0748": {
+   "windows": 12,
+   "tried": 7,
+   "wins": 0
+  },
+  "scored_0840": {
+   "windows": 12,
+   "tried": 3,
+   "wins": 0
+  },
+  "scored_0080": {
+   "windows": 12,
+   "tried": 12,
+   "wins": 0
+  },
+  "scored_0673": {
+   "windows": 12,
+   "tried": 4,
+   "wins": 0
+  }
+ },
+ "cpu_s": 90.02,
+ "budget": 90.0
+}

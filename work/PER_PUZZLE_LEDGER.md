@@ -1,8 +1,9 @@
-> 当前最佳（本地=Kaggle 已确认；ref 60478135 COMPLETE，publicScore 123,758）：**123,758**（`submissions/local-verified-123758/candidate.csv`，SHA-256 `f7978b5e7c95b7fda51fa7b293cb199dc8d0f62f42903493d9fa42c1be720c8c`；R112 公开 19题−22；回执 `submissions/submitted-123758/receipt.json`；回滚 123,780/123,788）。
-> 逐题最新台账：`work/TIER1_RECORDS.md`（三档全扫首档 1000 题 × 8 算法，按 123,758 刷新；`merged_hint_gap` 四源合并 **41 题/57 步**）与 `work/PER_PUZZLE_ROUTING.md`（按 123,758 重算：**238 题 peak=48 / 330 题 ≥44** / max 48；路由 238/651/111；相对 123,780 变化 19 题）。本文件下方为 C1–C3 批次（124,209 时点）历史台账，仅作历史保留。
+> 当前最佳（本地=Kaggle 已确认；ref 60493486 COMPLETE，publicScore 123,735）：**123,735**（`submissions/local-verified-123735/candidate.csv`，SHA-256 `5e31387718bdede3800c45bf01b8c8823098536c1ead090b9d074ddb55f3b4e3`；R113 公开 19题−23；回执 `submissions/submitted-123735/receipt.json`；回滚 123,758/123,780）。
+> 逐题最新台账：`work/TIER1_RECORDS.md`（三档全扫首档 1000 题 × 8 算法，按 123,735 刷新；`merged_hint_gap` 四源合并 **41 题/56 步**）与 `work/PER_PUZZLE_ROUTING.md`（按 123,735 重算：**234 题 peak=48 / 328 题 ≥44** / max 48；路由 234/655/111；相对 123,780 变化 19 题）。本文件下方为 C1–C3 批次（124,209 时点）历史台账，仅作历史保留。
 
 > R85（2026-12-22，DSH 接执行第 6 轮）：前沿补扫 wb_r85 5 kernel+3 dataset / 8,000 行 0 更短；tailbeam 加宽加深（beam256/depth6，24 题 104 试）0 胜；GPU 长批次仍 QUEUED；本地=Kaggle 124,117（60281983）不变；详见 work/REPORT.md 七十九节。
 > R84（2026-12-22，DSH 接执行第 5 轮）：按 ginger `7955641193` 双验+备份后**提交 Kaggle 一次，ref 60281983 = 124,117 COMPLETE**（旧 124,199，−82）；triwalk 长预算 24×300s 0 胜（10 等长变体）；GPU 长批次 kernel `santa-2026-dsh-gpu-02` 已推送排队（待收）；详见 work/REPORT.md 七十八节与 work/ROUNDS.md R84。
+> R113（2026-12-26，DSH 接执行第 34 轮）：公开19题−23 → ref 60493486 COMPLETE 123735；连续窗口精确重合成小对照 0 胜（288窗/257处理/192试/128截断/64跳过/CPU90.0s）停；三表 wall234/≥44328/mismatch12/路由234-655-111，hint41/56。
 > R112（2026-12-26，DSH 接执行第 33 轮）：公开123758波次19题−22 → ref 60478135 COMPLETE 123758；三表 wall238/≥44330/max48/mismatch14/路由238-651-111，hint41/57；无新派活，不重跑旧变体。
 > R111（2026-12-26，DSH 接执行第 32 轮）：公开123780波次8题−8 → ref 60463038 COMPLETE 123780；三表 wall241/≥44332/max48/mismatch6/路由241-648-111，hint41/57；无新派活，不重跑旧变体。
 > R110（2026-12-26，DSH 接执行第 31 轮）：公开4题−4 → ref 60452948 COMPLETE 123788；两删+2新整数小对照 0 胜（合成正控 5→4；top-D 240对 H1=0；low-k 360对中79对 H1>0；trials2113，CPU11.86s，总~23.5s）停该变体；三表 wall241/≥44334/mismatch2/路由241-648-111，hint42/58。
