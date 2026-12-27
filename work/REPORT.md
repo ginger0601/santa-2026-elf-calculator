@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,662**（R117：公开 14 题 −25 → **ref 60551287 COMPLETE 123,662**；candidate sha `db4abd09e46a042ede9f7b4a18fae1e17b40292e187015d6594d1535c5122a4f`；此前 123,687 ref 60534737、123,719 ref 60519160、123,728 ref 60507466）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,651**（R118：公开 7 题 −11 → **ref 60567193 COMPLETE 123,651**；candidate sha `205ae2877110832286c50e5e09b967ce377ca02ee2d4dfee57a9ddcdf65fa932`；此前 123,662 ref 60551287、123,687 ref 60534737、123,719 ref 60519160）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -2121,4 +2121,13 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **重算变体（rematerialization）**：合成正控 old7→6（helper h=14 c=3 exclusive、consumers=2、span8；删 u,w,h + 每使用点 1 步 2*7=14 重算；peak value liveness4；goals{17,70} produced）；乐观审计 123,662：consumers≤2 helper 66,543、bound>0 13,911、span≥20 22,853、**span≥20 且 bound>0 3,157 候选**（审计5.11s）；有界 pilot 全试 3,157、**wins 0**、pilot36.58s、总 **41.69s** ≤90 → **停该变体、不扩**。限制：一步/使用点值级重算、peak 值 liveness 近似、未做完整48reg调度（无胜）、span20、consumers1–2。
 - **记录**：`refresh_round120.py` 表头 DSH 标为 **R117**（对齐轮次；数据目录 wb_r121 为第 121 波公开文件编号，与轮次号无关，注明偏移）；ROUTING/TIER1 现 ref 60551287=123,662、与123,687快照比；MODULES 基线 12:30 线（200 123,387、银牌 123,631、100 122,761、金牌 121,082；12:37 我们 123,687 第1031 Entries45）；本地 123,662 距银牌 **31**、距 200 名 **275**、距 100 名 901。**PILOT.json cpu_s 口径**：width5 bidir 各行 cpu_s 是自任务开始累计（0831=5.19、0916=6.06 含前者），total_cpu_s 6.06；本 remat pilot 的 audit5.11/pilot36.58/total41.69 分列。
 - 五板块：①无；②无；③remat 0 胜停；④重组 −25；⑤基线/表头/口径修。
+
+## 一百一十三、R118 12-28 00:00 巡检：公开 7 题 −11 → **123,651**（ref 60567193 COMPLETE）；配方图最小取值集覆盖乐观审计：1000/1000 检查、可删值0、virtual best=123,651=当前、gain0、CPU33.8s → 停线不进 pilot；MODULES 头实际落地
+
+- 派活 Muse `8118191281`（18:30 巡查）：公开 14 本 123,662 逐题互补；新变体「配方图最小取值集覆盖的乐观上界审计」（池内 recipe 并集、虚拟最佳；≤90s；虚拟最佳不低于当前分就停线、不进 pilot；有增益才小对照）；修 MODULES 头部（反馈：实际仍是 123,719/R115）；距离用 18:33 线。
+- **公开波次**（`wb_r122`，cutoff 12-27 10:04 UTC）：214 文件/122 表/96,306 行 vs 123,662 → **7 题 −11 → 123,651**：0207 209→208、0236 100→97、0239 160→159、0293 174→173、0318 164→162、0965 173→172、0986 159→157（alexchilton Rudolph 多源同程序）。patch `data/wb_r122/patch.csv` n=7 len=1128 sha `1e8b87d166d14aff284a783f3a9f7a46dd93c8a87e26bd89578ec9479fdee899`；candidate sha `205ae2877110832286c50e5e09b967ce377ca02ee2d4dfee57a9ddcdf65fa932`；verify valid=true rows=1000 total=123651 n_failures=0；提交一次 **ref 60567193 COMPLETE 123,651**（2026-12-27 16:04:58 UTC）。
+- 三表/hint（123,651）：wall 236、≥44 335、max48、mismatch 6、路由 236/653/111；hint 34 题/46 步；LATEST_REF=60567193。
+- **配方图最小取值集覆盖审计**（`RECIPE_COVER_R118_AUDIT.json`）：pool24+current union；从当前值集出发逐非目标值删除+闭包检查；**1000/1000 检查完、可删 0、virtual best=123,651=当前、gain=0、CPU 33.8s** → 按派活 **停线、不进 pilot**；限制：删减式可行覆盖（非精确最小）、不改用新值集、union 限 pool24+current。
+- **MODULES 头部**：这次直接按行替换并读回核对 → 当前 **123,651**（R118 ref 60567193）+ 12-27 18:29–18:33 线（200 123,356、银牌 123,613、100 122,668、金牌 121,035、榜首 118,182；123,662 第919 Entries46）；本地 123,651 距银牌38、距200名295、距100名983。
+- 五板块：①无；②无；③配方图覆盖审计 virtual best=current、停线不进 pilot；④重组 −11；⑤MODULES 头/表头/报告。
 

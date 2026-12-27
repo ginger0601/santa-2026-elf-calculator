@@ -1,0 +1,12 @@
+{
+ "base_total": 123651,
+ "base_sha256": "205ae2877110832286c50e5e09b967ce377ca02ee2d4dfee57a9ddcdf65fa932",
+ "pool": "ghazarosbarseghyan91/santa-2026-program-pool/pool.json (wb_r122, 24 programs/puzzle)",
+ "method": "union recipes per puzzle (pool 24 + current candidate); start from current value set; iteratively remove non-goal values whose removal keeps goals derivable under union recipes (closure check); virtual best = current value-set size.",
+ "checked_puzzles": 1000,
+ "removable_values": 0,
+ "virtual_best_sum": 123651,
+ "gain": 0,
+ "cpu_s": 33.8,
+ "note": "pruning-based feasible-cover audit (not an exact minimum proof); no removable value from current set -> virtual best equals current 123,651 -> stop, no pilot"
+}
