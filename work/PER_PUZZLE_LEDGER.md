@@ -1,8 +1,9 @@
-> 当前最佳（本地=Kaggle 已确认；ref 60567193 COMPLETE，publicScore 123,651）：**123,651**（`submissions/local-verified-123651/candidate.csv`，SHA-256 `205ae2877110832286c50e5e09b967ce377ca02ee2d4dfee57a9ddcdf65fa932`；R118 公开 7题−11；回执 `submissions/submitted-123651/receipt.json`；回滚 123,662/123,687）。
-> 逐题最新台账：`work/TIER1_RECORDS.md`（三档全扫首档 1000 题 × 8 算法，按 123,651 刷新；`merged_hint_gap` 四源合并 **34 题/46 步**）与 `work/PER_PUZZLE_ROUTING.md`（按 123,651 重算：**236 题 peak=48 / 335 题 ≥44** / max 48；路由 236/653/111；相对 123,662 变化 7 题）。本文件下方为 C1–C3 批次（124,209 时点）历史台账，仅作历史保留。
+> 当前最佳（本地=Kaggle 已确认；ref 60579432 COMPLETE，publicScore 123,605）：**123,605**（`submissions/local-verified-123605/candidate.csv`，SHA-256 `9dfbb66ff419a0bdfb73fce25b58087fd6979c9628ae00b2f116bb0ee8f550c8`；R119 公开 11题−46；回执 `submissions/submitted-123605/receipt.json`；回滚 123,651/123,662）。
+> 逐题最新台账：`work/TIER1_RECORDS.md`（三档全扫首档 1000 题 × 8 算法，按 123,605 刷新；`merged_hint_gap` 四源合并 **34 题/46 步**）与 `work/PER_PUZZLE_ROUTING.md`（按 123,605 重算：**232 题 peak=48 / 330 题 ≥44** / max 48；路由 232/657/111；相对 123,651 变化 11 题）。本文件下方为 C1–C3 批次（124,209 时点）历史台账，仅作历史保留。
 
 > R85（2026-12-22，DSH 接执行第 6 轮）：前沿补扫 wb_r85 5 kernel+3 dataset / 8,000 行 0 更短；tailbeam 加宽加深（beam256/depth6，24 题 104 试）0 胜；GPU 长批次仍 QUEUED；本地=Kaggle 124,117（60281983）不变；详见 work/REPORT.md 七十九节。
 > R84（2026-12-22，DSH 接执行第 5 轮）：按 ginger `7955641193` 双验+备份后**提交 Kaggle 一次，ref 60281983 = 124,117 COMPLETE**（旧 124,199，−82）；triwalk 长预算 24×300s 0 胜（10 等长变体）；GPU 长批次 kernel `santa-2026-dsh-gpu-02` 已推送排队（待收）；详见 work/REPORT.md 七十八节与 work/ROUNDS.md R84。
+> R119（2026-12-28，DSH 接执行第 40 轮）：公开11题−46 → ref 60579432 COMPLETE 123605；精确最小取值集覆盖：主24题（最短）24/24 status0最优min=cur=197、压力24题(20–24)14最优+10时限无更小、总CPU82.0s停线；三表 wall232/≥44330/mismatch9/路由232-657-111，hint34/46。
 > R118（2026-12-28，DSH 接执行第 39 轮）：公开7题−11 → ref 60567193 COMPLETE 123651；配方图最小取值集覆盖审计：pool24+当前 union，当前值集删值闭包，1000/1000、可删0、virtual best=123651=当前、gain0、CPU33.8s→停线不进pilot；三表 wall236/≥44335/mismatch6/路由236-653-111，hint34/46。
 > R117（2026-12-27，DSH 接执行第 38 轮）：公开14题−25 → ref 60551287 COMPLETE 123662；remat合成正控7→6、乐观审计3157候选、全试0胜CPU41.69s→停不扩；三表 wall236/≥44336/mismatch10/路由236-653-111，hint34/47；表头DSH R117、与123687快照比。
 > R116（2026-12-27，DSH 接执行第 37 轮）：公开16题−32 → ref 60534737 COMPLETE 123687；width5双向正控4步通过；0831/0916两窗前向100k上限、0胜、CPU6.06s→原型停线不扩；三表 wall235/≥44331/mismatch12/路由235-654-111，hint38/52；ROUTING/TIER1源头fix、MODULES基线10:14线。

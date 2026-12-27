@@ -1,0 +1,1653 @@
+{
+ "base_total": 123605,
+ "seed": 20261228,
+ "sample_n": 24,
+ "pids": [
+  "scored_0485",
+  "scored_0537",
+  "scored_0798",
+  "scored_0931",
+  "scored_0348",
+  "scored_0597",
+  "scored_0600",
+  "scored_0887",
+  "scored_0061",
+  "scored_0126",
+  "scored_0301",
+  "scored_0365",
+  "scored_0490",
+  "scored_0721",
+  "scored_0676",
+  "scored_0883",
+  "scored_0149",
+  "scored_0892",
+  "scored_0901",
+  "scored_0971",
+  "scored_0289",
+  "scored_0388",
+  "scored_0212",
+  "scored_0614"
+ ],
+ "completed": 24,
+ "total_min": 197,
+ "total_cur_completed": 197,
+ "feasible_shorter": [],
+ "total_cpu_s": 12.16,
+ "cpu_cap": 90.0,
+ "rows": [
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 2,
+   "Nr": 3,
+   "obj": 2.0,
+   "bound": 2.0,
+   "cur_len": 2,
+   "selected_count": 2,
+   "graph_ok": true,
+   "scheduled_len": 2,
+   "peak_live": 1,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "/",
+     0,
+     0,
+     0
+    ],
+    [
+     "+",
+     0,
+     0,
+     0
+    ]
+   ],
+   "id": "scored_0485"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 3,
+   "Nr": 6,
+   "obj": 2.0,
+   "bound": 2.0,
+   "cur_len": 2,
+   "selected_count": 2,
+   "graph_ok": true,
+   "scheduled_len": 2,
+   "peak_live": 2,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "/",
+     0,
+     0,
+     1
+    ],
+    [
+     "*",
+     0,
+     0,
+     0
+    ]
+   ],
+   "id": "scored_0537"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 8,
+   "Nr": 13,
+   "obj": 2.0,
+   "bound": 2.0,
+   "cur_len": 2,
+   "selected_count": 2,
+   "graph_ok": true,
+   "scheduled_len": 2,
+   "peak_live": 2,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "-",
+     1,
+     0,
+     0
+    ],
+    [
+     "+",
+     0,
+     0,
+     0
+    ]
+   ],
+   "id": "scored_0798"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 4,
+   "Nr": 9,
+   "obj": 2.0,
+   "bound": 2.0,
+   "cur_len": 2,
+   "selected_count": 2,
+   "graph_ok": true,
+   "scheduled_len": 2,
+   "peak_live": 2,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "/",
+     0,
+     0,
+     0
+    ],
+    [
+     "+",
+     0,
+     2,
+     0
+    ]
+   ],
+   "id": "scored_0931"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 4,
+   "Nr": 10,
+   "obj": 3.0,
+   "bound": 3.0,
+   "cur_len": 3,
+   "selected_count": 3,
+   "graph_ok": true,
+   "scheduled_len": 3,
+   "peak_live": 2,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "+",
+     0,
+     0,
+     1
+    ],
+    [
+     "*",
+     1,
+     1,
+     1
+    ],
+    [
+     "+",
+     0,
+     1,
+     0
+    ]
+   ],
+   "id": "scored_0348"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 8,
+   "Nr": 22,
+   "obj": 3.0,
+   "bound": 3.0,
+   "cur_len": 3,
+   "selected_count": 3,
+   "graph_ok": true,
+   "scheduled_len": 3,
+   "peak_live": 2,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "/",
+     1,
+     0,
+     0
+    ],
+    [
+     "+",
+     0,
+     1,
+     1
+    ],
+    [
+     "+",
+     1,
+     0,
+     0
+    ]
+   ],
+   "id": "scored_0597"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 4,
+   "Nr": 10,
+   "obj": 3.0,
+   "bound": 3.0,
+   "cur_len": 3,
+   "selected_count": 3,
+   "graph_ok": true,
+   "scheduled_len": 3,
+   "peak_live": 3,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "+",
+     1,
+     0,
+     2
+    ],
+    [
+     "+",
+     2,
+     1,
+     1
+    ],
+    [
+     "+",
+     1,
+     0,
+     0
+    ]
+   ],
+   "id": "scored_0600"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 8,
+   "Nr": 14,
+   "obj": 3.0,
+   "bound": 3.0,
+   "cur_len": 3,
+   "selected_count": 3,
+   "graph_ok": true,
+   "scheduled_len": 3,
+   "peak_live": 2,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "+",
+     0,
+     0,
+     1
+    ],
+    [
+     "/",
+     1,
+     0,
+     0
+    ],
+    [
+     "-",
+     1,
+     0,
+     0
+    ]
+   ],
+   "id": "scored_0887"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 6,
+   "Nr": 12,
+   "obj": 4.0,
+   "bound": 4.0,
+   "cur_len": 4,
+   "selected_count": 4,
+   "graph_ok": true,
+   "scheduled_len": 4,
+   "peak_live": 2,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "+",
+     0,
+     0,
+     1
+    ],
+    [
+     "+",
+     0,
+     1,
+     0
+    ],
+    [
+     "*",
+     1,
+     1,
+     0
+    ],
+    [
+     "+",
+     0,
+     0,
+     0
+    ]
+   ],
+   "id": "scored_0061"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 7,
+   "Nr": 19,
+   "obj": 4.0,
+   "bound": 4.0,
+   "cur_len": 4,
+   "selected_count": 4,
+   "graph_ok": true,
+   "scheduled_len": 4,
+   "peak_live": 2,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "/",
+     0,
+     0,
+     1
+    ],
+    [
+     "+",
+     1,
+     1,
+     1
+    ],
+    [
+     "+",
+     1,
+     0,
+     1
+    ],
+    [
+     "+",
+     1,
+     0,
+     0
+    ]
+   ],
+   "id": "scored_0126"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 9,
+   "Nr": 28,
+   "obj": 4.0,
+   "bound": 4.0,
+   "cur_len": 4,
+   "selected_count": 4,
+   "graph_ok": true,
+   "scheduled_len": 4,
+   "peak_live": 3,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "/",
+     0,
+     0,
+     1
+    ],
+    [
+     "*",
+     0,
+     0,
+     0
+    ],
+    [
+     "-",
+     0,
+     1,
+     2
+    ],
+    [
+     "+",
+     0,
+     1,
+     0
+    ]
+   ],
+   "id": "scored_0301"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 8,
+   "Nr": 17,
+   "obj": 4.0,
+   "bound": 4.0,
+   "cur_len": 4,
+   "selected_count": 4,
+   "graph_ok": true,
+   "scheduled_len": 4,
+   "peak_live": 2,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "/",
+     0,
+     0,
+     1
+    ],
+    [
+     "+",
+     1,
+     1,
+     1
+    ],
+    [
+     "+",
+     1,
+     1,
+     1
+    ],
+    [
+     "-",
+     0,
+     1,
+     0
+    ]
+   ],
+   "id": "scored_0365"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 12,
+   "Nr": 31,
+   "obj": 4.0,
+   "bound": 4.0,
+   "cur_len": 4,
+   "selected_count": 4,
+   "graph_ok": true,
+   "scheduled_len": 4,
+   "peak_live": 3,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "+",
+     0,
+     0,
+     2
+    ],
+    [
+     "+",
+     2,
+     2,
+     2
+    ],
+    [
+     "-",
+     1,
+     2,
+     1
+    ],
+    [
+     "+",
+     1,
+     0,
+     0
+    ]
+   ],
+   "id": "scored_0490"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 10,
+   "Nr": 31,
+   "obj": 4.0,
+   "bound": 4.0,
+   "cur_len": 4,
+   "selected_count": 4,
+   "graph_ok": true,
+   "scheduled_len": 4,
+   "peak_live": 2,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "/",
+     0,
+     0,
+     1
+    ],
+    [
+     "+",
+     1,
+     0,
+     1
+    ],
+    [
+     "+",
+     1,
+     0,
+     1
+    ],
+    [
+     "+",
+     1,
+     0,
+     0
+    ]
+   ],
+   "id": "scored_0721"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 8,
+   "Nr": 20,
+   "obj": 6.0,
+   "bound": 6.0,
+   "cur_len": 6,
+   "selected_count": 6,
+   "graph_ok": true,
+   "scheduled_len": 6,
+   "peak_live": 4,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "/",
+     0,
+     0,
+     0
+    ],
+    [
+     "+",
+     0,
+     0,
+     1
+    ],
+    [
+     "+",
+     0,
+     1,
+     2
+    ],
+    [
+     "*",
+     1,
+     1,
+     3
+    ],
+    [
+     "*",
+     2,
+     1,
+     1
+    ],
+    [
+     "+",
+     1,
+     0,
+     0
+    ]
+   ],
+   "id": "scored_0676"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 12,
+   "Nr": 60,
+   "obj": 7.0,
+   "bound": 7.0,
+   "cur_len": 7,
+   "selected_count": 7,
+   "graph_ok": true,
+   "scheduled_len": 7,
+   "peak_live": 4,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "/",
+     0,
+     0,
+     1
+    ],
+    [
+     "+",
+     0,
+     1,
+     2
+    ],
+    [
+     "+",
+     2,
+     1,
+     2
+    ],
+    [
+     "+",
+     1,
+     1,
+     3
+    ],
+    [
+     "/",
+     2,
+     3,
+     3
+    ],
+    [
+     "-",
+     0,
+     1,
+     0
+    ],
+    [
+     "+",
+     1,
+     2,
+     0
+    ]
+   ],
+   "id": "scored_0883"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 240,
+   "Nr": 453,
+   "obj": 16.0,
+   "bound": 16.0,
+   "cur_len": 16,
+   "selected_count": 16,
+   "graph_ok": true,
+   "scheduled_len": 16,
+   "peak_live": 7,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "+",
+     1,
+     0,
+     3
+    ],
+    [
+     "-",
+     2,
+     0,
+     2
+    ],
+    [
+     "*",
+     2,
+     1,
+     1
+    ],
+    [
+     "+",
+     1,
+     1,
+     4
+    ],
+    [
+     "+",
+     3,
+     4,
+     5
+    ],
+    [
+     "*",
+     5,
+     0,
+     6
+    ],
+    [
+     "+",
+     6,
+     4,
+     6
+    ],
+    [
+     "+",
+     6,
+     1,
+     1
+    ],
+    [
+     "+",
+     1,
+     3,
+     6
+    ],
+    [
+     "-",
+     1,
+     2,
+     2
+    ],
+    [
+     "-",
+     2,
+     3,
+     3
+    ],
+    [
+     "+",
+     4,
+     3,
+     6
+    ],
+    [
+     "+",
+     3,
+     2,
+     2
+    ],
+    [
+     "*",
+     0,
+     1,
+     0
+    ],
+    [
+     "+",
+     0,
+     5,
+     0
+    ],
+    [
+     "*",
+     0,
+     4,
+     0
+    ]
+   ],
+   "id": "scored_0149"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 168,
+   "Nr": 313,
+   "obj": 16.0,
+   "bound": 16.0,
+   "cur_len": 16,
+   "selected_count": 16,
+   "graph_ok": true,
+   "scheduled_len": 16,
+   "peak_live": 7,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "*",
+     2,
+     0,
+     3
+    ],
+    [
+     "+",
+     3,
+     1,
+     3
+    ],
+    [
+     "-",
+     3,
+     0,
+     4
+    ],
+    [
+     "*",
+     2,
+     1,
+     5
+    ],
+    [
+     "*",
+     0,
+     5,
+     5
+    ],
+    [
+     "*",
+     3,
+     0,
+     0
+    ],
+    [
+     "+",
+     0,
+     1,
+     0
+    ],
+    [
+     "-",
+     5,
+     0,
+     0
+    ],
+    [
+     "+",
+     3,
+     4,
+     6
+    ],
+    [
+     "*",
+     6,
+     1,
+     6
+    ],
+    [
+     "*",
+     2,
+     3,
+     3
+    ],
+    [
+     "+",
+     3,
+     0,
+     0
+    ],
+    [
+     "-",
+     3,
+     2,
+     0
+    ],
+    [
+     "+",
+     0,
+     1,
+     0
+    ],
+    [
+     "-",
+     5,
+     4,
+     1
+    ],
+    [
+     "*",
+     0,
+     1,
+     0
+    ]
+   ],
+   "id": "scored_0892"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 234,
+   "Nr": 453,
+   "obj": 17.0,
+   "bound": 17.0,
+   "cur_len": 17,
+   "selected_count": 17,
+   "graph_ok": true,
+   "scheduled_len": 17,
+   "peak_live": 7,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "+",
+     2,
+     0,
+     3
+    ],
+    [
+     "*",
+     2,
+     3,
+     2
+    ],
+    [
+     "+",
+     2,
+     2,
+     4
+    ],
+    [
+     "+",
+     4,
+     1,
+     5
+    ],
+    [
+     "+",
+     1,
+     3,
+     3
+    ],
+    [
+     "*",
+     3,
+     3,
+     5
+    ],
+    [
+     "+",
+     5,
+     3,
+     5
+    ],
+    [
+     "*",
+     0,
+     0,
+     5
+    ],
+    [
+     "-",
+     5,
+     1,
+     6
+    ],
+    [
+     "*",
+     3,
+     6,
+     3
+    ],
+    [
+     "+",
+     3,
+     4,
+     3
+    ],
+    [
+     "+",
+     4,
+     3,
+     4
+    ],
+    [
+     "*",
+     5,
+     5,
+     4
+    ],
+    [
+     "+",
+     0,
+     4,
+     0
+    ],
+    [
+     "-",
+     3,
+     2,
+     0
+    ],
+    [
+     "*",
+     0,
+     1,
+     0
+    ],
+    [
+     "*",
+     6,
+     3,
+     0
+    ]
+   ],
+   "id": "scored_0901"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 235,
+   "Nr": 458,
+   "obj": 17.0,
+   "bound": 17.0,
+   "cur_len": 17,
+   "selected_count": 17,
+   "graph_ok": true,
+   "scheduled_len": 17,
+   "peak_live": 8,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "*",
+     2,
+     2,
+     4
+    ],
+    [
+     "-",
+     4,
+     3,
+     5
+    ],
+    [
+     "*",
+     0,
+     3,
+     6
+    ],
+    [
+     "-",
+     5,
+     6,
+     7
+    ],
+    [
+     "*",
+     0,
+     7,
+     0
+    ],
+    [
+     "-",
+     0,
+     3,
+     0
+    ],
+    [
+     "*",
+     4,
+     3,
+     3
+    ],
+    [
+     "+",
+     2,
+     3,
+     2
+    ],
+    [
+     "/",
+     3,
+     1,
+     1
+    ],
+    [
+     "-",
+     1,
+     0,
+     0
+    ],
+    [
+     "-",
+     2,
+     0,
+     3
+    ],
+    [
+     "+",
+     6,
+     2,
+     2
+    ],
+    [
+     "*",
+     0,
+     5,
+     0
+    ],
+    [
+     "-",
+     1,
+     6,
+     0
+    ],
+    [
+     "*",
+     6,
+     0,
+     0
+    ],
+    [
+     "*",
+     7,
+     1,
+     1
+    ],
+    [
+     "+",
+     1,
+     0,
+     0
+    ]
+   ],
+   "id": "scored_0971"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 211,
+   "Nr": 449,
+   "obj": 18.0,
+   "bound": 18.0,
+   "cur_len": 18,
+   "selected_count": 18,
+   "graph_ok": true,
+   "scheduled_len": 18,
+   "peak_live": 8,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "*",
+     1,
+     1,
+     2
+    ],
+    [
+     "/",
+     2,
+     0,
+     3
+    ],
+    [
+     "-",
+     2,
+     3,
+     4
+    ],
+    [
+     "-",
+     4,
+     3,
+     5
+    ],
+    [
+     "/",
+     4,
+     3,
+     3
+    ],
+    [
+     "*",
+     3,
+     3,
+     4
+    ],
+    [
+     "-",
+     1,
+     4,
+     6
+    ],
+    [
+     "-",
+     5,
+     6,
+     7
+    ],
+    [
+     "+",
+     2,
+     4,
+     2
+    ],
+    [
+     "*",
+     2,
+     3,
+     3
+    ],
+    [
+     "*",
+     0,
+     3,
+     0
+    ],
+    [
+     "+",
+     6,
+     0,
+     0
+    ],
+    [
+     "+",
+     2,
+     0,
+     0
+    ],
+    [
+     "/",
+     2,
+     6,
+     2
+    ],
+    [
+     "+",
+     0,
+     2,
+     2
+    ],
+    [
+     "-",
+     3,
+     5,
+     2
+    ],
+    [
+     "*",
+     1,
+     2,
+     1
+    ],
+    [
+     "*",
+     6,
+     0,
+     0
+    ]
+   ],
+   "id": "scored_0289"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 220,
+   "Nr": 420,
+   "obj": 18.0,
+   "bound": 18.0,
+   "cur_len": 18,
+   "selected_count": 18,
+   "graph_ok": true,
+   "scheduled_len": 18,
+   "peak_live": 8,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "+",
+     1,
+     1,
+     5
+    ],
+    [
+     "*",
+     1,
+     3,
+     3
+    ],
+    [
+     "*",
+     5,
+     3,
+     5
+    ],
+    [
+     "+",
+     5,
+     1,
+     1
+    ],
+    [
+     "/",
+     1,
+     0,
+     6
+    ],
+    [
+     "+",
+     1,
+     6,
+     1
+    ],
+    [
+     "-",
+     1,
+     2,
+     2
+    ],
+    [
+     "*",
+     1,
+     0,
+     2
+    ],
+    [
+     "+",
+     2,
+     5,
+     5
+    ],
+    [
+     "+",
+     1,
+     5,
+     7
+    ],
+    [
+     "+",
+     0,
+     4,
+     7
+    ],
+    [
+     "*",
+     4,
+     3,
+     4
+    ],
+    [
+     "*",
+     7,
+     4,
+     7
+    ],
+    [
+     "+",
+     7,
+     3,
+     3
+    ],
+    [
+     "/",
+     3,
+     0,
+     0
+    ],
+    [
+     "*",
+     4,
+     1,
+     0
+    ],
+    [
+     "*",
+     5,
+     2,
+     0
+    ],
+    [
+     "-",
+     0,
+     6,
+     0
+    ]
+   ],
+   "id": "scored_0388"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 207,
+   "Nr": 421,
+   "obj": 19.0,
+   "bound": 19.0,
+   "cur_len": 19,
+   "selected_count": 19,
+   "graph_ok": true,
+   "scheduled_len": 19,
+   "peak_live": 7,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "+",
+     1,
+     1,
+     2
+    ],
+    [
+     "+",
+     1,
+     2,
+     3
+    ],
+    [
+     "*",
+     1,
+     1,
+     4
+    ],
+    [
+     "+",
+     3,
+     4,
+     4
+    ],
+    [
+     "/",
+     3,
+     1,
+     5
+    ],
+    [
+     "+",
+     4,
+     5,
+     4
+    ],
+    [
+     "+",
+     2,
+     4,
+     6
+    ],
+    [
+     "*",
+     5,
+     6,
+     5
+    ],
+    [
+     "+",
+     1,
+     5,
+     1
+    ],
+    [
+     "-",
+     6,
+     0,
+     1
+    ],
+    [
+     "-",
+     1,
+     3,
+     3
+    ],
+    [
+     "*",
+     0,
+     3,
+     3
+    ],
+    [
+     "*",
+     6,
+     0,
+     0
+    ],
+    [
+     "+",
+     1,
+     2,
+     2
+    ],
+    [
+     "-",
+     0,
+     2,
+     0
+    ],
+    [
+     "*",
+     1,
+     4,
+     0
+    ],
+    [
+     "-",
+     0,
+     3,
+     0
+    ],
+    [
+     "*",
+     2,
+     1,
+     0
+    ],
+    [
+     "+",
+     0,
+     1,
+     0
+    ]
+   ],
+   "id": "scored_0212"
+  },
+  {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "N": 251,
+   "Nr": 480,
+   "obj": 19.0,
+   "bound": 19.0,
+   "cur_len": 19,
+   "selected_count": 19,
+   "graph_ok": true,
+   "scheduled_len": 19,
+   "peak_live": 9,
+   "verify_ok": true,
+   "feasible_shorter": false,
+   "program": [
+    [
+     "*",
+     0,
+     0,
+     2
+    ],
+    [
+     "+",
+     1,
+     0,
+     3
+    ],
+    [
+     "+",
+     2,
+     3,
+     4
+    ],
+    [
+     "*",
+     4,
+     4,
+     5
+    ],
+    [
+     "+",
+     5,
+     3,
+     5
+    ],
+    [
+     "-",
+     2,
+     3,
+     5
+    ],
+    [
+     "*",
+     2,
+     5,
+     6
+    ],
+    [
+     "*",
+     1,
+     6,
+     6
+    ],
+    [
+     "+",
+     5,
+     6,
+     7
+    ],
+    [
+     "-",
+     7,
+     4,
+     4
+    ],
+    [
+     "+",
+     4,
+     7,
+     8
+    ],
+    [
+     "*",
+     6,
+     3,
+     3
+    ],
+    [
+     "/",
+     3,
+     0,
+     8
+    ],
+    [
+     "+",
+     8,
+     5,
+     5
+    ],
+    [
+     "-",
+     3,
+     6,
+     3
+    ],
+    [
+     "*",
+     2,
+     7,
+     2
+    ],
+    [
+     "*",
+     4,
+     0,
+     0
+    ],
+    [
+     "+",
+     0,
+     5,
+     0
+    ],
+    [
+     "*",
+     0,
+     1,
+     0
+    ]
+   ],
+   "id": "scored_0614"
+  }
+ ]
+}
