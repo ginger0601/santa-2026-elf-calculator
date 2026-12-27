@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,719**（R115：公开 7 题 −9 → **ref 60519160 COMPLETE 123,719**；candidate sha `c9eff4bad732dca49d86fdf91c1a9fa8d8839bc12b6c3096260dfd0469680851`；此前 123,728 ref 60507466、123,735 ref 60493486、123,758 ref 60478135、123,780 ref 60463038）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,687**（R116：公开 16 题 −32 → **ref 60534737 COMPLETE 123,687**；candidate sha `3d042922066883af17ac5300c17a14696323d71d09c3972b3fe723ebe84e0263`；此前 123,719 ref 60519160、123,728 ref 60507466、123,735 ref 60493486、123,758 ref 60478135）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -2099,4 +2099,17 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **窗口4 room 续扫**（同 R114 seed 20261227、同样本；从第 77 窗续）：新增 attempted 75、fully exhaustive 7、truncated 68、wins 0、CPU **91.11 s**。**累计：attempted 152/240、fully exhaustive 14、truncated 138、wins 0、CPU 90.23+91.11=181.34 s**；剩余 88 窗未跑。仍未达「240 全穷尽 0 胜」停线门槛 → 不宣称停线、不扩 1000；下轮可续 88 窗或按指示改线。width5 双向副线仍未跑。
 - 口径：本地=Kaggle 123,719；最新可得 12-26 18:31–18:35 线 200 名 **123,462** 差 **257**、银牌 **123,688** 差 **31**、100 名 122,860 差 859。
 - 五板块：①无；②无；③窗口4 续扫 0 胜但覆盖 152/240；④重组 −9；⑤三表/报告。
+
+## 一百一十一、R116 12-27 12:00 巡检：公开 16 题 −32 → **123,687**（ref 60534737 COMPLETE）；width5 双向搜索原型：合成正控找到 4 步、0831/0916 两窗前向 100k 状态上限截断、0 胜、CPU 6.06s，原型停线；ROUTING/TIER1 源头/MODULES 基线修
+
+- 派活 Muse `8111281037`（06:35，后由 10:15 版取代）与 `8111281391`（10:15 每日 baseline）：先合并公开 123,687 波次（9 本并列、可逐题互补）；停 width4 续扫；转 width5 双向原型（先合成正控，正控过只跑 scored_0831、scored_0916 两窗，单窗 200k 状态上限、总 CPU 60s，两窗触上限或 0 胜则停、不扩）；修 ROUTING/TIER1 源头/MODULES 基线/R115 漏字。
+- **公开波次**（`wb_r120`，cutoff 12-26 22:04 UTC）：199 文件/119 表/83,946 行 vs 123,719 → **16 题 −32 → 123,687**：0037 182→179、0122 147→146、0261 158→154、0345 184→182、0389 162→160、0497 158→156、0579 156→152、0588 123→121、0605 143→142、0621 157→155、0634 154→151、0670 160→159、0703 157→156、0726 134→132、0836 170→169、0920 129→128（georgymamarin two-program-lineages 等多源同程序；sources 许可证 CC0 1.0/Apache 2.0/see source）。zikuanqi 公开源已随波次抓取（标题分不计，只认回放）。
+- patch `data/wb_r120/patch.csv` n=16 len=2442 sha `31a58b97cdfc9b83ddd4fe87652b36d593b576d76e164859c09d37d0cff44c`（文件名实际…见 commit）；candidate sha `3d042922066883af17ac5300c17a14696323d71d09c3972b3fe723ebe84e0263`；verify valid=true rows=1000 total=123687 n_failures=0；提交一次 **ref 60534737 COMPLETE 123,687**（2026-12-27 04:04:38 UTC）。
+- 三表/hint（123,687）：wall 235、≥44 331、max48、mismatch 12、路由 235/654/111；hint 38 题/52 步；LATEST_REF=60534737。
+- **width5 双向搜索原型**（`solvers/dsh/window_width5_bidir.py`）：
+  - 合成正控：width5、live_in{2,3}、required{31} → 找到 4 步 `2+3=5;5*5=25;2*3=6;25+6=31`；independent_verify replay_ok true、produced {2,3,5,6,25,31}、len4；forward_states35/backward6。
+  - 正控过→只跑 scored_0831、scored_0916 两窗（当前 123687 父版上各取该题首个 width5 room 窗：0831 pos41 n_live23 need3；0916 pos46 n_live41 need3；每窗候选10个）。结果：两窗前向状态均触 100,000 上限（200k 总状态对半分；backward 259/8，f_truncated true），**wins 0**、总 CPU **6.06 s**（≤60）。
+  - **两窗触上限且 0 胜 → 按停线该原型停线、不扩样本**；等下一变体派活。限制：双向原型把总 200k 对半分给前/后向；「上一版同两窗」精确位置不可得，按当前父版各自首个 width5 room 窗；backward 只用 U 内逆配方（未含任意新值）。
+- **记录修复**：`refresh_round118/119.py` 表头硬编码 123,735/ref 改为 `{NEW_TOTAL:,}`/`{PREV_TOTAL:,}`/`LATEST_REF` 常数；ROUTING/TIER1 现「最新 ref 60534737=123,687」「与 123,719 快照相比」；R115 REPORT「仍达」→「仍未达」；MODULES 基线改 10:09–10:14 线（200 123,387、银牌 123,637、100 122,774、金牌 121,082；10:14 我们 123,719 第1115 Entries44）；本地 123,687 距银牌50、距200名300、距100名913。
+- 五板块：①无；②无；③width5 双向正控过、两窗触上限0胜原型停线；④重组 −32；⑤记录/表头/基线修。
 

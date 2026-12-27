@@ -1,0 +1,47 @@
+{
+ "base_sha256": "3d042922066883af17ac5300c17a14696323d71d09c3972b3fe723ebe84e0263",
+ "pids": [
+  "scored_0831",
+  "scored_0916"
+ ],
+ "width": 5,
+ "cpu_cap": 60.0,
+ "total_cpu_s": 6.06,
+ "rows": [
+  {
+   "id": "scored_0831",
+   "n_room_windows": 10,
+   "windows": [],
+   "chosen": {
+    "pos": 41,
+    "w": 5,
+    "n_live": 23,
+    "need": 3
+   },
+   "forward_states": 100000,
+   "backward_states": 259,
+   "f_truncated": true,
+   "b_truncated": false,
+   "win": false,
+   "cpu_s": 5.19
+  },
+  {
+   "id": "scored_0916",
+   "n_room_windows": 10,
+   "windows": [],
+   "chosen": {
+    "pos": 46,
+    "w": 5,
+    "n_live": 41,
+    "need": 3
+   },
+   "forward_states": 100000,
+   "backward_states": 8,
+   "f_truncated": true,
+   "b_truncated": false,
+   "win": false,
+   "cpu_s": 6.06
+  }
+ ],
+ "wins": []
+}

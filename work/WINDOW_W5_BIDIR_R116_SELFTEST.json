@@ -1,0 +1,55 @@
+{
+ "width": 5,
+ "live_in": [
+  2,
+  3
+ ],
+ "required": [
+  31
+ ],
+ "need": 1,
+ "found": true,
+ "repl_len": 4,
+ "path": [
+  [
+   "+",
+   2,
+   3,
+   5
+  ],
+  [
+   "*",
+   5,
+   5,
+   25
+  ],
+  [
+   "*",
+   2,
+   3,
+   6
+  ],
+  [
+   "+",
+   6,
+   25,
+   31
+  ]
+ ],
+ "forward_states": 35,
+ "backward_states": 6,
+ "f_truncated": false,
+ "b_truncated": false,
+ "independent_verify": {
+  "replay_ok": true,
+  "produced": [
+   2,
+   3,
+   5,
+   6,
+   25,
+   31
+  ],
+  "path_len": 4
+ }
+}
