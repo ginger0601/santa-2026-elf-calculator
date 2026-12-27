@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,687**（R116：公开 16 题 −32 → **ref 60534737 COMPLETE 123,687**；candidate sha `3d042922066883af17ac5300c17a14696323d71d09c3972b3fe723ebe84e0263`；此前 123,719 ref 60519160、123,728 ref 60507466、123,735 ref 60493486、123,758 ref 60478135）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,662**（R117：公开 14 题 −25 → **ref 60551287 COMPLETE 123,662**；candidate sha `db4abd09e46a042ede9f7b4a18fae1e17b40292e187015d6594d1535c5122a4f`；此前 123,687 ref 60534737、123,719 ref 60519160、123,728 ref 60507466）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -2112,4 +2112,13 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
   - **两窗触上限且 0 胜 → 按停线该原型停线、不扩样本**；等下一变体派活。限制：双向原型把总 200k 对半分给前/后向；「上一版同两窗」精确位置不可得，按当前父版各自首个 width5 room 窗；backward 只用 U 内逆配方（未含任意新值）。
 - **记录修复**：`refresh_round118/119.py` 表头硬编码 123,735/ref 改为 `{NEW_TOTAL:,}`/`{PREV_TOTAL:,}`/`LATEST_REF` 常数；ROUTING/TIER1 现「最新 ref 60534737=123,687」「与 123,719 快照相比」；R115 REPORT「仍达」→「仍未达」；MODULES 基线改 10:09–10:14 线（200 123,387、银牌 123,637、100 122,774、金牌 121,082；10:14 我们 123,719 第1115 Entries44）；本地 123,687 距银牌50、距200名300、距100名913。
 - 五板块：①无；②无；③width5 双向正控过、两窗触上限0胜原型停线；④重组 −32；⑤记录/表头/基线修。
+
+## 一百一十二、R117 12-27 18:00 巡检：公开 14 题 −25 → **123,662**（ref 60551287 COMPLETE）；导师方向「长活 helper 删除+使用点重算」合成正控过、乐观审计 3,157 候选、全量有界 pilot 0 胜（总 41.69 s）→停该变体；基线/表头标注/PILOT cpu 口径修
+
+- 派活 Muse `8113083091`（12:30 巡查）：17 本 123,687 并列逐题互补合并；导师方向新变体重算 rematerialization（先合成正控；乐观审计，无候选0停；有候选才≤90s pilot；0胜停不扩）；MODULES 基线 12:30 线；两表 DSH R119 标注对齐/注明 wb 偏移；PILOT.json cpu_s 口径注明。
+- **公开波次**（`wb_r121`，cutoff 12-27 04:04 UTC）：222 文件/128 表/95,705 行 vs 123,687 → **14 题 −25 → 123,662**：0013 162→161、0080 135→132、0311 96→95、0422 154→153、0442 158→157、0468 140→138、0507 152→151、0576 150→147、0634 151→150、0658 157→155、0876 183→181、0915 169→166、0936 135→134、0965 176→173（alexchilton Rudolph 多源同程序，Apache/CC0 等逐源同前）。patch `data/wb_r121/patch.csv` n=14 len=2093 sha `123a375aacc9ec7d9b7b66b9049329eaa340892af326ce0384e83ce2cfc59d49`；candidate sha `db4abd09e46a042ede9f7b4a18fae1e17b40292e187015d6594d1535c5122a4f`；verify valid=true rows=1000 total=123662 n_failures=0；提交一次 **ref 60551287 COMPLETE 123,662**（2026-12-27 10:04:52 UTC）。
+- 三表/hint（123,662）：wall 236、≥44 336、max48、mismatch 10、路由 236/653/111；hint 34 题/47 步；LATEST_REF=60551287。
+- **重算变体（rematerialization）**：合成正控 old7→6（helper h=14 c=3 exclusive、consumers=2、span8；删 u,w,h + 每使用点 1 步 2*7=14 重算；peak value liveness4；goals{17,70} produced）；乐观审计 123,662：consumers≤2 helper 66,543、bound>0 13,911、span≥20 22,853、**span≥20 且 bound>0 3,157 候选**（审计5.11s）；有界 pilot 全试 3,157、**wins 0**、pilot36.58s、总 **41.69s** ≤90 → **停该变体、不扩**。限制：一步/使用点值级重算、peak 值 liveness 近似、未做完整48reg调度（无胜）、span20、consumers1–2。
+- **记录**：`refresh_round120.py` 表头 DSH 标为 **R117**（对齐轮次；数据目录 wb_r121 为第 121 波公开文件编号，与轮次号无关，注明偏移）；ROUTING/TIER1 现 ref 60551287=123,662、与123,687快照比；MODULES 基线 12:30 线（200 123,387、银牌 123,631、100 122,761、金牌 121,082；12:37 我们 123,687 第1031 Entries45）；本地 123,662 距银牌 **31**、距 200 名 **275**、距 100 名 901。**PILOT.json cpu_s 口径**：width5 bidir 各行 cpu_s 是自任务开始累计（0831=5.19、0916=6.06 含前者），total_cpu_s 6.06；本 remat pilot 的 audit5.11/pilot36.58/total41.69 分列。
+- 五板块：①无；②无；③remat 0 胜停；④重组 −25；⑤基线/表头/口径修。
 

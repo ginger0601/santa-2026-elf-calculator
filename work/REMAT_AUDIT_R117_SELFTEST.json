@@ -1,0 +1,68 @@
+{
+ "candidate": {
+  "h": 6,
+  "value": 14,
+  "k": 2,
+  "c": 3,
+  "span": 8
+ },
+ "found": true,
+ "old_len": 7,
+ "new_len": 6,
+ "peak_value_liveness": 4,
+ "independent_verify": {
+  "goals_ok": true,
+  "produced": [
+   2,
+   3,
+   5,
+   7,
+   14,
+   17,
+   35,
+   37,
+   70
+  ],
+  "new_len": 6,
+  "old_len": 7,
+  "note": "value-level replay of recipe; peak_value_liveness=4"
+ },
+ "recipe": [
+  [
+   "*",
+   5,
+   7,
+   35
+  ],
+  [
+   "+",
+   35,
+   2,
+   37
+  ],
+  [
+   "*",
+   2,
+   7,
+   14
+  ],
+  [
+   "+",
+   14,
+   3,
+   17
+  ],
+  [
+   "*",
+   2,
+   7,
+   14
+  ],
+  [
+   "*",
+   14,
+   5,
+   70
+  ]
+ ]
+}
