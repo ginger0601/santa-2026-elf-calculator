@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,605**（R119：公开 11 题 −46 → **ref 60579432 COMPLETE 123,605**；candidate sha `9dfbb66ff419a0bdfb73fce25b58087fd6979c9628ae00b2f116bb0ee8f550c8`；此前 123,651 ref 60567193、123,662 ref 60551287、123,687 ref 60534737）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,556**（R120：公开 29 题 −49 → **ref 60726756 COMPLETE 123,556**；candidate sha `98a7c7fff2266f1da2b4fb621dc10a7157565084e8e92fe2b5a5996c94a87610`；此前 123,605 ref 60579432、123,651 ref 60567193、123,662 ref 60551287）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -2140,4 +2140,13 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - **MODULES 头部**已按行改 123,605（R119 ref 60579432）+ 00:30–00:32 线：200 123,305、银牌 123,580、100 122,656、金牌 121,020、榜首 118,154；123,651 第1059 Entries47；本地 123,605 距银牌25、距200名300、距100名949。
 - 上轮 +¥0.93 说明：call 1406→1427（+21）；主要花在配方覆盖审计两轮全量池读取/扫描（pool.json 53MB×多次）、greedy→prune 试跑与脚本调试的工具输出/缓存读取；本轮已压缩为 scipy MILP 小样本。
 - 五板块：①无；②无；③精确覆盖24题全无更小停线；④重组 −46；⑤MODULES头/报告。
+
+## 一百一十五、R120 12-30 23:40 补巡检：公开 29 题 −49 → **123,556**（ref 60726756 COMPLETE，追平公开最好）；无新 Issue 派活（最新仍 R119）
+
+- 说明：12-28 12:00 与 12-30 18:00 两个自动提醒未形成执行；本次 12-30 23:40 直接读最新状态：origin/main 仍 e73eae7（无新 commit）、Issue #1 最新仍 R119 回报 8131713617（共 218 条，无新派活）；GitHub git fetch 一度连接失败，Kaggle API 正常。
+- **公开波次**（`wb_r124`，cutoff 12-27 22:04 UTC）：列 94 kernels/32 datasets；选拉最新 48 kernels + 18 program 类 datasets 扫描 vs 123,605 → **29 题 −49 → 123,556**（追平公开 123,556 最好）：0013 161→160、0037 178→177、0117 174→173、0150 153→150、0157 139→138、0173 166→165、0204 188→187、0293 171→170、0318 161→160、0381 188→184、0382 129→127、0398 194→193、0408 141→140、0413 139→135、0442 157→155、0468 138→135、0516 137→134、0530 143→142、0552 205→204、0671 165→164、0692 185→184、0708 134→132、0739 134→132、0827 164→163、0860 127→126、0900 145→144、0915 166→165、0935 153→150、0953 165→162。
+- 来源：goodpjw2008/santa-2026-dag-lns-programs、liyouyi/santa-2026-five-shorter-programs、georgymamarin two-program-lineages、ozertuu sota portfolio、ghazaros program-pool、alexchilton Rudolph 等多源；goodpjw2008 许可证 Apache 2.0（其 CREDITS）、其余逐源 CC0/Apache/see source。只取严格更短并回放。
+- patch `data/wb_r124/patch.csv` n=29 len=4551 sha `aa864d33339f04ff7b501705af7557b842f4c00096e5c5b1011acec6c0b35592`；candidate sha `98a7c7fff2266f1da2b4fb621dc10a7157565084e8e92fe2b5a5996c94a87610`；verify valid=true rows=1000 total=123556 n_failures=0；提交一次 **ref 60726756 COMPLETE 123,556**（2026-12-30 15:47:13 UTC）。
+- 三表/hint（123,556）：wall **222**、≥44 **324**、max48、mismatch 25、路由 **222/667/111**；hint **31 题/42 步**；LATEST_REF=60726756。
+- 未重跑已停变体（宽度/remat/覆盖等）；本轮仅公开重组+记录。MODULES 头已更新 123,556；旧基线为最后已知 12-28 00:32 线（未取到 12-30 新官线，距离仅参考）。
 
