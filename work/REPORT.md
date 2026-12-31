@@ -3,7 +3,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,526**（R123：公开 7 题 −8 → **ref 60751908 COMPLETE 123,526**；candidate sha `5c74a265193ab892ab88271660eae7813f91dadb8cd5a090e9db86703fbbff83`；此前 123,534 ref 60737136、123,556 ref 60726756、123,605 ref 60579432）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,525**（R124：公开 1 题 −1 → **ref 60765342 COMPLETE 123,525**；candidate sha `500e4c390d708eef169f48713b1151d4c22edc6d016fd573b5e2912473f62a5c`；此前 123,526 ref 60751908、123,534 ref 60737136、123,556 ref 60726756）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -2175,4 +2175,13 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 三表/hint（123,526）：wall **220**、≥44 **324**、max48、mismatch 5、路由 **220/669/111**；hint **30 题/41 步**；LATEST_REF=60751908。
 - **12-31 12:35–12:40 直读官线**：榜首 118,087、100 名 122,215、200 名线 122,904、银牌末位410名 123,386、金牌末位25名 120,416（26名120,504）；我们队 jiangyunsheng 第 **958** 名 123,526（Entries≈51）；本地距银牌 **140**、距200名 **622**、距100名 **1311**；MODULES 头已更新此线。
 - 五板块：①无；②无；③无（停自研）；④重组 −8；⑤三表/官线/台账。
+
+## 一百一十九、R124 12-31 18:00 巡检：公开 1 题 −1 → **123,525**（ref 60765342 COMPLETE，追平公开最好）；mismatch 回到 0；停自研只合并；18:30 官线更新
+
+- 沿用 ginger 12-30 23:50「先停自研、只合并公开」；本轮未跑自研/构造。
+- **公开波次**（`wb_r128`，cutoff 12-31 04:04 UTC）：26 kernels+14 datasets（跳 dexpion/local-scorers）→ 218 files/125 表/86,392 行 → **1 题 −1 → 123,525**：0508 172→171（goodpjw2008 dag-lns programs 等多源；只取严格更短并回放）。
+- patch `data/wb_r128/patch.csv` n=1 len=171 sha `2bf5a7aad5e9b6a5d0d9728cc224cac863efd6ab4c4bead48ab4e534ff975dce`；candidate sha `500e4c390d708eef169f48713b1151d4c22edc6d016fd573b5e2912473f62a5c`；verify valid=true rows=1000 total=123525 n_failures=0；提交一次 **ref 60765342 COMPLETE 123,525**（2026-12-31 10:04:23 UTC）。
+- 三表/hint（123,525）：wall **220**、≥44 **324**、max48、**mismatch 0**、路由 **220/669/111**；hint **30 题/41 步**；LATEST_REF=60765342。
+- **12-31 18:30–18:35 直读官线**：榜首 118,087、100 名 122,182、200 名线 122,899、银牌末位410名 123,366、金牌末位25名 120,440（26名120,504）；我们队 jiangyunsheng 第 **1017** 名 123,525（Entries≈52）；本地距银牌 **159**、距200名 **626**、距100名 **1343**；MODULES 头已更新此线。
+- 五板块：①无；②无；③无（停自研）；④重组 −1；⑤三表/官线/台账。
 

@@ -1,9 +1,9 @@
-# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 123,526）
+# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 123,525）
 
-> 来源：`data/regwall_wb123526.json`（以 123,526 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-123526/candidate.csv`，SHA-256 `5c74a265193ab892ab88271660eae7813f91dadb8cd5a090e9db86703fbbff83`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
-> 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；本表仅作路由建议；R104/R105 已按 ginger 新规提交（最新 ref 60751908=123,526）。
+> 来源：`data/regwall_wb123525.json`（以 123,525 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-123525/candidate.csv`，SHA-256 `500e4c390d708eef169f48713b1151d4c22edc6d016fd573b5e2912473f62a5c`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
+> 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；本表仅作路由建议；R104/R105 已按 ginger 新规提交（最新 ref 60765342=123,525）。
 
-刷新统计（基于 123,526；DSH R123）：max peak_live=48；**220 题顶满 48（register-bound）**、**324 题 ≥44**；与 123,534 快照相比变化题：scored_0238 127→125（peak 39→41）、scored_0281 164→163（peak 43→43）、scored_0440 165→164（peak 46→43）、scored_0482 165→164（peak 48→48）、scored_0671 164→163（peak 42→43）、scored_0685 164→163（peak 48→43）、scored_0853 163→162（peak 48→39），逐题明细见 `data/regwall_wb123526.json`。
+刷新统计（基于 123,525；DSH R124）：max peak_live=48；**220 题顶满 48（register-bound）**、**324 题 ≥44**；与 123,526 快照相比变化题：scored_0508 172→171（peak 48→48），逐题明细见 `data/regwall_wb123525.json`。
 
 | id | len | peak_live | register_wall | smooth1000/goals | route |
 |---|---:|---:|---|---:|---|
@@ -514,7 +514,7 @@
 | scored_0505 | 102 | 31 |  | 1/28 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0506 | 103 | 38 |  | 7/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0507 | 151 | 46 |  | 0/28 | gc/triwalk 长预算 + 窗口改写 |
-| scored_0508 | 172 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
+| scored_0508 | 171 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
 | scored_0509 | 114 | 37 |  | 3/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0510 | 81 | 25 |  | 8/28 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0511 | 227 | 48 | Y | 0/28 | 窗口合成/精确打包（寄存器墙） |

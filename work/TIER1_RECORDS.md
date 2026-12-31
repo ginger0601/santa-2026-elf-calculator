@@ -1,6 +1,6 @@
 # Santa 2026 三档全扫 · 首档逐题算法台账（1000 题 × 8 算法）
 
-> 刷新口径（DSH R123）：算法列保留首档原始运行记录（父版本 124,177，预算 3s/题/算法，首档原始记录全部本地运行；最新结果已按新规提交 ref 60751908=123,526）；`当前长度`/`peak_live` 已按本地验证最佳 **123,526**（`submissions/local-verified-123526/candidate.csv`，SHA-256 `5c74a265193ab892ab88271660eae7813f91dadb8cd5a090e9db86703fbbff83`）刷新；`merged_hint_gap` 为四源合并提示差（2026-12-22 DSH 重算，0989 已按 74→74 修正为 0）。
+> 刷新口径（DSH R124）：算法列保留首档原始运行记录（父版本 124,177，预算 3s/题/算法，首档原始记录全部本地运行；最新结果已按新规提交 ref 60765342=123,525）；`当前长度`/`peak_live` 已按本地验证最佳 **123,525**（`submissions/local-verified-123525/candidate.csv`，SHA-256 `500e4c390d708eef169f48713b1151d4c22edc6d016fd573b5e2912473f62a5c`）刷新；`merged_hint_gap` 为四源合并提示差（2026-12-22 DSH 重算，0989 已按 74→74 修正为 0）。
 > 列含义：算法列写该算法返回状态，等长/更长/胜出时括号内为返回长度；`最佳算法` 为该题在首档 8 算法中与当前等长或更短的最短者（首档 0 题变短，虚拟最佳总量 124,177）。
 
 | id | 当前长度 | peak_live | hint_gap | merged_hint_gap | gc | triwalk | grasp | cpsat_cg | radix_hub | rewrite | splice | peephole2 | 最佳算法 |
@@ -512,7 +512,7 @@
 | scored_0505 | 102 | 31 | 0 | 0 | longer(105) | tie(102) | no_solution | tie(102) | not_applicable | tie(102) | tie(102) | tie(102) | - |
 | scored_0506 | 103 | 38 | 0 | 0 | longer(106) | tie(103) | no_solution | tie(103) | not_applicable | tie(103) | tie(103) | tie(103) | - |
 | scored_0507 | 151 | 46 | 0 | 0 | tie(152) | tie(152) | no_solution | tie(152) | not_applicable | tie(152) | tie(152) | tie(152) | - |
-| scored_0508 | 172 | 48 | 5 | 0 | longer(179) | tie(178) | no_solution | tie(178) | not_applicable | tie(178) | tie(178) | tie(178) | - |
+| scored_0508 | 171 | 48 | 5 | 0 | longer(179) | tie(178) | no_solution | tie(178) | not_applicable | tie(178) | tie(178) | tie(178) | - |
 | scored_0509 | 114 | 37 | 0 | 0 | longer(115) | tie(114) | no_solution | tie(114) | not_applicable | tie(114) | tie(114) | tie(114) | - |
 | scored_0510 | 81 | 25 | 0 | 0 | longer(83) | tie(81) | no_solution | tie(81) | not_applicable | tie(81) | tie(81) | tie(81) | - |
 | scored_0511 | 227 | 48 | 0 | 0 | value_set | timeout | no_solution | tie(228) | not_applicable | tie(228) | tie(228) | tie(228) | - |
