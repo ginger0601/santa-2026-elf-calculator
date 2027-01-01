@@ -1,0 +1,9 @@
+{
+ "ref": 60824894,
+ "status": "SubmissionStatus.COMPLETE",
+ "public_score": "123246",
+ "private_score": "",
+ "date": "2027-01-01 16:04:58.910000",
+ "description": "R129 DSH: 123246 = 123514 + public 123246 wave (103 wins vs 123519 base; vs 123514: 100W/0L saved 268); patch 01204364... n=103 vs_base=100W/0L saved=268; frontier recheck same sha; verify valid=true 1000 rows 0 fail; sha256 5b01fefde81869ba46dfc0fa79081bf14b73b2c1c439a0cf44cfbca89516ab63; submit once per ginger new-low rule.",
+ "total_bytes": 1972966
+}

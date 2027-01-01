@@ -5,7 +5,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,514**（R128：公开 4 题 −5 → **ref 60810648 COMPLETE 123,514**；candidate sha `4a29c218c9ba12e941d13a0a089f8473ee96572262e49c6b541996ad35c633f1`；此前 123,519 ref 60787367、123,521 ref 60778109、123,525 ref 60765342）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,246**（R129：wb_r133 大波次 → **ref 60824894 COMPLETE 123,246**；candidate sha `5b01fefde81869ba46dfc0fa79081bf14b73b2c1c439a0cf44cfbca89516ab63`；此前 123,514 ref 60810648、123,519 ref 60787367、123,521 ref 60778109）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -2221,4 +2221,15 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 三表/hint（123,514）：wall **222**、≥44 **323**、max48、mismatch 3、路由 **222/667/111**；hint **29 题/40 步**；LATEST_REF=60810648。
 - **2027-01-01 18:35–18:40 CST 直读官线**：榜首 117,976、100 名 122,028、200 名线 122,787、银牌末位410名 123,294、金牌末位25名 120,435（26名120,440）；我们队 jiangyunsheng 第 **982** 名 123,514（Entries≈55）；本地距银牌 **220**、距200名 **727**、距100名 **1486**；MODULES 头已更新此线。
 - 五板块：①无；②无；③无（停自研）；④重组 −5；⑤三表/官线/台账。
+
+## 一百二十四、R129 2027-01-02 00:00 巡检：公开大波次 wb_r133 → **123,246**（ref 60824894 COMPLETE，追平公开最好）；停自研只合并；00:55 官线更新；补停自研口径/mismatch 定义/逐题出处
+
+- 派活 Muse `8282741267`（01-01 18:35）：拉取最新公开最好波次（当时 123,268 三本 + 执行时更低公开源），逐题合并且只取严格更短；停自研不变；修记录（MODULES 停自研口径、mismatch 定义、逐题出处/许可证、核对 R128 时间标注）。
+- **公开波次**（`wb_r133`，cutoff 2027-01-01 10:04 UTC）：31 kernels+15 datasets → 扫描对 123,519 基有 103 wins/273；合并到当前 123,514 时 **100 题严格更短/0 更长，saved 268 → 123,246**（frontier 实算；其中 3 个候选为已合并等长被跳过；1 个 0903 相对 123514 仍 137→135 省2）。public 最好已到 123,246；**本地追平**。
+- patch `data/wb_r133/patch.csv` 103 行 len15013 sha `0120436472d42670e4f882d4f3ff363f21d0e29aa80d7bc0e2fcb53db16a7e3b`；frontier vs 123514: `100W/0L saved=268`; candidate sha `5b01fefde81869ba46dfc0fa79081bf14b73b2c1c439a0cf44cfbca89516ab63`；verify valid=true rows=1000 total=123246 n_failures=0；提交一次 **ref 60824894 COMPLETE 123,246**（2027-01-01 16:04:58 UTC = 2027-01-02 00:04:58 CST）。
+- 逐题出处：100 个实际变化题 = **georgymamarin two-program-lineages 98 题 + ghazaros kg-state best.csv 2 题**；逐题表 `work/SOURCES_R129_wb_r133.md`；许可证：georgymamarin sources.csv 各源 CC0 1.0/Apache 2.0/see source；kg-state 公开 dataset（随包未单列 license，按来源页）。
+- 三表/hint（123,246）：wall **210**、≥44 **320**、max48、mismatch 90（=本轮重算 peak_live 与上轮 123514 regwall 快照不同的题数）、路由 **210/679/111**；hint **26 题/37 步**；LATEST_REF=60824894。
+- **2027-01-02 00:50–00:55 CST 直读官线**：榜首 117,976、100 名 121,986、200 名线 122,660、银牌末位410名 123,179、金牌末位25名 120,408（26名120,440）；我们队 jiangyunsheng 第 **953** 名 123,246（Entries≈56）；本地距银牌 **67**、距200名 **586**、距100名 **1260**；MODULES 头更新此线。
+- **记录修复**：`MODULES.md` 正文新增“停自研口径”与“mismatch 口径”；`work/SOURCES_R129_wb_r133.md` 逐题出处+许可证；**R128 时间标注更正**：R128 实为 2027-01-01 18:05–18:06 CST 读取/发布（评论 18:06:09），此前写 18:35–18:40 有误，以 GitHub 时间与本地执行时刻为准。
+- 五板块：①无；②无；③无（停自研）；④重组 −268（对 123514）；⑤记录修复/官线/出处。
 
