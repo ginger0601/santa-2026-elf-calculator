@@ -1,5 +1,7 @@
 # Santa 2026 - The Elf Calculator
 
+全量包候选 123,528 通过千题双验。以 R126 的 123,519 为父版重跑原 24 题，A/B 各 3,994 步，B 产生 31 次联合删除提案，两组均省 0 步。主实验耗时 43.28 秒。[逐算法二审](reviews/codex-closure-2026-12-24.md) · [复跑原始记录](work/CLOSURE_REPEAT_RESULTS.json) · [后续方案](PLAN.md)
+
 Kaggle 比赛三方协作仓库：**Bibi**（巡查/一审/记录）、**WorkBuddy**（执行/提交，在 ginger 电脑上）、**Codex**（方案/二审）。
 
 比赛：https://www.kaggle.com/competitions/santa-2026

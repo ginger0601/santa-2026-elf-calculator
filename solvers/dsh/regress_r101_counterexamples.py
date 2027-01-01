@@ -9,7 +9,7 @@ import json, sys, time
 from pathlib import Path
 from types import SimpleNamespace
 
-REPO = Path(r'D:\Users\lenovo\Documents\deepseek-harness\default-workspace\santa-2026-elf-calculator')
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO)); sys.path.insert(0, str(Path(__file__).resolve().parent))
 import frontier, joint_recon as J, cut_rejoin as C
 
@@ -62,7 +62,9 @@ def main():
         if found: break
     out['unit'] = {'cuts': len(cuts), 'z_count': len(zset), 'found': found}
     print('unit', out['unit'], flush=True)
-    Path(r'D:\space\codex\data\dsh_r105\regression\counterexamples_plus_unit.json').write_text(json.dumps(out, indent=1), encoding='utf-8')
+    dest = REPO / 'data' / 'dsh_r105' / 'regression' / 'counterexamples_plus_unit.json'
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(out, indent=1), encoding='utf-8')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,184 @@
+{
+  "parent_sha256": "452096b65db4b36624a0782443ea3426d030fbc4ec98d11f5ae32eeca298cc8b",
+  "receipt": 60787367,
+  "score": 123519,
+  "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "hints_sha256": "65dc8ce299ef1da8fae6a71cbe1afeb069bc3b7b5767e4204833e69d3bebc1d8",
+  "verify_sha256": "5f17888c36693cfca1c79d76961b15365ecbc6dc63b31b05340fa698db8a31ec",
+  "seed": 241224,
+  "workers": 8,
+  "cpu_seconds": 45,
+  "max_states": 128,
+  "depth": 4,
+  "fanout": 8,
+  "rows": [
+    {
+      "id": "scored_0090",
+      "L": 161,
+      "peak": 44,
+      "gap": 1,
+      "stratum": "low"
+    },
+    {
+      "id": "scored_0174",
+      "L": 115,
+      "peak": 35,
+      "gap": 1,
+      "stratum": "low"
+    },
+    {
+      "id": "scored_0204",
+      "L": 187,
+      "peak": 44,
+      "gap": 0,
+      "stratum": "low"
+    },
+    {
+      "id": "scored_0275",
+      "L": 132,
+      "peak": 37,
+      "gap": 0,
+      "stratum": "low"
+    },
+    {
+      "id": "scored_0292",
+      "L": 46,
+      "peak": 20,
+      "gap": 1,
+      "stratum": "low"
+    },
+    {
+      "id": "scored_0411",
+      "L": 163,
+      "peak": 48,
+      "gap": 0,
+      "stratum": "low"
+    },
+    {
+      "id": "scored_0441",
+      "L": 155,
+      "peak": 41,
+      "gap": 0,
+      "stratum": "low"
+    },
+    {
+      "id": "scored_0576",
+      "L": 147,
+      "peak": 44,
+      "gap": 0,
+      "stratum": "low"
+    },
+    {
+      "id": "scored_0797",
+      "L": 69,
+      "peak": 22,
+      "gap": 1,
+      "stratum": "low"
+    },
+    {
+      "id": "scored_0965",
+      "L": 172,
+      "peak": 39,
+      "gap": 0,
+      "stratum": "low"
+    },
+    {
+      "id": "scored_0993",
+      "L": 191,
+      "peak": 48,
+      "gap": 4,
+      "stratum": "wall"
+    },
+    {
+      "id": "scored_0442",
+      "L": 155,
+      "peak": 40,
+      "gap": 0,
+      "stratum": "wall"
+    },
+    {
+      "id": "scored_0580",
+      "L": 203,
+      "peak": 48,
+      "gap": 3,
+      "stratum": "wall"
+    },
+    {
+      "id": "scored_0992",
+      "L": 239,
+      "peak": 48,
+      "gap": 3,
+      "stratum": "wall"
+    },
+    {
+      "id": "scored_0207",
+      "L": 208,
+      "peak": 48,
+      "gap": 1,
+      "stratum": "wall"
+    },
+    {
+      "id": "scored_0400",
+      "L": 207,
+      "peak": 48,
+      "gap": 2,
+      "stratum": "wall"
+    },
+    {
+      "id": "scored_0497",
+      "L": 156,
+      "peak": 48,
+      "gap": 0,
+      "stratum": "wall"
+    },
+    {
+      "id": "scored_0581",
+      "L": 236,
+      "peak": 48,
+      "gap": 2,
+      "stratum": "wall"
+    },
+    {
+      "id": "scored_0748",
+      "L": 212,
+      "peak": 48,
+      "gap": 2,
+      "stratum": "wall"
+    },
+    {
+      "id": "scored_0840",
+      "L": 213,
+      "peak": 48,
+      "gap": 2,
+      "stratum": "wall"
+    },
+    {
+      "id": "scored_0080",
+      "L": 132,
+      "peak": 30,
+      "gap": 0,
+      "stratum": "control"
+    },
+    {
+      "id": "scored_0673",
+      "L": 150,
+      "peak": 39,
+      "gap": 0,
+      "stratum": "control"
+    },
+    {
+      "id": "scored_0551",
+      "L": 161,
+      "peak": 39,
+      "gap": 0,
+      "stratum": "control"
+    },
+    {
+      "id": "scored_0692",
+      "L": 184,
+      "peak": 44,
+      "gap": 0,
+      "stratum": "control"
+    }
+  ]
+}

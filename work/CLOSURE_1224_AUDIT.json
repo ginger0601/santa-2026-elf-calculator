@@ -1,0 +1,170 @@
+{
+ "R56": {
+  "n": 16,
+  "saved": 0,
+  "joint": 0
+ },
+ "R70": {
+  "tasks": 48,
+  "saved": 0,
+  "timeouts": 0
+ },
+ "R74_inputs": {
+  "records_total": 2031,
+  "records_rel": 205,
+  "R_rel": 126,
+  "V_rel": 79,
+  "R_replay_ok": 126,
+  "R_replay_fail": 0,
+  "R_clean": 126,
+  "R_dup": 0
+ },
+ "R79": {
+  "tasks": 8,
+  "wins": 0
+ },
+ "R81": {
+  "tasks": 8,
+  "statuses": {
+   "unknown": 4,
+   "timeout": 4
+  },
+  "wins": 0
+ },
+ "R87": {
+  "trials": 182,
+  "wins": {},
+  "beam": 256,
+  "depth": 6
+ },
+ "R92": {
+  "n": 24,
+  "status": {
+   "no_win_done": 14,
+   "no_win_timeout": 10
+  },
+  "tested": 2189781,
+  "single": 0,
+  "pair": 0
+ },
+ "R95": {
+  "n": 24,
+  "ties": 24
+ },
+ "R98": {
+  "split22": 19,
+  "cost4": 24,
+  "distribution": {
+   "3": 1,
+   "5": 4,
+   "6": 11,
+   "7": 8
+  },
+  "wins": 0
+ },
+ "R99": {
+  "n": 48,
+  "cpu_s": 1557.33,
+  "timeouts": 9,
+  "short": 0,
+  "schedule_fail": 0,
+  "closed": [
+   {
+    "id": "scored_0007",
+    "delta": 6,
+    "peak": 43,
+    "kind": "base"
+   },
+   {
+    "id": "scored_0007",
+    "delta": 6,
+    "peak": 43,
+    "kind": "base"
+   },
+   {
+    "id": "scored_0007",
+    "delta": 6,
+    "peak": 43,
+    "kind": "base"
+   }
+  ]
+ },
+ "R101": {
+  "n": 24,
+  "cpu_s": 1084.41,
+  "timeouts": 18,
+  "short": 0,
+  "schedule_fail": 0,
+  "closed": [
+   {
+    "id": "scored_0007",
+    "delta": 6,
+    "peak": 43,
+    "kind": "base"
+   },
+   {
+    "id": "scored_0007",
+    "delta": 6,
+    "peak": 43,
+    "kind": "base"
+   },
+   {
+    "id": "scored_0007",
+    "delta": 6,
+    "peak": 43,
+    "kind": "base"
+   },
+   {
+    "id": "scored_0007",
+    "delta": 6,
+    "peak": 43,
+    "kind": "base"
+   },
+   {
+    "id": "scored_0756",
+    "delta": 6,
+    "peak": 46,
+    "kind": "base"
+   }
+  ]
+ },
+ "R103": {
+  "n": 48,
+  "cpu_s": 1313.36,
+  "timeouts": 2,
+  "short": 0,
+  "schedule_fail": 0,
+  "closed": [],
+  "stage": {
+   "A": {
+    "base": 51,
+    "leftdiff": 51,
+    "rightoff": 51,
+    "signflip": 51,
+    "divout": 51
+   },
+   "B": {
+    "base": 51,
+    "leftdiff": 51,
+    "rightoff": 51,
+    "signflip": 48,
+    "divout": 43
+   }
+  },
+  "z_count": 1589,
+  "numeric_candidates": 0,
+  "before": {
+   "source": "7b4664d",
+   "options": 3178,
+   "wrong_z": 742,
+   "wrong_o": 709,
+   "wrong_either": 1282,
+   "z_without_valid_option": 371
+  },
+  "after": {
+   "options": 1589,
+   "wrong_either": 0,
+   "z_without_valid_option": 0
+  }
+ }
+}

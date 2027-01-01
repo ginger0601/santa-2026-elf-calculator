@@ -1,0 +1,35 @@
+[
+ {
+  "ref": 60326180,
+  "publicScore": 123877,
+  "date_utc": "2026-12-23 09:06:15.763000",
+  "filename": "submission.csv",
+  "description": "Notebook Santa 2026 | Triwalk Live Annealing | LB 123,877 | Version 1",
+  "status": "COMPLETE",
+  "bytes": 1980860,
+  "sha256": "e22840feeabe8eefb34ec6d4a315282651170e31b09521076a8c3b873b34fa96",
+  "double_checked_rows": 1000
+ },
+ {
+  "ref": 60346967,
+  "publicScore": 123860,
+  "date_utc": "2026-12-23 17:35:44.937000",
+  "filename": "submission_123860.csv",
+  "description": "",
+  "status": "COMPLETE",
+  "bytes": 1982187,
+  "sha256": "7d421015f2e1571d0dd38562793407c7b596f841629fcc511abe1f6f2244edbe",
+  "double_checked_rows": 1000
+ },
+ {
+  "ref": 60369946,
+  "publicScore": 123828,
+  "date_utc": "2026-12-24 03:04:01.073000",
+  "filename": "submission.csv",
+  "description": "Notebook Santa 2026 Elf Calculator Public Merge | Version 1",
+  "status": "COMPLETE",
+  "bytes": 1983021,
+  "sha256": "3d27fd73bdfef60f3fea65d9a1e1610fab1d663af5fd7b65318713ef65be6382",
+  "double_checked_rows": 1000
+ }
+]

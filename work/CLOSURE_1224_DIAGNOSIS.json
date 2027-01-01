@@ -1,0 +1,346 @@
+{
+ "replay_cpu_s": 35.906,
+ "distinct_pools": 243,
+ "details": [
+  {
+   "id": "scored_0204",
+   "arm": "A",
+   "added": 1900500,
+   "removed": [
+    427472,
+    1498176
+   ],
+   "occurrences": 62,
+   "missing": 14,
+   "first_missing": 353952896396,
+   "blocked": 56,
+   "built": true,
+   "bridge_count": 2,
+   "restored": 2,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "A",
+   "added": 1900500,
+   "removed": [
+    427472,
+    1498176
+   ],
+   "occurrences": 51,
+   "missing": 14,
+   "first_missing": 353952896396,
+   "blocked": 57,
+   "built": true,
+   "bridge_count": 2,
+   "restored": 2,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "A",
+   "added": 1900500,
+   "removed": [
+    427472,
+    1498176
+   ],
+   "occurrences": 14,
+   "missing": 14,
+   "first_missing": 353952896396,
+   "blocked": 55,
+   "built": true,
+   "bridge_count": 2,
+   "restored": 2,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "A",
+   "added": 1900500,
+   "removed": [
+    427472,
+    1498176
+   ],
+   "occurrences": 1,
+   "missing": 14,
+   "first_missing": 353952896396,
+   "blocked": 54,
+   "built": true,
+   "bridge_count": 2,
+   "restored": 2,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 1900500,
+   "removed": [
+    427472,
+    1498176
+   ],
+   "occurrences": 19,
+   "missing": 14,
+   "first_missing": 353952896396,
+   "blocked": 56,
+   "built": true,
+   "bridge_count": 2,
+   "restored": 2,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 1900500,
+   "removed": [
+    215593,
+    1498176
+   ],
+   "occurrences": 37,
+   "missing": 14,
+   "first_missing": 353952896396,
+   "blocked": 56,
+   "built": true,
+   "bridge_count": 2,
+   "restored": 2,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 1900500,
+   "removed": [
+    212217,
+    1498176
+   ],
+   "occurrences": 6,
+   "missing": 14,
+   "first_missing": 353952896396,
+   "blocked": 56,
+   "built": true,
+   "bridge_count": 2,
+   "restored": 2,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 427472,
+   "removed": [
+    1498176,
+    1900500
+   ],
+   "occurrences": 6,
+   "missing": 13,
+   "first_missing": 188084455387647641,
+   "blocked": 58,
+   "built": true,
+   "bridge_count": 0,
+   "restored": 0,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 427472,
+   "removed": [
+    1498176,
+    1900500
+   ],
+   "occurrences": 3,
+   "missing": 13,
+   "first_missing": 188084455387647641,
+   "blocked": 57,
+   "built": true,
+   "bridge_count": 0,
+   "restored": 0,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 215593,
+   "removed": [
+    1498176,
+    1900500
+   ],
+   "occurrences": 6,
+   "missing": 13,
+   "first_missing": 188084455387647641,
+   "blocked": 58,
+   "built": true,
+   "bridge_count": 0,
+   "restored": 0,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 215593,
+   "removed": [
+    1498176,
+    1900500
+   ],
+   "occurrences": 3,
+   "missing": 13,
+   "first_missing": 188084455387647641,
+   "blocked": 57,
+   "built": true,
+   "bridge_count": 0,
+   "restored": 0,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 212217,
+   "removed": [
+    1498176,
+    1900500
+   ],
+   "occurrences": 6,
+   "missing": 13,
+   "first_missing": 188084455387647641,
+   "blocked": 58,
+   "built": true,
+   "bridge_count": 0,
+   "restored": 0,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 212217,
+   "removed": [
+    1498176,
+    1900500
+   ],
+   "occurrences": 3,
+   "missing": 13,
+   "first_missing": 188084455387647641,
+   "blocked": 57,
+   "built": true,
+   "bridge_count": 0,
+   "restored": 0,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 1498176,
+   "removed": [
+    427472,
+    1900500
+   ],
+   "occurrences": 5,
+   "missing": 18,
+   "first_missing": 353952896396,
+   "blocked": 84,
+   "built": true,
+   "bridge_count": 2,
+   "restored": 2,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 1498176,
+   "removed": [
+    427472,
+    1900500
+   ],
+   "occurrences": 2,
+   "missing": 18,
+   "first_missing": 353952896396,
+   "blocked": 83,
+   "built": true,
+   "bridge_count": 2,
+   "restored": 2,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 1498176,
+   "removed": [
+    215593,
+    1900500
+   ],
+   "occurrences": 5,
+   "missing": 18,
+   "first_missing": 353952896396,
+   "blocked": 84,
+   "built": true,
+   "bridge_count": 2,
+   "restored": 2,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 1498176,
+   "removed": [
+    215593,
+    1900500
+   ],
+   "occurrences": 2,
+   "missing": 18,
+   "first_missing": 353952896396,
+   "blocked": 83,
+   "built": true,
+   "bridge_count": 2,
+   "restored": 2,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0204",
+   "arm": "B",
+   "added": 1498176,
+   "removed": [
+    212217,
+    1900500
+   ],
+   "occurrences": 1,
+   "missing": 18,
+   "first_missing": 353952896396,
+   "blocked": 84,
+   "built": true,
+   "bridge_count": 2,
+   "restored": 2,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0400",
+   "arm": "B",
+   "added": 126582481989538,
+   "removed": [
+    21184121797362,
+    126582489812779
+   ],
+   "occurrences": 7,
+   "missing": 2,
+   "first_missing": 701619648371365,
+   "blocked": 6,
+   "built": false,
+   "bridge_count": 1,
+   "restored": 1,
+   "third_drop_possible": 0
+  },
+  {
+   "id": "scored_0400",
+   "arm": "B",
+   "added": 126582489812779,
+   "removed": [
+    21184121797362,
+    126582481989538
+   ],
+   "occurrences": 5,
+   "missing": 2,
+   "first_missing": 701619648371365,
+   "blocked": 5,
+   "built": true,
+   "bridge_count": 1,
+   "restored": 1,
+   "third_drop_possible": 0
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 # Santa 2026 执行报告（WorkBuddy → DeepSeek Harness · 本机）
 
+全量包候选 123,528 通过千题双验。以 R126 的 123,519 为父版重跑原 24 题，A/B 各 3,994 步，B 产生 31 次联合删除提案，两组均省 0 步。主实验耗时 43.28 秒。[逐算法二审](../reviews/codex-closure-2026-12-24.md) · [复跑原始记录](CLOSURE_REPEAT_RESULTS.json) · [后续方案](../PLAN.md)
+
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator

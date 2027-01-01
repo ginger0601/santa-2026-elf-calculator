@@ -15,8 +15,7 @@ import argparse, itertools, json, math, sys, time
 from collections import defaultdict
 from pathlib import Path
 
-REPO = Path(r'D:\Users\lenovo\Documents\deepseek-harness\default-workspace\santa-2026-elf-calculator')
-WORK = Path(r'D:\Users\lenovo\Documents\deepseek-harness\default-workspace\santa-2026-elf-calculator')  # not used
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 import frontier, splice, tail_join
 
@@ -398,7 +397,8 @@ def schedule_graph(dag, graph, parent_prog):
         try:
             prog = fn()
         except Exception as e:
-            attempts = None
+            trials.append((label, "exception:" + type(e).__name__))
+            continue
         if prog is None:
             trials.append((label, 'fail')); continue
         try:

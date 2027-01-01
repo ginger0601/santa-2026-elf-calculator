@@ -18,7 +18,7 @@ from collections import defaultdict
 from bisect import bisect_left, bisect_right
 from pathlib import Path
 
-REPO = Path(r'D:\Users\lenovo\Documents\deepseek-harness\default-workspace\santa-2026-elf-calculator')
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO)); sys.path.insert(0, str(Path(__file__).resolve().parent))
 import frontier, splice, tail_join, joint_recon as J
 
@@ -72,15 +72,13 @@ def scan_cuts(dag):
     return out
 
 
-def ops_r(a, b, lim):
-    out = []
-    if a + b <= lim: out.append(('+', a + b))
-    if a > b: out.append(('-', a - b))
-    if b > a: out.append(('-', b - a))
-    if a * b <= lim: out.append(('*', a * b))
-    if b and a % b == 0: out.append(('/', a // b))
-    if a and b % a == 0: out.append(('/', b // a))
-    return out
+def directed_ops(a, b, lim):
+    """Keep operand order with the result, including subtraction and division."""
+    for op, u, v in (('+', a, b), ('*', a, b), ('-', a, b), ('-', b, a),
+                     ('/', a, b), ('/', b, a)):
+        value = J.val_of_op(op, u, v, lim)
+        if value is not None:
+            yield (op, u, v), value
 
 
 def z_options(dag, cut, goal_set):
@@ -96,7 +94,7 @@ def z_options(dag, cut, goal_set):
         if P == Q: continue
         op, a, b, ov = nodes[o]
         if ov in goal_set and o != dag.prod.get(P):
-            pass
+            continue
         for e, kn in ((a, b), (b, a)):
             if e < ns or nv[e] in goal_set: continue
             cnt = 0
@@ -111,20 +109,13 @@ def z_options(dag, cut, goal_set):
             leaves = [nv[i], nv[j], nv[kn]]
             for pi, (u, v) in enumerate(((leaves[0], leaves[1]), (leaves[0], leaves[2]), (leaves[1], leaves[2]))):
                 rem = leaves[2] if pi == 0 else (leaves[1] if pi == 1 else leaves[0])
-                for opz, z in ops_r(u, v, lim):
+                for zr, z in directed_ops(u, v, lim):
                     if z in K: continue
-                    for oo, zz in ops_r(z, rem, lim):
+                    for outer, zz in directed_ops(z, rem, lim):
                         if zz == ov:
                             zmap[z].append({'P': P, 'o': o, 'old_e': nv[e], 'e_node': e,
-                                            'z': z, 'z_recipe': (opz, u, v),
-                                            'o_new_recipe': (oo, z, rem), 'zset': zset})
-                            zset.add(z); break
-                    for oo, zz in ops_r(rem, z, lim):
-                        if zz == ov:
-                            zmap[z].append({'P': P, 'o': o, 'old_e': nv[e], 'e_node': e,
-                                            'z': z, 'z_recipe': (opz, u, v),
-                                            'o_new_recipe': (oo, rem, z), 'zset': zset})
-                            zset.add(z); break
+                                            'z': z, 'z_recipe': zr, 'o_new_recipe': outer})
+                            zset.add(z)
     # dedupe options (same old_e,o,z, recipes)
     for z in list(zmap):
         seen = set(); out = []
@@ -137,9 +128,9 @@ def z_options(dag, cut, goal_set):
 
 
 def rewrite_base(cut, option, dag):
-    """Apply one equal-step rewrite to R recipes; return (rec, K, z, option) or None."""
+    """Apply one equal-step rewrite to R recipes; return (rec, K, option) or None."""
     rec = dict(cut['rec']); K = set(cut['K'])
-    e = option['old_e']; o = dag.prod[option['P']]; ov = dag.nv[o]
+    e = option['old_e']; ov = dag.nv[option['o']]
     # remove old e recipe; set z recipe; change o recipe
     rec.pop(e, None); rec[option['z']] = option['z_recipe']
     rec[ov] = option['o_new_recipe']
@@ -222,7 +213,6 @@ def candidates_for_stage(tabs, cut, stage, mode, deadline=None, stats=None):
                            'right_kind': ent[3] if stage == 'rightoff' else 'plus'}
         elif stage == 'signflip':
             # plus: r=t-l>0 -> l<t ; rminus: r=t+l<=lim
-            hi1 = bisect_left(Slist, t // m + (0 if t % m else 0))
             hi1 = bisect_left(Slist, (t + m - 1) // m)
             for s in Slist[:hi1]:
                 if deadline is not None and time.process_time() > deadline: return
@@ -258,6 +248,35 @@ def candidates_for_stage(tabs, cut, stage, mode, deadline=None, stats=None):
                                'h': h, 'p': p, 'h_is_z': isz, 'right_kind': 'plus'}
 
 
+def witnesses(dag, cut, tabs, wit, mode):
+    """Try every source of the three table entries, even after an unschedulable graph."""
+    sums = tabs.S_diff if wit['stage'] == 'leftdiff' else tabs.S_sum
+    options = tabs.zmap.get(wit['h'], ()) if wit['h_is_z'] else (None,)
+    for opt in options:
+        if opt is not None:
+            if mode != 'B' or wit['m'] == opt['old_e']:
+                continue
+            rec, _, _ = rewrite_base(cut, opt, dag)
+            opt = dict(opt, rec=rec)
+        for uv, cd in itertools.product(sums[wit['s']], tabs.M[wit['p']]):
+            if opt and opt['old_e'] in uv + cd:
+                continue
+            yield opt, dict(wit, uv=uv, cd=cd)
+
+
+def depends(graph, root, value):
+    seen = set()
+    stack = [root]
+    while stack:
+        v = stack.pop()
+        if v == value:
+            return True
+        if v in graph and v not in seen:
+            seen.add(v)
+            stack.extend(graph[v][1:])
+    return False
+
+
 def assemble_cut(dag, cut, tabs, wit, mode, opt=None):
     """Assemble merged graph for a witness. opt needed if h_is_z/opt rewrite."""
     p = dag.p; starts = set(p['start']); lim = dag.lim; t = cut['t']; Q = cut['Q']
@@ -268,11 +287,11 @@ def assemble_cut(dag, cut, tabs, wit, mode, opt=None):
     # witnesses for u,v / c,d
     Smap = tabs.S_sum if wit['stage'] in ('base', 'rightoff', 'signflip_plus', 'signflip_rminus', 'divout_l_over_r', 'divout_r_over_l') else tabs.S_diff
     s = wit['s']; lv = wit['l']; pv = wit['p']; r = wit['r']; h = wit['h']; m = wit['m']
-    uv = Tables.pick(Smap.get(s), exclude=e_old if (opt is not None and wit['h_is_z']) else None)
+    uv = wit.get("uv") or Tables.pick(Smap.get(s), exclude=e_old if (opt is not None and wit['h_is_z']) else None)
     if uv is None: return None, 'no_uv_witness'
     u, v = uv
     # M witness
-    cd = Tables.pick(tabs.M.get(pv), exclude=e_old if (opt is not None and wit['h_is_z']) else None)
+    cd = wit.get("cd") or Tables.pick(tabs.M.get(pv), exclude=e_old if (opt is not None and wit['h_is_z']) else None)
     if cd is None: return None, 'no_cd_witness'
     c, d = cd
     def add(val, rr):
@@ -321,7 +340,20 @@ def assemble_cut(dag, cut, tabs, wit, mode, opt=None):
         vv = J.val_of_op(op, x, y, lim)
         if vv != v: return None, 'bad_recipe_value_%s' % v
         seen.add(v); stack.append(x); stack.append(y)
-    graph = {v: rec[v] for v in seen}
+    # Membership in "seen" alone also accepts circular recipes.
+    done = set(starts)
+    graph = {}
+    while not seen <= done:
+        before = len(done)
+        for v in sorted(seen - done):
+            _, a, b = rec[v]
+            if a in done and b in done:
+                graph[v] = rec[v]
+                done.add(v)
+        if len(done) == before:
+            return None, 'cycle'
+    if opt and not all(depends(graph, root, zval) for root in (opt['P'], Q)):
+        return None, 'not_shared'
     return graph, None
 
 

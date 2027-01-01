@@ -9,7 +9,7 @@ from __future__ import annotations
 import argparse, json, sys, time, hashlib, itertools
 from pathlib import Path
 
-REPO = Path(r'D:\Users\lenovo\Documents\deepseek-harness\default-workspace\santa-2026-elf-calculator')
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO)); sys.path.insert(0, str(Path(__file__).resolve().parent))
 import frontier, joint_recon as J, cut_rejoin as C
 
@@ -57,45 +57,42 @@ def run_one(pid, mode, base_path, budget, out_path):
                 if time.process_time() - t0 >= budget:
                     done = False; break
                 cnt += 1; res['candidates'] += 1
-                # convert to list of (graph, opt, meta info)
-                graph = None; err = None; opt_used = None
-                if wit['h_is_z']:
-                    if mode != 'B': continue
-                    for opt in pr['zmap'].get(wit['h'], []):
-                        if wit['m'] == opt['old_e']: continue
-                        rec2 = dict(cut['rec']); rec2.pop(opt['old_e'], None)
-                        rec2[opt['z']] = opt['z_recipe']; rec2[dag.nv[opt['o']]] = opt['o_new_recipe']
-                        opt2 = dict(opt); opt2['rec'] = rec2
-                        g, e = C.assemble_cut(dag, cut, tabs, wit, mode, opt2)
-                        if g is not None:
-                            graph = g; opt_used = opt2; err = None; break
-                        err = e
-                else:
-                    graph, err = C.assemble_cut(dag, cut, tabs, wit, mode, None)
-                if graph is None:
-                    res['assemble_fail'] += 1; continue
-                res['assembled'] += 1
-                prog2, trials = C.schedule_and_replay(dag, graph, parent)
-                rec = {'cut': meta['index'], 'Q': cut['Q'], 't': cut['t'], 'stage': wit['stage'],
-                       'witness': {k: v for k, v in wit.items()},
-                       'graph_len': len(graph), 'trials': trials,
-                       'z_used': wit['h'] if wit['h_is_z'] else None,
-                       'P': None if opt_used is None else opt_used['P'],
-                       'old_e': None if opt_used is None else opt_used['old_e']}
-                if wit['h_is_z'] and opt_used is not None:
-                    rec['P'] = opt_used['P']; rec['old_e'] = opt_used['old_e']
-                if prog2 is None:
-                    res['schedule_fail'] += 1; rec['status'] = 'schedule_fail'; res['all_hits'].append(rec); continue
-                res['schedule_ok'] += 1
-                rec.update({'status': 'scheduled', 'len': len(prog2), 'peak': frontier.peak_live(prog2),
-                            'sha': sha_prog(prog2)})
-                res['hits'] += 1; meta['hits'] += 1; res['all_hits'].append(rec)
-                if len(prog2) < len(parent):
-                    res['short_graphs'] += 1; meta['wins'] += 1
-                    rec['program'] = prog2
-                    res['wins'].append(rec)
-                    print('WIN', pid, mode, 'cut', meta['index'], 'stage', wit['stage'], 'len', len(prog2),
-                          'peak', rec['peak'], 'sha', rec['sha'], flush=True)
+                attempted = False
+                for opt_used, bound in C.witnesses(dag, cut, tabs, wit, mode):
+                    if time.process_time() - t0 >= budget:
+                        done = False
+                        break
+                    attempted = True
+                    graph, err = C.assemble_cut(dag, cut, tabs, bound, mode, opt_used)
+                    if graph is None:
+                        res['assemble_fail'] += 1; continue
+                    res['assembled'] += 1
+                    res['short_graphs'] += int(len(graph) < len(parent))
+                    prog2, trials = C.schedule_and_replay(dag, graph, parent)
+                    rec = {'cut': meta['index'], 'Q': cut['Q'], 't': cut['t'], 'stage': wit['stage'],
+                           'witness': {k: v for k, v in bound.items()},
+                           'graph_len': len(graph), 'trials': trials,
+                           'z_used': wit['h'] if wit['h_is_z'] else None,
+                           'P': None if opt_used is None else opt_used['P'],
+                           'old_e': None if opt_used is None else opt_used['old_e']}
+                    if wit['h_is_z'] and opt_used is not None:
+                        rec['P'] = opt_used['P']; rec['old_e'] = opt_used['old_e']
+                    if prog2 is None:
+                        res['schedule_fail'] += 1; rec['status'] = 'schedule_fail'; res['all_hits'].append(rec); continue
+                    res['schedule_ok'] += 1
+                    rec.update({'status': 'scheduled', 'len': len(prog2), 'peak': frontier.peak_live(prog2),
+                                'sha': sha_prog(prog2)})
+                    res['hits'] += 1; meta['hits'] += 1; res['all_hits'].append(rec)
+                    if len(prog2) < len(parent):
+                        meta['wins'] += 1
+                        rec['program'] = prog2
+                        res['wins'].append(rec)
+                        print('WIN', pid, mode, 'cut', meta['index'], 'stage', wit['stage'], 'len', len(prog2),
+                              'peak', rec['peak'], 'sha', rec['sha'], flush=True)
+                if not done:
+                    break
+                if not attempted:
+                    res['assemble_fail'] += 1
             meta['candidates'] += cnt
             if time.process_time() - t0 >= budget:
                 done = False
