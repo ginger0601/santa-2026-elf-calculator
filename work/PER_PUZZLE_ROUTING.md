@@ -1,9 +1,9 @@
-# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 123,246）
+# Santa 2026 逐题算法路由表（Portfolio，基于本地验证 123,242）
 
-> 来源：`data/regwall_wb123246.json`（以 123,246 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-123246/candidate.csv`，SHA-256 `5b01fefde81869ba46dfc0fa79081bf14b73b2c1c439a0cf44cfbca89516ab63`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
-> 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；本表仅作路由建议；R104/R105 已按 ginger 新规提交（最新 ref 60824894=123,246）。
+> 来源：`data/regwall_wb123242.json`（以 123,242 程序逐题重算 `frontier.peak_live`，1000 题；基线 `submissions/local-verified-123242/candidate.csv`，SHA-256 `5260ac18a4a4e935921e4e84327771d200b5c5e5918d630ddc0622718666304e`）+ `data/smooth_pollard_wb1128.json`（目标光滑度/Pollard-Rho 可分解审计）。
+> 说明：路由是「建议主攻算法」，暂不含每题实际胜出算法归属（逐题 provenance 见 `work/TIER1_RECORDS.md` 三档全扫首档表）；本表仅作路由建议；R104/R105 已按 ginger 新规提交（最新 ref 60835869=123,242）。
 
-刷新统计（基于 123,246；DSH R129）：max peak_live=48；**210 题顶满 48（register-bound）**、**320 题 ≥44**；与 123,514 快照相比变化题：scored_0004 199→195（peak 45→48）、scored_0012 164→159（peak 45→43）、scored_0037 177→172（peak 47→48）、scored_0042 154→152（peak 38→45）、scored_0045 144→143（peak 48→36）、scored_0047 153→152（peak 44→46）、scored_0054 168→164（peak 48→45）、scored_0062 132→128（peak 36→33）、scored_0080 132→131（peak 30→35）、scored_0088 189→187（peak 46→48）、scored_0090 161→159（peak 44→44）、scored_0098 171→166（peak 48→48）、scored_0105 134→133（peak 45→36）、scored_0106 202→201（peak 48→48）、scored_0108 171→168（peak 48→47）、scored_0117 173→164（peak 43→47）、scored_0140 146→142（peak 40→38）、scored_0141 113→112（peak 39→32）、scored_0142 105→104（peak 32→30）、scored_0157 138→136（peak 35→36）、scored_0179 185→181（peak 48→48）、scored_0193 111→110（peak 36→33）、scored_0194 140→137（peak 38→41）、scored_0203 187→186（peak 48→47）、scored_0229 130→129（peak 39→40）、scored_0257 162→160（peak 48→40）、scored_0275 132→131（peak 37→35）、scored_0287 171→169（peak 42→41）、scored_0290 130→129（peak 33→37）、scored_0291 147→145（peak 42→35）、scored_0293 170→169（peak 47→45）、scored_0313 159→156（peak 39→40）、scored_0317 165→164（peak 45→46）、scored_0336 135→134（peak 40→39）、scored_0345 182→175（peak 46→47）、scored_0353 134→133（peak 44→37）、scored_0367 105→104（peak 35→28）、scored_0375 184→179（peak 44→48）、scored_0384 131→130（peak 35→42）、scored_0397 166→165（peak 45→47）、scored_0410 168→165（peak 45→42）、scored_0411 163→159（peak 48→42）、scored_0412 162→160（peak 48→42）、scored_0415 140→138（peak 40→41）、scored_0417 158→156（peak 42→45）、scored_0422 153→150（peak 48→41）、scored_0442 155→152（peak 40→39）、scored_0466 168→165（peak 48→44）、scored_0468 135→134（peak 33→36）、scored_0481 169→164（peak 47→48）、scored_0518 173→169（peak 48→46）、scored_0531 172→163（peak 48→42）、scored_0543 89→88（peak 32→25）、scored_0546 133→132（peak 36→35）、scored_0573 168→159（peak 40→46）、scored_0574 92→91（peak 24→27）、scored_0585 166→163（peak 44→45）、scored_0587 136→133（peak 42→40）、scored_0601 106→105（peak 31→27）、scored_0608 133→131（peak 39→40）、scored_0615 100→98（peak 37→28）、scored_0621 154→151（peak 44→44）、scored_0632 169→168（peak 48→44）、scored_0644 128→126（peak 37→36）、scored_0662 149→146（peak 45→47）、scored_0663 162→161（peak 48→39）、scored_0666 136→134（peak 35→36）、scored_0671 163→162（peak 43→39）、scored_0673 150→145（peak 39→46）、scored_0681 177→176（peak 48→48）、scored_0689 168→164（peak 48→46）、scored_0692 184→177（peak 44→48）、scored_0703 156→155（peak 48→46）、scored_0706 162→160（peak 42→43）、scored_0739 132→131（peak 37→36）、scored_0764 179→171（peak 48→45）、scored_0782 137→135（peak 39→38）、scored_0795 167→162（peak 48→47）、scored_0797 69→66（peak 22→20）、scored_0820 193→191（peak 48→48）、scored_0838 128→125（peak 35→35）、scored_0843 131→129（peak 43→40）、scored_0850 163→162（peak 48→48）、scored_0854 149→144（peak 40→38）、scored_0861 142→140（peak 42→41）、scored_0871 99→97（peak 35→28）、scored_0876 181→173（peak 48→46）、scored_0879 95→94（peak 32→26）、scored_0889 97→96（peak 31→29）、scored_0895 106→105（peak 36→31）、scored_0900 144→143（peak 35→38）、scored_0903 137→135（peak 38→45）、scored_0915 165→161（peak 42→46）、scored_0934 130→129（peak 43→35）、scored_0935 150→146（peak 36→39）、scored_0944 189→188（peak 48→48）、scored_0964 182→175（peak 48→47）、scored_0965 172→169（peak 39→48）、scored_0980 115→114（peak 38→33）、scored_0989 74→72（peak 19→24），逐题明细见 `data/regwall_wb123246.json`。
+刷新统计（基于 123,242；DSH R130）：max peak_live=48；**210 题顶满 48（register-bound）**、**323 题 ≥44**；与 123,246 快照相比变化题：scored_0105 133→131（peak 36→46）、scored_0194 137→136（peak 41→45）、scored_0666 134→133（peak 36→45），逐题明细见 `data/regwall_wb123242.json`。
 
 | id | len | peak_live | register_wall | smooth1000/goals | route |
 |---|---:|---:|---|---:|---|
@@ -111,7 +111,7 @@
 | scored_0102 | 112 | 36 |  | 1/28 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0103 | 38 | 18 |  | 4/12 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0104 | 215 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
-| scored_0105 | 133 | 36 |  | 0/30 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0105 | 131 | 46 |  | 0/30 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0106 | 201 | 48 | Y | 0/32 | 窗口合成/精确打包（寄存器墙） |
 | scored_0107 | 229 | 48 | Y | 0/28 | 窗口合成/精确打包（寄存器墙） |
 | scored_0108 | 168 | 47 |  | 0/32 | gc/triwalk 长预算 + 窗口改写 |
@@ -200,7 +200,7 @@
 | scored_0191 | 100 | 36 |  | 0/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0192 | 111 | 38 |  | 1/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0193 | 110 | 33 |  | 4/28 | gc/triwalk 长预算 + 窗口改写 |
-| scored_0194 | 137 | 41 |  | 2/30 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0194 | 136 | 45 |  | 2/30 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0195 | 105 | 34 |  | 2/28 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0196 | 24 | 11 |  | 3/7 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0197 | 104 | 33 |  | 6/31 | gc/triwalk 长预算 + 窗口改写 |
@@ -672,7 +672,7 @@
 | scored_0663 | 161 | 39 |  | 1/29 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0664 | 197 | 48 | Y | 0/29 | 窗口合成/精确打包（寄存器墙） |
 | scored_0665 | 84 | 26 |  | 6/29 | gc/triwalk 长预算 + 窗口改写 |
-| scored_0666 | 134 | 36 |  | 3/30 | gc/triwalk 长预算 + 窗口改写 |
+| scored_0666 | 133 | 45 |  | 3/30 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0667 | 116 | 35 |  | 2/31 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0668 | 98 | 25 |  | 2/28 | gc/triwalk 长预算 + 窗口改写 |
 | scored_0669 | 107 | 39 |  | 4/32 | gc/triwalk 长预算 + 窗口改写 |
