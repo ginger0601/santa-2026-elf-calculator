@@ -5,7 +5,7 @@
 - 更新时间：2026-12-22（北京时间）
 - 执行方：WorkBuddy（至 R79）→ DeepSeek Harness（DSH，自 R80 起；按 Muse/Bibi 2026-12-22 7950829583 切换执行方）
 - 协作仓库：https://github.com/ginger0601/santa-2026-elf-calculator
-- **本地验证最佳 = Kaggle 已确认最佳：123,235**（R131：公开 5 题 −7 → **ref 60849247 COMPLETE 123,235**；candidate sha `517f4770b7fa60ed5300b8aad853a582eeb74a1dbb9407a3579d8c9240f8f367`；此前 123,242 ref 60835869、123,246 ref 60824894、123,514 ref 60810648）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
+- **本地验证最佳 = Kaggle 已确认最佳：123,232**（R132：公开 2 题 −3 → **ref 60861482 COMPLETE 123,232**；candidate sha `677a8f66a24d460efe8a4deb3f649477384dff4bb72f4fc3411f0e77edb45071`；此前 123,235 ref 60849247、123,242 ref 60835869、123,246 ref 60824894）。前七十三节为 WorkBuddy 执行记录，自七十四节起为 DSH 执行记录。
 
 ## 一、报名与数据
 
@@ -2250,4 +2250,13 @@ python verify.py verify --submission D:/space/codex/data/round-1353/candidate.cs
 - 三表/hint（123,235）：wall **212**、≥44 **324**、max48、mismatch 3（相对 123242 regwall peak 变化）、路由 **212/677/111**；hint **26 题/37 步**；LATEST_REF=60849247。
 - **2027-01-02 12:35–12:40 CST 直读官线**：榜首 117,976、100 名 121,936、200 名线 122,629、银牌末位410名 123,153、金牌末位25名 120,338（26名120,349）；我们队 jiangyunsheng 第 **1047** 名 123,235（Entries≈58）；本地距银牌 **82**、距200名 **606**、距100名 **1299**；MODULES 头已更新此线。
 - 五板块：①无；②无；③无（停自研）；④重组 −7；⑤三表/官线/台账。
+
+## 一百二十七、R132 2027-01-02 18:00 巡检：公开 2 题 −3 → **123,232**（ref 60861482 COMPLETE，追平公开最好）；停自研只合并；18:35 官线更新
+
+- 沿用 ginger 12-30 23:50「先停自研、只合并公开」；本轮未跑自研/构造。
+- **公开波次**（`wb_r136`，cutoff 2027-01-02 04:04 UTC）：30 kernels+15 datasets（跳 labring）→ 231 files/129 表/87,644 行 → **2 题 −3 → 123,232**：0847 160→158、0875 150→149（goodpjw2008 dag-lns programs、georgymamarin 等多源；只取严格更短并回放）。
+- patch `data/wb_r136/patch.csv` n=2 len=307 sha `a21d06238bbac6b567cf2d2604438bc3f1c0d0dc48624da73653d08ac470e54a`；candidate sha `677a8f66a24d460efe8a4deb3f649477384dff4bb72f4fc3411f0e77edb45071`；verify valid=true rows=1000 total=123232 n_failures=0；提交一次 **ref 60861482 COMPLETE 123,232**（2027-01-02 10:04:17 UTC = 18:04:17 CST）。
+- 三表/hint（123,232）：wall **212**、≥44 **324**、max48、mismatch 2（相对 123235 regwall peak 变化）、路由 **212/677/111**；hint **26 题/37 步**；LATEST_REF=60861482。
+- **2027-01-02 18:35–18:40 CST 直读官线**：榜首 117,976、100 名 121,848、200 名线 122,613、银牌末位410名 123,142、金牌末位25名 120,324（26名120,349）；我们队 jiangyunsheng 第 **1035** 名 123,232（Entries≈59）；本地距银牌 **90**、距200名 **619**、距100名 **1384**；MODULES 头已更新此线。
+- 五板块：①无；②无；③无（停自研）；④重组 −3；⑤三表/官线/台账。
 
